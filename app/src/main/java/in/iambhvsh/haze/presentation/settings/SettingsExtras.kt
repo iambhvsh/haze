@@ -245,9 +245,9 @@ internal fun StorageLocationDialog(
         text = {
             if (moving) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    LinearProgressIndicator(progress = { moveProgress ?: 0f }, modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(progress = { moveProgress }, modifier = Modifier.fillMaxWidth())
                     Text(
-                        stringResource(R.string.st_storage_moving_body, (((moveProgress ?: 0f) * 100).toInt())),
+                        stringResource(R.string.st_storage_moving_body, (moveProgress * 100).toInt()),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

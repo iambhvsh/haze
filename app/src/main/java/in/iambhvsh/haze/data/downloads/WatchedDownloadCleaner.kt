@@ -38,6 +38,7 @@ class WatchedDownloadCleaner @Inject constructor(
     private var started = false
 
     /** Starts watching; call once from [`in`.iambhvsh.haze.HazeApp.onCreate]. */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
     fun start() {
         if (started) return
         started = true

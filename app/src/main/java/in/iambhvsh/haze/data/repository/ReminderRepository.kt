@@ -7,17 +7,19 @@ import `in`.iambhvsh.haze.data.local.entity.TitleRatingEntity
 import `in`.iambhvsh.haze.data.settings.AppSettingsStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /** "Remind me" requests for the active profile, fired once by the daily alarm. */
 @Singleton
+@OptIn(ExperimentalCoroutinesApi::class)
 class ReminderRepository @Inject constructor(
     private val dao: ReminderDao,
     settings: AppSettingsStore
@@ -25,7 +27,7 @@ class ReminderRepository @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val reminders = settings.activeProfileId.flatMapLatest { id ->
-        if (id == null) flowOf(emptyList()) else dao.observe(id)
+        dao.observe(id)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     suspend fun all(): List<ReminderEntity> = dao.all()
@@ -36,13 +38,14 @@ class ReminderRepository @Inject constructor(
         dao.delete(profileId, mediaType, tmdbId)
 
     fun isReminder(profileId: Long, mediaType: String, tmdbId: Int): Flow<Boolean> =
-        dao.observe(profileId).flatMapLatest { list ->
-            flowOf(list.any { it.mediaType == mediaType && it.tmdbId == tmdbId })
+        dao.observe(profileId).map { list ->
+            list.any { it.mediaType == mediaType && it.tmdbId == tmdbId }
         }
 }
 
 /** Explicit taste signals for the active profile. Values: +1 like, -1 dislike. */
 @Singleton
+@OptIn(ExperimentalCoroutinesApi::class)
 class TitleRatingRepository @Inject constructor(
     private val dao: TitleRatingDao,
     private val settings: AppSettingsStore
@@ -50,22 +53,21 @@ class TitleRatingRepository @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val ratings = settings.activeProfileId.flatMapLatest { id ->
-        if (id == null) flowOf(emptyMap()) else dao.observe(id)
-            .flatMapLatest { list -> flowOf(list.associate { (it.mediaType to it.tmdbId) to it.rating }) }
+        dao.observe(id).map { list -> list.associate { (it.mediaType to it.tmdbId) to it.rating } }
     }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     val entities = settings.activeProfileId.flatMapLatest { id ->
-        if (id == null) flowOf(emptyList()) else dao.observe(id)
+        dao.observe(id)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     suspend fun snapshot(): Map<Pair<String, Int>, Int> {
-        val id = settings.activeProfileId.value ?: return emptyMap()
+        val id = settings.activeProfileId.value
         return dao.all(id).associate { (it.mediaType to it.tmdbId) to it.rating }
     }
 
     fun ratingFor(mediaType: String, tmdbId: Int): Flow<Int?> =
         settings.activeProfileId.flatMapLatest { id ->
-            if (id == null) flowOf(null) else dao.observeRating(id, mediaType, tmdbId)
+            dao.observeRating(id, mediaType, tmdbId)
         }
 
     /** Toggles: tapping the active rating clears it, otherwise sets it. */
@@ -78,7 +80,7 @@ class TitleRatingRepository @Inject constructor(
         language: String? = null,
         voteAverage: Double? = null
     ) {
-        val id = settings.activeProfileId.value ?: return
+        val id = settings.activeProfileId.value
         val current = dao.all(id).firstOrNull { it.mediaType == mediaType && it.tmdbId == tmdbId }?.rating
         if (current == rating) {
             dao.delete(id, mediaType, tmdbId)

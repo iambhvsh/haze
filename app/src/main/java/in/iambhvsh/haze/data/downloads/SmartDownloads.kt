@@ -45,6 +45,7 @@ class SmartDownloads @Inject constructor(
     private var started = false
 
     /** Starts the debounced observer; call once from [`in`.iambhvsh.haze.HazeApp.onCreate]. */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
     fun start() {
         if (started) return
         started = true

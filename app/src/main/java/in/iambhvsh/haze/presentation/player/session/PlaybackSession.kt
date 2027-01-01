@@ -935,7 +935,7 @@ class PlaybackSession @Inject constructor(
         val remote = castPlayer
         val remoteItem = remote?.currentMediaItem
         val sameStreamOnTv = remoteItem?.mediaId == item.key &&
-            remoteItem?.mediaMetadata?.extras?.getString(EXTRA_SOURCE_URI) == item.mediaUri
+            remoteItem.mediaMetadata.extras?.getString(EXTRA_SOURCE_URI) == item.mediaUri
         if (sameStreamOnTv) {
             // Rejoined a session already playing this stream: keep going. A different server
             // picked on the phone meanwhile falls through and is loaded instead.

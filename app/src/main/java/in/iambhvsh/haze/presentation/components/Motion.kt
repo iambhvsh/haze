@@ -60,9 +60,7 @@ object ExpressiveMotion {
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun finiteEffectsSpec(): FiniteAnimationSpec<Float> =
-        if (reducedMotion()) snap() else
-            (MaterialTheme.motionScheme.defaultEffectsSpec<Float>() as? FiniteAnimationSpec<Float>
-                ?: spring(stiffness = 1600f, dampingRatio = 1f))
+        if (reducedMotion()) snap() else MaterialTheme.motionScheme.defaultEffectsSpec()
 
     /**
      * Spatial spec (slides) as a [FiniteAnimationSpec] for offset transitions. Falls back to
@@ -71,9 +69,7 @@ object ExpressiveMotion {
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun finiteSpatialSpec(): FiniteAnimationSpec<IntOffset> =
-        if (reducedMotion()) snap() else
-            (MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>() as? FiniteAnimationSpec<IntOffset>
-                ?: spring(stiffness = 700f, dampingRatio = 0.9f))
+        if (reducedMotion()) snap() else MaterialTheme.motionScheme.defaultSpatialSpec()
 
     /** For things that grow and shrink, such as text that opens. No overshoot: neighbours move with it. */
     @Composable

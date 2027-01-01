@@ -2,6 +2,7 @@ package `in`.iambhvsh.haze.data.streaming.providers
 
 import java.util.Base64
 
+@OptIn(ExperimentalUnsignedTypes::class)
 internal object VidkingPayloadCipher {
     private val keySchedule = uintArrayOf(
         1116352408u, 1899447441u, 3049323471u, 3921009573u,
