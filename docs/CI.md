@@ -88,10 +88,6 @@ Release bodies and names arrive as environment variables, while APK changelog su
 are read from Git after checkout. `github.event.release.assets` arrives as `toJSON(...)` and can
 legitimately be empty, since a release is often published before its APKs finish uploading.
 
-**`OWNER_URL` is the author-link convention, and it lives only in `telegram-notify.yml`.**
-`author_html()` renders the repository owner's login as a link to `https://ivorisnoob.lol` and
-anyone else as plain text, matched case-insensitively against `github.repository_owner`.
-
 **Git trailers after the changelog are skipped.** The extractor publishes every line after
 `Changelog:`, and a `Co-Authored-By:` or `Signed-off-by:` trailer has to be the last paragraph of
 a message to be a trailer at all, so it would land in the testers changelog as a bullet. Trailers

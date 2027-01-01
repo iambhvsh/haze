@@ -44,7 +44,7 @@ Sources: [Stremio manifest format](https://stremio.github.io/stremio-addon-sdk/a
   "manifestVersion": 1,
   "name": "OpenStream Official",
   "description": "Sources maintained alongside the app",
-  "website": "https://github.com/Ivorisnoob/OpenStream",
+  "website": "https://github.com/iambhvsh/haze",
   "extensionLists": ["https://example.com/more-extensions.json"],
   "extensions": [
     {

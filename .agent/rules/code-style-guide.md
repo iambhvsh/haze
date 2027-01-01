@@ -18,7 +18,7 @@ This document establishes strict rules for the development of OpenStream. All AI
 *   **No Reinventing the Wheel:**
     *   **Do NOT** create custom components that duplicate existing Material 3 functionality.
     *   **Do NOT** create custom shape or animation libraries. Use the `androidx.compose.material3` and `androidx.compose.animation` libraries (especially `MaterialShapes` and `SharedTransitionLayout`).
-*   **No Hallucinations:** Never invent components, parameters, or library features that do not exist. Verify their existence in the official Material 3 documentation (1.5.0-alpha13+) before using them.
+*   **No Hallucinations:** Never invent components, parameters, or library features that do not exist. Verify their existence in the official Material 3 documentation (1.5.0) before using them.
 
 ## 3. Library & Dependency Methodology
 *   **Research First:** Before adding any dependency, verify its existence, latest version, and correct artifact ID on Maven Central or Google Maven.
@@ -30,7 +30,7 @@ This document establishes strict rules for the development of OpenStream. All AI
 *   **Verify First:** Do not assume a library version supports a feature. Check the `libs.versions.toml` and official release notes.
 
 ## 5. Code Quality
-*   **Clean Architecture:** Follow the domain/data/presentation layer separation defined in `IMPLEMENTATION_PLAN.md`.
+*   **Clean Architecture:** Follow the domain/data/presentation layer separation defined in `GEMINI.md`.
 *   **Single Source of Truth:** `libs.versions.toml` is the only place for dependency versions.
 
 ---

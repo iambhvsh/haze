@@ -9,12 +9,12 @@
 Browse what's trending, pick up where you left off, and watch with a real player:
 quality switching, subtitles, dubs, downloads and picture-in-picture.
 
-[![Latest release](https://img.shields.io/github/v/release/Ivorisnoob/OpenStream?color=FF5F8A&label=release)](https://github.com/Ivorisnoob/OpenStream/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/iambhvsh/haze?color=FF5F8A&label=release)](https://github.com/iambhvsh/haze/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1A1030)](LICENSE)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 
-[**Download the latest APK**](https://github.com/Ivorisnoob/OpenStream/releases/latest)
+[**Download the latest APK**](https://github.com/iambhvsh/haze/releases/latest)
 
 </div>
 
@@ -111,7 +111,7 @@ You need Android Studio (or JDK 17 and the Android SDK) and a free
 [TMDB API key](https://www.themoviedb.org/settings/api).
 
 ```bash
-git clone https://github.com/Ivorisnoob/OpenStream.git
+git clone https://github.com/iambhvsh/haze.git
 cd OpenStream
 echo "TMDB_API_KEY=your_key_here" >> local.properties
 ./gradlew installDebug
