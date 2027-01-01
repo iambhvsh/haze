@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
+import `in`.iambhvsh.haze.MainActivity
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.local.entity.ReminderEntity
 import `in`.iambhvsh.haze.data.repository.ReminderRepository
@@ -137,9 +138,10 @@ class EpisodeNotifier @Inject constructor(
         val section = if (reminder.mediaType == "movie") "movie" else "tv"
         val deepLink = Intent(
             Intent.ACTION_VIEW,
-            android.net.Uri.parse("https://www.themoviedb.org/$section/${reminder.tmdbId}")
+            android.net.Uri.parse("https://www.themoviedb.org/$section/${reminder.tmdbId}"),
+            context,
+            MainActivity::class.java
         ).apply {
-            `package` = context.packageName
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val tap = PendingIntent.getActivity(
@@ -189,9 +191,10 @@ class EpisodeNotifier @Inject constructor(
         // Deep link the app already understands: opens the title's details.
         val deepLink = Intent(
             Intent.ACTION_VIEW,
-            android.net.Uri.parse("https://www.themoviedb.org/tv/$tmdbId")
+            android.net.Uri.parse("https://www.themoviedb.org/tv/$tmdbId"),
+            context,
+            MainActivity::class.java
         ).apply {
-            `package` = context.packageName
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val tap = PendingIntent.getActivity(

@@ -10,10 +10,10 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
-val releaseKeystorePath = providers.environmentVariable("OPENSTREAM_KEYSTORE_PATH").orNull
-val releaseKeystorePassword = providers.environmentVariable("OPENSTREAM_KEYSTORE_PASSWORD").orNull
-val releaseKeyAlias = providers.environmentVariable("OPENSTREAM_KEY_ALIAS").orNull
-val releaseKeyPassword = providers.environmentVariable("OPENSTREAM_KEY_PASSWORD").orNull
+val releaseKeystorePath = providers.environmentVariable("HAZE_KEYSTORE_PATH").orNull
+val releaseKeystorePassword = providers.environmentVariable("HAZE_KEYSTORE_PASSWORD").orNull
+val releaseKeyAlias = providers.environmentVariable("HAZE_KEY_ALIAS").orNull
+val releaseKeyPassword = providers.environmentVariable("HAZE_KEY_PASSWORD").orNull
 val hasReleaseSigning = listOf(
     releaseKeystorePath,
     releaseKeystorePassword,

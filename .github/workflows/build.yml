@@ -192,38 +192,37 @@ jobs:
       run: chmod +x gradlew
 
     - name: Restore release keystore
+      id: keystore
       shell: bash
       env:
-        OPENSTREAM_KEYSTORE_BASE64: ${{ secrets.OPENSTREAM_KEYSTORE_BASE64 }}
-      run: |
-        if [[ -z "$OPENSTREAM_KEYSTORE_BASE64" ]]; then
-          echo "Missing required GitHub Actions secret: OPENSTREAM_KEYSTORE_BASE64" >&2
-          exit 1
-        fi
-
-        keystore_path="$RUNNER_TEMP/openstream-release.jks"
-        printf '%s' "$OPENSTREAM_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
-
-    - name: Build signed universal release APK
-      shell: bash
-      env:
-        OPENSTREAM_KEYSTORE_PATH: ${{ runner.temp }}/openstream-release.jks
-        OPENSTREAM_KEYSTORE_PASSWORD: ${{ secrets.OPENSTREAM_KEYSTORE_PASSWORD }}
-        OPENSTREAM_KEY_ALIAS: ${{ secrets.OPENSTREAM_KEY_ALIAS }}
-        OPENSTREAM_KEY_PASSWORD: ${{ secrets.OPENSTREAM_KEY_PASSWORD }}
+        HAZE_KEYSTORE_BASE64: ${{ secrets.HAZE_KEYSTORE_BASE64 }}
+        HAZE_KEYSTORE_PASSWORD: ${{ secrets.HAZE_KEYSTORE_PASSWORD }}
+        HAZE_KEY_ALIAS: ${{ secrets.HAZE_KEY_ALIAS }}
+        HAZE_KEY_PASSWORD: ${{ secrets.HAZE_KEY_PASSWORD }}
         TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       run: |
-        for variable in \
-          OPENSTREAM_KEYSTORE_PASSWORD \
-          OPENSTREAM_KEY_ALIAS \
-          OPENSTREAM_KEY_PASSWORD
-        do
-          if [[ -z "${!variable}" ]]; then
-            echo "Missing required GitHub Actions secret: $variable" >&2
-            exit 1
-          fi
-        done
+        if [[ -n "$HAZE_KEYSTORE_BASE64" && -n "$HAZE_KEYSTORE_PASSWORD" && -n "$HAZE_KEY_ALIAS" && -n "$HAZE_KEY_PASSWORD" && -n "$TMDB_API_KEY" ]]; then
+          keystore_path="$RUNNER_TEMP/haze-release.jks"
+          printf '%s' "$HAZE_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "Signing secrets or TMDB_API_KEY not configured; building an unsigned release APK to verify R8."
+          echo "signed=false" >> "$GITHUB_OUTPUT"
+        fi
 
+    - name: Build release APK
+      shell: bash
+      env:
+        IS_SIGNED: ${{ steps.keystore.outputs.signed }}
+        HAZE_KEYSTORE_PATH: ${{ runner.temp }}/haze-release.jks
+        HAZE_KEYSTORE_PASSWORD: ${{ secrets.HAZE_KEYSTORE_PASSWORD }}
+        HAZE_KEY_ALIAS: ${{ secrets.HAZE_KEY_ALIAS }}
+        HAZE_KEY_PASSWORD: ${{ secrets.HAZE_KEY_PASSWORD }}
+        TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      run: |
+        if [[ "$IS_SIGNED" != "true" ]]; then
+          unset HAZE_KEYSTORE_PATH HAZE_KEYSTORE_PASSWORD HAZE_KEY_ALIAS HAZE_KEY_PASSWORD
+        fi
         ./gradlew assembleRelease --no-daemon --stacktrace
 
     - name: Upload Release APK (Universal)

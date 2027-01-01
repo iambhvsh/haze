@@ -8,10 +8,11 @@ updates:
     labels:
       - "dependencies"
       - "gradle"
-    # Hilt 2.61 cannot read Kotlin 2.5 metadata yet.
+    # Hilt 2.61 cannot read Kotlin 2.5 metadata yet; jitpack.io causes auth errors for unused catalog entries.
     ignore:
       - dependency-name: "org.jetbrains.kotlin.*"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "io.github.fornewid:*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
