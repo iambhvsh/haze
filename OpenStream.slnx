@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenStream.Core/OpenStream.Core.csproj" />
+    <Project Path="src/OpenStream.Desktop/OpenStream.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenStream.Core.Tests/OpenStream.Core.Tests.csproj" />
+  </Folder>
+</Solution>

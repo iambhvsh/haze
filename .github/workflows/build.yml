@@ -1,0 +1,32 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Get the player library
+        shell: pwsh
+        run: ./scripts/get-libmpv.ps1
+
+      # Built without a TMDB key, so this checks the code and is not a release.
+      - name: Build
+        run: dotnet build src/OpenStream.Desktop/OpenStream.Desktop.csproj -c Release -p:Platform=x64
+
+      - name: Test
+        run: dotnet test tests/OpenStream.Core.Tests/OpenStream.Core.Tests.csproj -c Release

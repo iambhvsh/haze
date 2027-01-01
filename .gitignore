@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+AppPackages/
+BundleArtifacts/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local test data
+*.tmp
+*.log
+
+# Secrets and scratch
+local.properties
+.scratchpad/
+
+# The player library, fetched by scripts/get-libmpv.ps1
+native/

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="OpenStream.Pages.DownloadsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OpenStream.Controls"
+    xmlns:helpers="using:OpenStream.Helpers"
+    NavigationCacheMode="Enabled"
+    Loaded="OnPageLoaded"
+    Unloaded="OnPageUnloaded">
+    <Page.Resources>
+        <DataTemplate x:Key="DownloadRowTemplate">
+            <Grid Height="92" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Width="60" Height="86" CornerRadius="{StaticResource ThumbRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Center">
+                    <Grid>
+                        <FontIcon Glyph="&#xE8B2;" FontSize="18" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        <Image helpers:Art.Pixels="60" helpers:Art.Source="{Binding PosterUrl}" Stretch="UniformToFill" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <TextBlock Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock Text="{Binding EpisodeLine}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding Fraction}" Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVisibility}}" Margin="0,2,0,0" />
+                    <TextBlock Text="{Binding StateText}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <Button
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnDownloadActionClick"
+                        ToolTipService.ToolTip="{Binding ActionLabel}"
+                        AutomationProperties.Name="{Binding ActionLabel}">
+                        <FontIcon Glyph="{Binding ActionGlyph}" FontSize="16" />
+                    </Button>
+                    <Button
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnDownloadRemoveClick"
+                        ToolTipService.ToolTip="Remove"
+                        AutomationProperties.Name="Remove download">
+                        <FontIcon Glyph="&#xE74D;" FontSize="15" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+            <StackPanel Margin="26,16,26,40" Spacing="20">
+                <Grid>
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="Downloads" Style="{ThemeResource TitleTextBlockStyle}" />
+                        <TextBlock x:Name="Subtitle" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Click="OnOpenVideoClick" ToolTipService.ToolTip="Play any video on this PC (Ctrl+O)">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8E5;" FontSize="14" />
+                                <TextBlock Text="Open a video" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OnOpenFolderClick" ToolTipService.ToolTip="Open the downloads folder">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE838;" FontSize="14" />
+                                <TextBlock Text="Folder" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ClearCompletedButton" Click="OnClearCompletedClick" ToolTipService.ToolTip="Delete completed downloads">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                <TextBlock Text="Clear finished" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <ListView
+                    x:Name="DownloadList"
+                    SelectionMode="None"
+                    ItemTemplate="{StaticResource DownloadRowTemplate}"
+                    ItemContainerStyle="{StaticResource DenseRowStyle}"
+                    ScrollViewer.VerticalScrollMode="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                    ScrollViewer.HorizontalScrollMode="Disabled"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+
+                <Grid x:Name="EmptyHost" MinHeight="260" Visibility="Collapsed">
+                    <controls:ErrorState x:Name="EmptyState" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

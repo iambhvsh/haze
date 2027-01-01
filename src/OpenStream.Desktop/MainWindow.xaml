@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="OpenStream.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:playback="using:OpenStream.Playback"
+    Title="OpenStream">
+
+    <Grid
+        x:Name="Root"
+        KeyboardAcceleratorPlacementMode="Hidden"
+        AllowDrop="True"
+        DragOver="OnDragOver"
+        Drop="OnDrop"
+        PreviewKeyDown="OnPreviewKeyDown">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="OnFindInvoked" />
+            <KeyboardAccelerator Key="B" Modifiers="Control" Invoked="OnSidebarInvoked" />
+            <KeyboardAccelerator Key="O" Modifiers="Control" Invoked="OnOpenFileInvoked" />
+            <KeyboardAccelerator Key="H" Modifiers="Control" Invoked="OnHomeInvoked" />
+            <KeyboardAccelerator Key="R" Modifiers="Control" Invoked="OnRefreshInvoked" />
+            <KeyboardAccelerator Key="Space" Invoked="OnSpaceInvoked" />
+            <KeyboardAccelerator Key="Left" Modifiers="Menu" Invoked="OnBackInvoked" />
+            <KeyboardAccelerator Key="F11" Invoked="OnFullScreenInvoked" />
+        </Grid.KeyboardAccelerators>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- The title bar is the app's own content over Mica: back, sidebar, name, and the
+             search field centered. Caption buttons float over it. -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Background="Transparent">
+            <!-- Laid out at the bar's size, then scaled down when the window is narrow, so the
+                 search field shrinks with it instead of running under the caption buttons or off
+                 the left edge. -->
+            <Grid
+                x:Name="TitleBarContent"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                RenderTransformOrigin="0,0">
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="TitleBarScale" />
+                </Grid.RenderTransform>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="LeftInset" Width="0" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="RightInset" Width="0" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel x:Name="TitleBarCluster" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4" Margin="4,0,0,0">
+                    <Button
+                        x:Name="BackButton"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        IsEnabled="False"
+                        Click="OnBackClick"
+                        ToolTipService.ToolTip="Back (Alt+Left)"
+                        AutomationProperties.Name="Back">
+                        <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                    </Button>
+                    <Button
+                        x:Name="SidebarButton"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnSidebarClick"
+                        ToolTipService.ToolTip="Hide sidebar (Ctrl+B)"
+                        AutomationProperties.Name="Hide sidebar">
+                        <FontIcon x:Name="SidebarIcon" Glyph="&#xE89F;" FontSize="14" />
+                    </Button>
+                    <Image Source="ms-appx:///Assets/icon.png" Width="18" Height="18" Margin="4,0,0,0" VerticalAlignment="Center" />
+                    <TextBlock
+                        x:Name="AppTitle"
+                        Text="OpenStream"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Style="{ThemeResource CaptionTextBlockStyle}" />
+                </StackPanel>
+
+                <AutoSuggestBox
+                    x:Name="TitleSearch"
+                    Grid.Column="3"
+                    Width="420"
+                    MinWidth="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    PlaceholderText="Search movies, series or anime"
+                    QueryIcon="Find"
+                    TextMemberPath="Text"
+                    TextChanged="OnSearchTextChanged"
+                    QuerySubmitted="OnSearchQuerySubmitted"
+                    SuggestionChosen="OnSearchSuggestionChosen"
+                    AutomationProperties.Name="Search OpenStream">
+                    <AutoSuggestBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        </DataTemplate>
+                    </AutoSuggestBox.ItemTemplate>
+                </AutoSuggestBox>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="ShellHost" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <NavigationView
+                x:Name="Nav"
+                Grid.Row="0"
+                PaneDisplayMode="Left"
+                OpenPaneLength="264"
+                CompactPaneLength="52"
+                IsBackButtonVisible="Collapsed"
+                IsSettingsVisible="True"
+                IsTitleBarAutoPaddingEnabled="False"
+                ItemInvoked="OnNavItemInvoked"
+                PaneOpened="OnNavPaneOpened"
+                PaneClosed="OnNavPaneClosed">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem Content="Home" Tag="home" ToolTipService.ToolTip="Home">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE80F;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Browse" Tag="browse" ToolTipService.ToolTip="Genres and moods">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE8A9;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="SearchResultsItem" Content="Search" Tag="search" Visibility="Collapsed" ToolTipService.ToolTip="Search results">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE721;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+
+                    <NavigationViewItemHeader Content="Library" />
+                    <NavigationViewItem x:Name="SavedItem" Content="Watch Later" Tag="saved" ToolTipService.ToolTip="Watch Later">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE728;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Calendar" Tag="calendar" ToolTipService.ToolTip="What is coming up">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE787;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="History" Tag="history" ToolTipService.ToolTip="Everything you watched">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE81C;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="Downloads" Tag="downloads" ToolTipService.ToolTip="Kept on this PC">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE896;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.MenuItems>
+
+                <NavigationView.FooterMenuItems>
+                    <NavigationViewItem
+                        x:Name="NowPlayingItem"
+                        Tag="now-playing"
+                        SelectsOnInvoked="False"
+                        Visibility="Collapsed">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE8D6;" />
+                        </NavigationViewItem.Icon>
+                        <StackPanel VerticalAlignment="Center" Margin="0,5">
+                            <TextBlock x:Name="NowPlayingTitle" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                            <TextBlock
+                                x:Name="NowPlayingDetail"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                        </StackPanel>
+                    </NavigationViewItem>
+                </NavigationView.FooterMenuItems>
+
+                <Grid>
+                    <Frame x:Name="ContentFrame" />
+                    <!-- Non-blocking notes: never a dialog. -->
+                    <InfoBar
+                        x:Name="StatusRibbon"
+                        MaxWidth="640"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,12"
+                        IsOpen="False"
+                        IsClosable="True" />
+                </Grid>
+            </NavigationView>
+
+            <!-- The player bar on Mica, a hairline above it. Leaving the watch page moves the
+                 same picture here, so the film never restarts. -->
+            <Grid
+                x:Name="PlayerBar"
+                Grid.Row="1"
+                Height="84"
+                Padding="12,0"
+                ColumnSpacing="16"
+                Visibility="Collapsed"
+                SizeChanged="OnPlayerBarSizeChanged">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="0" />
+                    <ColumnDefinition Width="2*" MaxWidth="620" />
+                    <ColumnDefinition Width="*" MinWidth="0" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="3" Height="1" Margin="-12,0" VerticalAlignment="Top" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+                <Grid x:Name="MiniNowPlaying" ColumnSpacing="12" VerticalAlignment="Center" Background="Transparent" Tapped="OnNowPlayingTapped" ToolTipService.ToolTip="Open the player">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="MiniPosterColumn" Width="112" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="MiniPoster" Width="112" Height="63" CornerRadius="6" Background="Black">
+                        <playback:VideoSurface x:Name="MiniVideo" Fill="True" IsHitTestVisible="False" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                        <TextBlock x:Name="MiniTitle" Text="Nothing playing" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <TextBlock x:Name="MiniEpisode" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <TextBlock x:Name="MiniState" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel x:Name="MiniTransport" Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                        <Button
+                            x:Name="MiniSkipBackButton"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnMiniSkipBackClick"
+                            ToolTipService.ToolTip="Back 10 seconds"
+                            AutomationProperties.Name="Back 10 seconds">
+                            <FontIcon Glyph="&#xE7A7;" FontSize="16" />
+                        </Button>
+                        <Button
+                            x:Name="MiniPlayPauseButton"
+                            Width="40"
+                            Height="40"
+                            Padding="0"
+                            CornerRadius="20"
+                            Style="{ThemeResource AccentButtonStyle}"
+                            Click="OnMiniPlayPauseClick"
+                            ToolTipService.ToolTip="Play (Space)"
+                            AutomationProperties.Name="Play">
+                            <Grid>
+                                <FontIcon x:Name="MiniPlayPauseIcon" Glyph="&#xE768;" FontSize="16" />
+                                <ProgressRing x:Name="MiniLoading" Width="20" Height="20" IsActive="False" Visibility="Collapsed" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            </Grid>
+                        </Button>
+                        <Button
+                            x:Name="MiniSkipForwardButton"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnMiniSkipForwardClick"
+                            ToolTipService.ToolTip="Ahead 10 seconds"
+                            AutomationProperties.Name="Ahead 10 seconds">
+                            <FontIcon Glyph="&#xE7A6;" FontSize="16" />
+                        </Button>
+                        <Button
+                            x:Name="MiniNextButton"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="OnMiniNextClick"
+                            ToolTipService.ToolTip="Next episode"
+                            AutomationProperties.Name="Next episode">
+                            <FontIcon Glyph="&#xE893;" FontSize="16" />
+                        </Button>
+                    </StackPanel>
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="44" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="44" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="MiniElapsed" VerticalAlignment="Center" TextAlignment="Right" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <Slider
+                            x:Name="MiniScrubber"
+                            Grid.Column="1"
+                            Minimum="0"
+                            Maximum="1"
+                            IsThumbToolTipEnabled="False"
+                            VerticalAlignment="Center"
+                            ValueChanged="OnMiniScrubberValueChanged"
+                            AutomationProperties.Name="Playback position" />
+                        <TextBlock x:Name="MiniTotal" Grid.Column="2" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel x:Name="MiniControls" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+                    <Button
+                        x:Name="MiniMuteButton"
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnMiniMuteClick"
+                        ToolTipService.ToolTip="Mute"
+                        AutomationProperties.Name="Mute">
+                        <FontIcon x:Name="MiniMuteIcon" Glyph="&#xE767;" FontSize="16" />
+                    </Button>
+                    <Slider
+                        x:Name="MiniVolume"
+                        Width="96"
+                        VerticalAlignment="Center"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="100"
+                        ValueChanged="OnMiniVolumeChanged"
+                        AutomationProperties.Name="Volume" />
+                    <Button
+                        x:Name="MiniOpenButton"
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnMiniOpenClick"
+                        ToolTipService.ToolTip="Open the player"
+                        AutomationProperties.Name="Open the player">
+                        <FontIcon Glyph="&#xE8A7;" FontSize="16" />
+                    </Button>
+                    <Button
+                        x:Name="MiniCloseButton"
+                        Width="36"
+                        Height="36"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OnMiniCloseClick"
+                        ToolTipService.ToolTip="Close the player"
+                        AutomationProperties.Name="Close the player">
+                        <FontIcon Glyph="&#xE711;" FontSize="14" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- The small always-on-top window has no title bar of its own; this strip moves it. -->
+        <Grid x:Name="SmallDragStrip" Grid.RowSpan="2" Height="32" VerticalAlignment="Top" Background="Transparent" Visibility="Collapsed" />
+    </Grid>
+</Window>

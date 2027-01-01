@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="OpenStream.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:OpenStream.Helpers"
+    xmlns:controls="using:OpenStream.Controls">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <helpers:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <helpers:StringToVisibilityConverter x:Key="StringToVisibility" />
+            <helpers:SecondsTextConverter x:Key="SecondsText" />
+            <helpers:RemainingTextConverter x:Key="RemainingText" />
+            <helpers:TimeAgoConverter x:Key="TimeAgo" />
+            <helpers:FractionTextConverter x:Key="FractionText" />
+
+            <!-- The card and cover rhythm: 12/10 corners, no shadow, art is the decoration. -->
+            <CornerRadius x:Key="CoverRadius">10</CornerRadius>
+            <CornerRadius x:Key="ThumbRadius">6</CornerRadius>
+
+            <Style x:Key="ShelfItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                <Setter Property="Padding" Value="6" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Top" />
+            </Style>
+
+            <Style x:Key="PosterGridItemStyle" TargetType="GridViewItem" BasedOn="{StaticResource DefaultGridViewItemStyle}">
+                <Setter Property="Padding" Value="8" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Top" />
+            </Style>
+
+            <Style x:Key="DenseRowStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
+
+            <!-- Windows Settings cards: a hairline, the card fill, 4px corners, a 64px row rhythm. -->
+            <Style x:Key="SettingsCard" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+            </Style>
+
+            <Style x:Key="SettingsRow" TargetType="Grid">
+                <Setter Property="MinHeight" Value="64" />
+                <Setter Property="Padding" Value="16,12" />
+                <Setter Property="ColumnSpacing" Value="24" />
+            </Style>
+
+            <Style x:Key="SettingsDivider" TargetType="Border">
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Background" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <Setter Property="Margin" Value="16,0" />
+            </Style>
+
+            <Style x:Key="SettingsToggle" TargetType="ToggleSwitch">
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="OffContent" Value="" />
+                <Setter Property="OnContent" Value="" />
+            </Style>
+
+            <!-- Every card below is at least as tall as it is with a two-line name. A row takes
+                 its height from the cards on screen, so a longer name further along would
+                 otherwise be cut off. -->
+
+            <!-- A poster card: cover, title, one meta line. -->
+            <DataTemplate x:Key="PosterCardTemplate">
+                <StackPanel Width="156" MinHeight="304" Spacing="6">
+                    <Border Height="234" CornerRadius="{StaticResource CoverRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="26" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="156" helpers:Art.Source="{Binding PosterUrl}" Stretch="UniformToFill" />
+                            <Border
+                                Margin="8"
+                                Padding="5,1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                CornerRadius="4"
+                                Background="#CC000000"
+                                Visibility="{Binding RatingText, Converter={StaticResource StringToVisibility}}">
+                                <StackPanel Orientation="Horizontal" Spacing="3">
+                                    <FontIcon Glyph="&#xE735;" FontSize="9" Foreground="#FFFFD166" />
+                                    <TextBlock Text="{Binding RatingText}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="White" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding MetaLine}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- A wide card for new episodes and other landscape-first rows. -->
+            <DataTemplate x:Key="LandscapeCardTemplate">
+                <StackPanel Width="300" MinHeight="243" Spacing="8">
+                    <Border Height="169" CornerRadius="{StaticResource CoverRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="26" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="300" helpers:Art.Source="{Binding BackdropUrl}" Stretch="UniformToFill" />
+                            <Border
+                                Margin="8"
+                                Padding="5,1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                CornerRadius="4"
+                                Background="#CC000000"
+                                Visibility="{Binding RatingText, Converter={StaticResource StringToVisibility}}">
+                                <StackPanel Orientation="Horizontal" Spacing="3">
+                                    <FontIcon Glyph="&#xE735;" FontSize="9" Foreground="#FFFFD166" />
+                                    <TextBlock Text="{Binding RatingText}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="White" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding MetaLine}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- Top 10: a big rank numeral beside the cover, both sitting on the cover's bottom. -->
+            <DataTemplate x:Key="RankedCardTemplate">
+                <Grid Width="210" MinHeight="268" RowSpacing="6" ColumnSpacing="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="198" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="76" />
+                        <ColumnDefinition Width="132" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="{Binding RankText}"
+                        FontSize="48"
+                        FontWeight="Bold"
+                        TextAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,10,8"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <Border Grid.Row="0" Grid.Column="1" Height="198" CornerRadius="{StaticResource CoverRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="24" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="132" helpers:Art.Source="{Binding PosterUrl}" Stretch="UniformToFill" />
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding MetaLine}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </Grid>
+            </DataTemplate>
+
+            <!-- Continue watching: the picture is the card, the progress sits on its lower edge. -->
+            <DataTemplate x:Key="ContinueCardTemplate">
+                <StackPanel Width="304" Spacing="6">
+                    <Border Height="171" CornerRadius="{StaticResource CoverRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="26" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="304" helpers:Art.Source="{Binding BackdropUrl}" Stretch="UniformToFill" />
+                            <Border>
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#00000000" Offset="0.35" />
+                                        <GradientStop Color="#D9000000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <FontIcon
+                                Glyph="&#xE768;"
+                                FontSize="22"
+                                Foreground="White"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Opacity="0.92" />
+                            <Grid VerticalAlignment="Bottom" Padding="12" ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="1">
+                                    <TextBlock Text="{Binding Title}" Foreground="White" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                    <TextBlock Text="{Binding EpisodeLine}" Foreground="#D9FFFFFF" Style="{ThemeResource CaptionTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                </StackPanel>
+                                <!-- In its own column so a long episode title shortens instead of
+                                     running underneath the remaining time. -->
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Text="{Binding Converter={StaticResource RemainingText}}"
+                                    Foreground="#CCFFFFFF"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    VerticalAlignment="Bottom" />
+                            </Grid>
+                            <ProgressBar
+                                Minimum="0"
+                                Maximum="1"
+                                Value="{Binding Fraction}"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,-2" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- A cast member: a round portrait, a name, a role. -->
+            <DataTemplate x:Key="CastCardTemplate">
+                <StackPanel Width="108" MinHeight="162" Spacing="4" Padding="4">
+                    <Border Width="88" Height="88" CornerRadius="44" HorizontalAlignment="Center" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid>
+                            <FontIcon Glyph="&#xE77B;" FontSize="24" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="88" helpers:Art.Source="{Binding ProfileUrl}" Stretch="UniformToFill" />
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Center" TextAlignment="Center" Style="{ThemeResource BodyStrongTextBlockStyle}" MaxLines="2" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Character}" HorizontalAlignment="Center" TextAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" MaxLines="1" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+            </DataTemplate>
+
+            <!-- A history row: what it was, which episode, and when. -->
+            <DataTemplate x:Key="HistoryRowTemplate">
+                <Grid Height="84" ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="144" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="144" Height="81" CornerRadius="{StaticResource ThumbRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Center">
+                        <Grid>
+                            <FontIcon Glyph="&#xE8B2;" FontSize="20" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <Image helpers:Art.Pixels="144" helpers:Art.Source="{Binding BackdropUrl}" Stretch="UniformToFill" />
+                            <ProgressBar Minimum="0" Maximum="1" Value="{Binding Fraction}" VerticalAlignment="Bottom" />
+                        </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <TextBlock Text="{Binding EpisodeLine}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <TextBlock Text="{Binding WatchedAt, Converter={StaticResource TimeAgo}}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <TextBlock
+                        Grid.Column="2"
+                        Text="{Binding WatchedAt, Converter={StaticResource TimeAgo}}"
+                        VerticalAlignment="Center"
+                        Style="{ThemeResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </Grid>
+            </DataTemplate>
+
+            <controls:ShelfCardSelector
+                x:Key="ShelfCardSelector"
+                Poster="{StaticResource PosterCardTemplate}"
+                Ranked="{StaticResource RankedCardTemplate}"
+                Landscape="{StaticResource LandscapeCardTemplate}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

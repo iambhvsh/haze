@@ -1,0 +1,26 @@
+OpenStream for Windows
+  Copyright (C) 2026 Ivor. Licensed under the GNU General Public License,
+  version 3. The full text is in LICENSE.txt beside this file.
+  Source: https://github.com/Ivorisnoob/openstream-windows
+
+It uses these components.
+
+mpv / libmpv (libmpv-2.dll)
+  Licensed under the GNU Lesser General Public License, version 2.1 or later.
+  This is an unmodified LGPL build. It is a separate file, so it can be replaced
+  with another build of the same library.
+  Source:  https://github.com/mpv-player/mpv (commit af4a2cd749)
+  Build:   https://github.com/zhongfly/mpv-winbuild (release 2026-12-23-af4a2cd749)
+  Licence: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+  It includes FFmpeg (LGPL, https://ffmpeg.org) and libass (ISC,
+  https://github.com/libass/libass), among others listed by the build project.
+
+Windows App SDK and WinUI
+  Copyright Microsoft Corporation. https://github.com/microsoft/WindowsAppSDK
+
+.NET
+  Copyright .NET Foundation and contributors. MIT licence. https://github.com/dotnet
+
+Titles and artwork come from TMDB. This product uses the TMDB API but is not
+endorsed or certified by TMDB. Subtitles come from OpenSubtitles.org. Skip times
+for anime come from AniSkip, ani.zip and AniList.

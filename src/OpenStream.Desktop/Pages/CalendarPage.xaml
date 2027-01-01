@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="OpenStream.Pages.CalendarPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OpenStream.Controls"
+    xmlns:helpers="using:OpenStream.Helpers"
+    NavigationCacheMode="Enabled"
+    Loaded="OnPageLoaded">
+    <Page.Resources>
+        <DataTemplate x:Key="UpcomingRowTemplate">
+            <Grid Height="84" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="144" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="144" Height="81" CornerRadius="{StaticResource ThumbRadius}" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Center">
+                    <Grid>
+                        <FontIcon Glyph="&#xE8B2;" FontSize="20" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        <Image helpers:Art.Pixels="144" helpers:Art.Source="{Binding ImageUrl}" Stretch="UniformToFill" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="{Binding Title}" Style="{ThemeResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock Text="{Binding Detail}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+            <StackPanel Margin="26,16,26,40" Spacing="20">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Calendar" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock Text="New episodes and films from your Watch Later and the series you watch." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <ItemsControl x:Name="Days">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Spacing="6" Margin="0,0,0,20">
+                                <TextBlock Text="{Binding Title}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                                <ListView
+                                    ItemsSource="{Binding Items}"
+                                    SelectionMode="None"
+                                    IsItemClickEnabled="True"
+                                    ItemClick="OnItemClick"
+                                    ItemTemplate="{StaticResource UpcomingRowTemplate}"
+                                    ItemContainerStyle="{StaticResource DenseRowStyle}"
+                                    ScrollViewer.VerticalScrollMode="Disabled"
+                                    ScrollViewer.VerticalScrollBarVisibility="Disabled" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ContentPresenter x:Name="SkeletonHost" />
+
+                <Grid x:Name="EmptyHost" MinHeight="260" Visibility="Collapsed">
+                    <controls:ErrorState x:Name="EmptyState" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

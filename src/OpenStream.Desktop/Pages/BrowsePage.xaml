@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="OpenStream.Pages.BrowsePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OpenStream.Controls"
+    NavigationCacheMode="Enabled">
+    <Grid>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+            <StackPanel Margin="26,16,26,40" Spacing="20">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Browse" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Pick a lane and see what is in it." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="KindBox" MinWidth="140" SelectedIndex="0" SelectionChanged="OnKindChanged" AutomationProperties.Name="Movies or series">
+                        <ComboBoxItem Content="Movies" Tag="movie" />
+                        <ComboBoxItem Content="Series" Tag="tv" />
+                    </ComboBox>
+                    <ComboBox x:Name="SortBox" Grid.Column="1" MinWidth="160" SelectedIndex="0" SelectionChanged="OnSortChanged" AutomationProperties.Name="Sort order">
+                        <ComboBoxItem Content="Most popular" Tag="popular" />
+                        <ComboBoxItem Content="Top rated" Tag="rating" />
+                        <ComboBoxItem Content="Newest" Tag="newest" />
+                    </ComboBox>
+                    <TextBlock x:Name="ResultCount" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+
+                <controls:WrapRow x:Name="GenreChips" Spacing="8" />
+
+                <ContentPresenter x:Name="SkeletonHost" Visibility="Collapsed" />
+
+                <GridView
+                    x:Name="ResultsGrid"
+                    SelectionMode="None"
+                    IsItemClickEnabled="True"
+                    ItemClick="OnResultClick"
+                    ItemTemplate="{StaticResource PosterCardTemplate}"
+                    ItemContainerStyle="{StaticResource PosterGridItemStyle}"
+                    ScrollViewer.VerticalScrollMode="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                    ScrollViewer.HorizontalScrollMode="Disabled"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" ItemWidth="172" ItemHeight="326" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                </GridView>
+
+                <Button x:Name="LoadMoreButton" HorizontalAlignment="Center" Click="OnLoadMoreClick" Visibility="Collapsed" Content="Load more" />
+
+                <Grid x:Name="EmptyHost" MinHeight="220" Visibility="Collapsed">
+                    <controls:ErrorState x:Name="EmptyState" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <controls:ErrorState x:Name="Error" Visibility="Collapsed" />
+    </Grid>
+</Page>

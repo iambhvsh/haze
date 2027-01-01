@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="OpenStream.Pages.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OpenStream.Controls"
+    NavigationCacheMode="Disabled"
+    Loaded="OnPageLoaded">
+    <Grid>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+            <StackPanel Margin="26,16,26,40" Spacing="22">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="Search" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Find a film, a series or an anime." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <AutoSuggestBox
+                        x:Name="QueryBox"
+                        MaxWidth="620"
+                        HorizontalAlignment="Left"
+                        PlaceholderText="Search movies, series or anime"
+                        QueryIcon="Find"
+                        TextChanged="OnQueryTextChanged"
+                        QuerySubmitted="OnQuerySubmitted"
+                        AutomationProperties.Name="Search" />
+                    <ComboBox x:Name="FilterBox" Grid.Column="1" MinWidth="130" SelectedIndex="0" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Result type">
+                        <ComboBoxItem Content="All" Tag="all" />
+                        <ComboBoxItem Content="Movies" Tag="movie" />
+                        <ComboBoxItem Content="Series" Tag="tv" />
+                    </ComboBox>
+                    <TextBlock x:Name="ResultCount" Grid.Column="2" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Grid>
+
+                <StackPanel x:Name="RecentSection" Spacing="8" Visibility="Collapsed">
+                    <Grid>
+                        <TextBlock Text="Recent searches" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <HyperlinkButton Content="Clear" HorizontalAlignment="Right" Click="OnClearRecentClick" />
+                    </Grid>
+                    <ItemsControl x:Name="RecentList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding}" Click="OnRecentClick" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel x:Name="TrendingSection" Spacing="8">
+                    <StackPanel Spacing="1">
+                        <TextBlock Text="Trending this week" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="A good place to start." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <GridView
+                        x:Name="TrendingGrid"
+                        SelectionMode="None"
+                        IsItemClickEnabled="True"
+                        ItemClick="OnResultClick"
+                        ItemTemplate="{StaticResource PosterCardTemplate}"
+                        ItemContainerStyle="{StaticResource PosterGridItemStyle}"
+                        ScrollViewer.VerticalScrollMode="Disabled"
+                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                        ScrollViewer.HorizontalScrollMode="Disabled"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <GridView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsWrapGrid Orientation="Horizontal" ItemWidth="172" ItemHeight="326" />
+                            </ItemsPanelTemplate>
+                        </GridView.ItemsPanel>
+                    </GridView>
+                </StackPanel>
+
+                <StackPanel x:Name="ResultsSection" Spacing="10" Visibility="Collapsed">
+                    <GridView
+                        x:Name="ResultsGrid"
+                        SelectionMode="None"
+                        IsItemClickEnabled="True"
+                        ItemClick="OnResultClick"
+                        ItemTemplate="{StaticResource PosterCardTemplate}"
+                        ItemContainerStyle="{StaticResource PosterGridItemStyle}"
+                        ScrollViewer.VerticalScrollMode="Disabled"
+                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                        ScrollViewer.HorizontalScrollMode="Disabled"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <GridView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsWrapGrid Orientation="Horizontal" ItemWidth="172" ItemHeight="326" />
+                            </ItemsPanelTemplate>
+                        </GridView.ItemsPanel>
+                    </GridView>
+                    <Button x:Name="LoadMoreButton" HorizontalAlignment="Center" Click="OnLoadMoreClick" Visibility="Collapsed" Content="Load more" />
+                </StackPanel>
+
+                <Grid x:Name="EmptyHost" MinHeight="220" Visibility="Collapsed">
+                    <controls:ErrorState x:Name="EmptyState" />
+                </Grid>
+
+                <ContentPresenter x:Name="SkeletonHost" Visibility="Collapsed" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <controls:ErrorState x:Name="Error" Visibility="Collapsed" />
+    </Grid>
+</Page>
+

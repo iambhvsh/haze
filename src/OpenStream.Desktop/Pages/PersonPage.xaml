@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="OpenStream.Pages.PersonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:OpenStream.Controls"
+    xmlns:helpers="using:OpenStream.Helpers"
+    NavigationCacheMode="Disabled">
+    <Grid x:Name="PageRoot" SizeChanged="OnPageSizeChanged">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+            <Grid>
+                <StackPanel x:Name="MainPanel" Margin="36,24,36,40" Spacing="28" Visibility="Collapsed">
+                    <Grid x:Name="ProfileGrid" ColumnSpacing="28">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition x:Name="ProfileColumn" Width="190" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Border x:Name="ProfileFrame" Width="190" Height="190" CornerRadius="95" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Top">
+                            <Grid>
+                                <FontIcon Glyph="&#xE77B;" FontSize="40" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <Image x:Name="ProfileImage" Stretch="UniformToFill" />
+                            </Grid>
+                        </Border>
+                        <StackPanel x:Name="ProfileText" Grid.Column="1" Spacing="8" VerticalAlignment="Top">
+                            <TextBlock x:Name="NameText" Style="{ThemeResource TitleTextBlockStyle}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="LifetimeText" Style="{ThemeResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="PlaceText" Style="{ThemeResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="DepartmentText" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <TextBlock x:Name="BiographyText" Style="{ThemeResource BodyTextBlockStyle}" TextWrapping="Wrap" MaxWidth="900" HorizontalAlignment="Left" IsTextSelectionEnabled="True" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel x:Name="CreditsSection" Spacing="8" Visibility="Collapsed">
+                        <TextBlock Text="Known for" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <GridView
+                            x:Name="CreditsGrid"
+                            SelectionMode="None"
+                            IsItemClickEnabled="True"
+                            ItemClick="OnCreditClick"
+                            ItemTemplate="{StaticResource PosterCardTemplate}"
+                            ItemContainerStyle="{StaticResource PosterGridItemStyle}"
+                            ScrollViewer.VerticalScrollMode="Disabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            ScrollViewer.HorizontalScrollMode="Disabled"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid Orientation="Horizontal" ItemWidth="172" ItemHeight="326" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                        </GridView>
+                    </StackPanel>
+                </StackPanel>
+
+                <ContentPresenter x:Name="SkeletonHost" Margin="36,24,36,40" />
+            </Grid>
+        </ScrollViewer>
+
+        <controls:ErrorState x:Name="Error" Visibility="Collapsed" />
+    </Grid>
+</Page>
