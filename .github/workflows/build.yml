@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   # Intel, both jobs: GitHub's Apple silicon Macs (macos-26) are often all taken, and a job that
@@ -17,8 +17,10 @@ jobs:
   mac:
     runs-on: macos-26-intel
     timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # Both apps look for updates by version number, so a release must carry its tag's.
       - name: Check the version
@@ -60,7 +62,7 @@ jobs:
           hdiutil create -volname OpenStream -srcfolder dmg -fs APFS -format ULFO -ov OpenStream.dmg
           ls -lh OpenStream.dmg
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: OpenStream-${{ github.sha }}
           path: OpenStream.dmg
@@ -92,8 +94,10 @@ jobs:
     needs: mac
     runs-on: macos-26-intel
     timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: TMDB key
         env:
@@ -115,7 +119,7 @@ jobs:
           zip -qry OpenStream-iOS.ipa Payload
           ls -lh OpenStream-iOS.ipa
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: OpenStream-iOS-${{ github.sha }}
           path: OpenStream-iOS.ipa
