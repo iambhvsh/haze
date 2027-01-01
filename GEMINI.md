@@ -57,7 +57,7 @@ the code disagree, trust the code and update the doc.
 - Comments explain why, not what.
 - New files get a single-word name: lowercase for dirs, configs, and assets; PascalCase only where
   Kotlin or Android requires it to match the class. Do not rename existing files unless asked.
-- Full rules: `.agent/rules/code-style-guide.md`.
+- Full rules: `.agents/rules/code-style-guide.md`.
 
 ## Gotchas
 
@@ -92,7 +92,7 @@ the code disagree, trust the code and update the doc.
   signing reads `OPENSTREAM_KEYSTORE_PATH`, `OPENSTREAM_KEYSTORE_PASSWORD`,
   `OPENSTREAM_KEY_ALIAS`, `OPENSTREAM_KEY_PASSWORD`.
 
-Load the matching skill from `.agent/skills/` before working in its area:
+Load the matching skill from `.agents/skills/` before working in its area:
 
 | Task | Skill |
 |---|---|
