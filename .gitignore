@@ -27,5 +27,8 @@ shapes.md
 # Local clone of smoothmotion-android
 .smoothmotion/
 
+# Local secrets and signing keys
+secrets/
+
 # Graphify local knowledge graph
 graphify-out/
