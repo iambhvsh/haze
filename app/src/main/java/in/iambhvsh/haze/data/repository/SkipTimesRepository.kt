@@ -84,7 +84,7 @@ class SkipTimesRepository @Inject constructor(
             .header("Accept", "application/json")
             .header("User-Agent", BROWSER_USER_AGENT)
             .build()
-        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null } ?: return null
+        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body.string() else null } ?: return null
         val media = json.decodeFromString(AniListResponse.serializer(), text).data?.page?.media.orEmpty()
             .filter { it.idMal != null }
 
@@ -109,12 +109,12 @@ class SkipTimesRepository @Inject constructor(
         val request = Request.Builder().url(url).header("User-Agent", BROWSER_USER_AGENT).build()
         val text = client.newCall(request).execute().use { response ->
             when {
-                response.isSuccessful -> response.body?.string()
+                response.isSuccessful -> response.body.string()
                 // AniSkip answers 404 when an episode has no submissions.
                 response.code == 404 -> return emptyList()
                 else -> throw java.io.IOException("AniSkip returned HTTP ${response.code}")
             }
-        } ?: return emptyList()
+        }
         val response = json.decodeFromString(AniSkipResponse.serializer(), text)
         if (!response.found) return emptyList()
         return response.results.mapNotNull { result ->

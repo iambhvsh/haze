@@ -126,7 +126,7 @@ class SubtitleFetcher @Inject constructor(
         val request = Request.Builder().url(url).apply { headers.forEach { (name, value) -> header(name, value) } }.build()
         return client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("Subtitle server returned HTTP ${response.code}")
-            response.body?.bytes() ?: throw IOException(context.getString(R.string.dl_empty_sub_response))
+            response.body.bytes()
         }
     }
 

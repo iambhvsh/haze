@@ -31,8 +31,8 @@ android {
         applicationId = "in.iambhvsh.haze"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "3.0"
+        versionCode = 1
+        versionName = "1.0.0"
 
         val localProperties = Properties()
         val localPropertiesFile = rootProject.file("local.properties")

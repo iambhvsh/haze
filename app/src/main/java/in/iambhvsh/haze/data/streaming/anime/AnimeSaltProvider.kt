@@ -85,7 +85,7 @@ class AnimeSaltProvider(
         val videoRaw = runCatching {
             apiClient.newCall(request).execute().use { resp ->
                 if (!resp.isSuccessful) throw IOException("HTTP ${resp.code}")
-                resp.body?.string().orEmpty()
+                resp.body.string().orEmpty()
             }
         }.getOrNull() ?: return null
 

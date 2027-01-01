@@ -95,7 +95,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.domain.model.ExtensionRepo
 import `in`.iambhvsh.haze.domain.model.MarketplaceExtension

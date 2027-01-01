@@ -323,7 +323,7 @@ class DownloadRepositoryImpl @Inject constructor(
                     .url(server.url)
                     .apply { server.headers.forEach { (name, value) -> header(name, value) } }
                     .build()
-            ).execute().use { response -> if (response.isSuccessful) response.body?.string() else null }
+            ).execute().use { response -> if (response.isSuccessful) response.body.string() else null }
         }.getOrNull() ?: return server.url
 
         if ("#EXT-X-STREAM-INF" !in body) return server.url

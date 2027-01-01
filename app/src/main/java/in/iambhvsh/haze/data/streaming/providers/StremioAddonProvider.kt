@@ -156,7 +156,7 @@ class StremioAddonProvider(
         probeClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return@use null
             val head = ByteArray(16)
-            val read = response.body?.byteStream()?.read(head) ?: -1
+            val read = response.body.byteStream().read(head)
             if (read <= 0) return@use null
             val start = String(head, 0, read, Charsets.ISO_8859_1).trimStart()
             val plays = when {

@@ -49,12 +49,12 @@ class VidkingDirectApi @Inject constructor(
                 val refreshedSeed = seed(identity.tmdbId, forceRefresh = true)
                 requestSources(spec, identity, refreshedSeed).use { retry ->
                     if (!retry.isSuccessful) throw IOException("${spec.name} returned HTTP ${retry.code}")
-                    decryptPayload(retry.body?.string().orEmpty(), refreshedSeed.value, identity.tmdbId)
+                    decryptPayload(retry.body.string().orEmpty(), refreshedSeed.value, identity.tmdbId)
                 }
             } else {
                 response.use {
                     if (!it.isSuccessful) throw IOException("${spec.name} returned HTTP ${it.code}")
-                    decryptPayload(it.body?.string().orEmpty(), firstSeed.value, identity.tmdbId)
+                    decryptPayload(it.body.string().orEmpty(), firstSeed.value, identity.tmdbId)
                 }
             }
             payload.toVideoServers(spec)
@@ -109,7 +109,7 @@ class VidkingDirectApi @Inject constructor(
             val request = Request.Builder().url(url).build()
             val payload = client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("Vidking seed returned HTTP ${response.code}")
-                json.decodeFromString<SeedResponse>(response.body?.string().orEmpty())
+                json.decodeFromString<SeedResponse>(response.body.string().orEmpty())
             }
             SeedCacheEntry(payload.seed, now + payload.ttlMs).also { seeds[mediaId] = it }
         }

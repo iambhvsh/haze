@@ -43,7 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.images.TmdbImages
 import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization

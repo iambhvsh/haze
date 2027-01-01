@@ -117,7 +117,7 @@ class SubSourceRepository @Inject constructor(
             .header("User-Agent", BROWSER_USER_AGENT)
             .post(body.toRequestBody("application/json".toMediaType()))
             .build()
-        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null } ?: return null
+        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body.string() else null } ?: return null
         return json.parseToJsonElement(text).jsonObject["results"]?.jsonArray
             ?.firstOrNull()?.jsonObject?.get("link")?.jsonPrimitive?.contentOrNull
             ?.takeIf { it.startsWith("/") }
@@ -128,7 +128,7 @@ class SubSourceRepository @Inject constructor(
             .url("$API$path?language=$language")
             .header("User-Agent", BROWSER_USER_AGENT)
             .build()
-        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null } ?: return emptyList()
+        val text = client.newCall(request).execute().use { if (it.isSuccessful) it.body.string() else null } ?: return emptyList()
         return json.parseToJsonElement(text).jsonObject["subtitles"]?.jsonArray.orEmpty().mapNotNull { element ->
             val row = element as? JsonObject ?: return@mapNotNull null
             Row(
@@ -186,7 +186,7 @@ class SubSourceRepository @Inject constructor(
             val request = Request.Builder().url(detailUrl).header("User-Agent", BROWSER_USER_AGENT).build()
             val text = client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("SubSource returned HTTP ${response.code}")
-                response.body?.string().orEmpty()
+                response.body.string().orEmpty()
             }
             val token = Json.parseToJsonElement(text).jsonObject["subtitle"]?.jsonObject
                 ?.get("download_token")?.jsonPrimitive?.contentOrNull

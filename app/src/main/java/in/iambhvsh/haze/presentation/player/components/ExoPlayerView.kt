@@ -49,6 +49,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeDown
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -852,8 +855,7 @@ fun ExoPlayerView(
                             format.label != null -> format.label!!
                             format.language != null -> {
                                 val lang = format.language!!
-                                val locale = if (lang.length <= 3) java.util.Locale(lang) 
-                                             else try { java.util.Locale.forLanguageTag(lang.replace("_", "-")) } catch(e:Exception) { java.util.Locale.ENGLISH }
+                                val locale = java.util.Locale.forLanguageTag(lang.replace("_", "-"))
                                 
                                 val display = locale.getDisplayLanguage(java.util.Locale.getDefault())
                                 if (display.isNotEmpty() && !display.equals(lang, ignoreCase = true)) display else lang.uppercase()
@@ -1097,7 +1099,7 @@ fun ExoPlayerView(
         } 
         // CASE 2: Subtitles arrived later (API finish) -> Hot Update
         else if (embeddable.isNotEmpty() &&
-                 currentMediaItem?.localConfiguration?.subtitleConfigurations?.size != embeddable.size) {
+                 currentMediaItem.localConfiguration?.subtitleConfigurations?.size != embeddable.size) {
             
             val currentPosition = exoPlayer.currentPosition
             val wasPlaying = exoPlayer.isPlaying
@@ -1770,9 +1772,9 @@ fun ExoPlayerView(
         ) {
             LevelBar(
                 icon = when {
-                    volume <= 0f -> Icons.Default.VolumeOff
-                    volume < 0.5f -> Icons.Default.VolumeDown
-                    else -> Icons.Default.VolumeUp
+                    volume <= 0f -> Icons.AutoMirrored.Filled.VolumeOff
+                    volume < 0.5f -> Icons.AutoMirrored.Filled.VolumeDown
+                    else -> Icons.AutoMirrored.Filled.VolumeUp
                 },
                 value = volume,
                 label = stringResource(R.string.sheet_volume)

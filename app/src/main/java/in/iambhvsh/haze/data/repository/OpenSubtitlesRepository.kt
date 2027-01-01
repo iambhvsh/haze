@@ -106,7 +106,7 @@ class OpenSubtitlesRepository @Inject constructor(
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return@runCatching emptyList()
-            val root = json.parseToJsonElement(response.body?.string().orEmpty()) as? JsonArray
+            val root = json.parseToJsonElement(response.body.string().orEmpty()) as? JsonArray
                 ?: return@runCatching emptyList()
             root.mapNotNull { element ->
                 val item = element as? JsonObject ?: return@mapNotNull null

@@ -47,7 +47,7 @@ class MetadataHttpCacheTest {
         .build()
 
     private fun OkHttpClient.get(path: String = "/3/movie/550"): Pair<Int, String> =
-        newCall(Request.Builder().url(server.url(path)).build()).execute().use { it.code to it.body!!.string() }
+        newCall(Request.Builder().url(server.url(path)).build()).execute().use { it.code to it.body.string() }
 
     @Test
     fun freshAnswerComesFromDiskWithoutAskingAgain() {

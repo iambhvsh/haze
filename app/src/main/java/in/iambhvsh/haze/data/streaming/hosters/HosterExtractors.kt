@@ -225,7 +225,7 @@ class HosterExtractors @Inject constructor(
             .build()
         return client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("${response.request.url.host} returned HTTP ${response.code}")
-            response.body?.string().orEmpty()
+            response.body.string().orEmpty()
         }
     }
 

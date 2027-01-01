@@ -60,7 +60,7 @@ class ExtensionRepoClient @Inject constructor(
             if (!response.isSuccessful) {
                 throw IOException("HTTP ${response.code} from ${response.request.url.host}")
             }
-            val body = response.body?.string().orEmpty()
+            val body = response.body.string().orEmpty()
             if (body.isBlank()) throw IOException("Empty response from ${response.request.url.host}")
             return body
         }

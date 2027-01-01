@@ -58,7 +58,7 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Icon
@@ -182,7 +182,7 @@ fun TvDetailsScreen(
                                 ),
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                if (showLatest && latest != null) {
+                                if (showLatest) {
                                     item(key = "latest") {
                                         SeasonTab(
                                             label = stringResource(R.string.details_latest) + "  " +

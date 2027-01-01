@@ -62,7 +62,7 @@ internal class StremioAddonClient(
             .build()
         val body = client.newCall(request).execute().use { response ->
             when {
-                response.isSuccessful -> response.body?.string()
+                response.isSuccessful -> response.body.string()
                 // Many add-ons answer 404 for titles they don't have.
                 response.code == 404 -> null
                 else -> throw IOException("$displayName returned HTTP ${response.code}")

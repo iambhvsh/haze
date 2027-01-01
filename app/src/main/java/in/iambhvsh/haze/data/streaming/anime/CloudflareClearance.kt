@@ -69,7 +69,7 @@ class CloudflareClearance @Inject constructor(
                 if (referer != null) header("Referer", referer)
             }
             .build()
-        return client.newCall(request).execute().use { it.code to (it.body?.string().orEmpty()) }
+        return client.newCall(request).execute().use { it.code to (it.body.string().orEmpty()) }
     }
 
     @SuppressLint("SetJavaScriptEnabled")

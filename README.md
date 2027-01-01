@@ -9,8 +9,8 @@
 Browse what's trending, pick up where you left off, and watch with a real player:
 quality switching, subtitles, dubs, downloads and picture-in-picture.
 
-[![Latest release](https://img.shields.io/github/v/release/iambhvsh/haze?color=FF5F8A&label=release)](https://github.com/iambhvsh/haze/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-1A1030)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/iambhvsh/haze?color=8A94B8&label=release)](https://github.com/iambhvsh/haze/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-12131F)](LICENSE)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 

@@ -181,7 +181,7 @@ class WebEmbedResolver @Inject constructor(
                     ).execute().use { response ->
                         when {
                             response.code == 404 || response.code == 410 -> NativeLookupResult(isDeadHost = true) to null
-                            response.isSuccessful -> null to response.body?.string()
+                            response.isSuccessful -> null to response.body.string()
                             else -> null to null
                         }
                     }

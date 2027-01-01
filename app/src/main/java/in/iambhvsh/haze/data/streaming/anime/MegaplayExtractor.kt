@@ -33,7 +33,7 @@ internal fun OkHttpClient.fetch(url: String, headers: Map<String, String> = empt
             .build()
     ).execute().use { response ->
         if (response.code != 200) throw IOException("${response.request.url.host} returned HTTP ${response.code}")
-        response.body?.string().orEmpty()
+        response.body.string().orEmpty()
     }
 
 /** Height of the best rendition a master playlist lists, as a quality. */

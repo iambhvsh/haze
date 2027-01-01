@@ -200,7 +200,7 @@ class StreamProbe @Inject constructor(
             .build()
         probeClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return null
-            val body = response.body ?: return null
+            val body = response.body
             val input = body.byteStream()
             val buffer = ByteArray(limit)
             var total = 0

@@ -176,7 +176,7 @@ class AnimeEpisodeMapper @Inject constructor(
         val body = client.newCall(request).execute().use { response ->
             if (response.code == 404) return null
             if (!response.isSuccessful) throw IOException("AniList returned HTTP ${response.code}")
-            response.body?.string().orEmpty()
+            response.body.string().orEmpty()
         }
         return json.parseToJsonElement(body).jsonObject["data"]?.jsonObject?.get("Media") as? JsonObject
     }
@@ -201,7 +201,7 @@ class AnimeEpisodeMapper @Inject constructor(
             Request.Builder().url(url).header("User-Agent", BROWSER_USER_AGENT).build()
         ).execute().use { response ->
             when {
-                response.isSuccessful -> response.body?.string()
+                response.isSuccessful -> response.body.string()
                 response.code == 404 -> null
                 else -> throw IOException("${response.request.url.host} returned HTTP ${response.code}")
             }

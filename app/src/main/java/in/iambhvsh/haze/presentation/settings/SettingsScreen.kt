@@ -6,6 +6,9 @@ import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Launch
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.Backup
@@ -98,7 +101,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import `in`.iambhvsh.haze.BuildConfig
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.backup.LibraryBackup
@@ -401,7 +404,7 @@ fun SettingsScreen(
                     entries = listOf(
                         entry.choice(
                             key = "start-screen",
-                            icon = Icons.Default.Launch,
+                            icon = Icons.AutoMirrored.Filled.Launch,
                             title = stringResource(R.string.st_start_screen),
                             summary = stringResource(R.string.st_start_screen_hint),
                             options = StartScreen.entries.map { it to stringResource(startScreenLabel(it)) },
@@ -457,7 +460,7 @@ fun SettingsScreen(
                         ),
                         entry.choice(
                             key = "volume-boost",
-                            icon = Icons.Default.VolumeUp,
+                            icon = Icons.AutoMirrored.Filled.VolumeUp,
                             title = stringResource(R.string.sheet_volume_boost),
                             summary = stringResource(R.string.st_volume_boost_hint),
                             options = VolumeBooster.BOOST_PRESETS.map {
@@ -686,7 +689,7 @@ fun SettingsScreen(
                         ),
                         entry.switch(
                             key = "volume-swipe",
-                            icon = Icons.Default.VolumeUp,
+                            icon = Icons.AutoMirrored.Filled.VolumeUp,
                             title = stringResource(R.string.cz_video_volume),
                             summary = stringResource(R.string.cz_video_volume_sub),
                             checked = gestures.volumeSwipe,
@@ -904,7 +907,7 @@ fun SettingsScreen(
                     entries = listOf(
                         entry.choice(
                             key = "search-order",
-                            icon = Icons.Default.Sort,
+                            icon = Icons.AutoMirrored.Filled.Sort,
                             title = stringResource(R.string.sheet_search_order),
                             summary = stringResource(
                                 when (appSettings.sourceSearchMode) {
