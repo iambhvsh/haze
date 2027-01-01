@@ -40,6 +40,7 @@ the code disagree, trust the code and update the doc.
 ```sh
 ./gradlew :app:compileDebugKotlin          # compile check
 ./gradlew :app:testDebugUnitTest           # JVM unit tests
+./gradlew :app:ktlintCheck :app:detekt     # formatting and static analysis
 ./gradlew :app:connectedDebugAndroidTest   # instrumented / E2E tests (device or emulator, only when asked)
 ./gradlew installDebug                     # build and install in.iambhvsh.haze.debug, only when asked
 ```
