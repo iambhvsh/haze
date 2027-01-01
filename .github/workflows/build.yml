@@ -1,0 +1,145 @@
+name: Build
+
+on:
+  push:
+    branches: [main, beta]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # Intel, both jobs: GitHub's Apple silicon Macs (macos-26) are often all taken, and a job that
+  # waits 15 minutes for one is cancelled. The apps are built for the same devices either way; Intel is slower.
+  mac:
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # Both apps look for updates by version number, so a release must carry its tag's.
+      - name: Check the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          versions=$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' OpenStream.xcodeproj/project.pbxproj | sort -u)
+          if [ "v$versions" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::MARKETING_VERSION is $versions in the project, but the tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Test OpenStreamCore
+        run: |
+          set -o pipefail
+          cd OpenStreamCore
+          swift test 2>&1 | tail -n 30
+
+      # The key comes from the repository's secrets; pull requests from forks build without one.
+      - name: TMDB key
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: printf 'TMDB_API_KEY = %s\n' "$TMDB_API_KEY" > Config/Secrets.xcconfig
+
+      - name: Build universal app
+        run: |
+          set -o pipefail
+          xcodebuild -project OpenStream.xcodeproj -scheme OpenStreamMac -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            build 2>&1 | tee build.log | tail -n 40 \
+            || { echo "::group::Errors"; grep -E "error:" build.log | sort -u | head -100; echo "::endgroup::"; exit 1; }
+          lipo -info build/Build/Products/Release/OpenStream.app/Contents/MacOS/OpenStream
+
+      - name: Package .dmg
+        run: |
+          mkdir dmg
+          cp -R build/Build/Products/Release/OpenStream.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname OpenStream -srcfolder dmg -fs APFS -format ULFO -ov OpenStream.dmg
+          ls -lh OpenStream.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenStream-${{ github.sha }}
+          path: OpenStream.dmg
+          retention-days: 30
+
+      # A draft until the ios job has added the iPhone app, so nobody finds half a release. The notes
+      # are this version's part of the changelog; the Mac app shows them when it offers the update.
+      - name: Draft the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no part for ${GITHUB_REF_NAME#v}"
+            exit 1
+          fi
+          cat >> notes.md <<'EOF'
+
+          ### Install
+          - **Mac:** open `OpenStream.dmg` and drag OpenStream into Applications. The first time, go to System Settings → Privacy & Security → **Open Anyway**. Needs macOS 26.
+          - **iPhone and iPad:** add the source from the README to SideStore or AltStore, or install `OpenStream-iOS.ipa` with the sideloading app you use. Needs iOS 26.1.
+          EOF
+          gh release create "$GITHUB_REF_NAME" OpenStream.dmg --draft --title "OpenStream $GITHUB_REF_NAME" --notes-file notes.md
+
+  # Unsigned: people sign it with their own Apple ID when sideloading.
+  ios:
+    needs: mac
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: TMDB key
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: printf 'TMDB_API_KEY = %s\n' "$TMDB_API_KEY" > Config/Secrets.xcconfig
+
+      - name: Build iPhone and iPad app
+        run: |
+          set -o pipefail
+          xcodebuild -project OpenStream.xcodeproj -scheme OpenStreamiOS -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log | tail -n 40 \
+            || { echo "::group::Errors"; grep -E "error:" build.log | sort -u | head -100; echo "::endgroup::"; exit 1; }
+
+      - name: Package .ipa
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/OpenStream.app Payload/
+          zip -qry OpenStream-iOS.ipa Payload
+          ls -lh OpenStream-iOS.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenStream-iOS-${{ github.sha }}
+          path: OpenStream-iOS.ipa
+          retention-days: 30
+
+      # The mac job has drafted the release by now. It goes out before the source below points at it.
+      - name: Add to the release and publish it
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" OpenStream-iOS.ipa --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false
+
+      # People's SideStore and AltStore read source.json from main, whichever branch was tagged.
+      - name: Update the SideStore source
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch origin main
+          git worktree add main-branch origin/main
+          [ -f main-branch/source.json ] || cp source.json main-branch/source.json
+          scripts/add-to-source.sh OpenStream-iOS.ipa "$GITHUB_REF_NAME" main-branch/source.json
+          cd main-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "Add $GITHUB_REF_NAME to the SideStore source"
+          git push origin HEAD:main
