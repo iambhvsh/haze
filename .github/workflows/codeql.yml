@@ -12,11 +12,10 @@
 name: "CodeQL Advanced"
 
 on:
-  # Pull requests target beta (see build.yml), so it is scanned like main.
   push:
-    branches: [ "main", "beta" ]
+    branches: [ "android" ]
   pull_request:
-    branches: [ "main", "beta" ]
+    branches: [ "android" ]
   schedule:
     - cron: '20 21 * * 2'
   workflow_dispatch:
