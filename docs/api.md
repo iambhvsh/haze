@@ -59,7 +59,7 @@ Status codes:
 
 - `GET /anime/anizip/mappings`
   - Upstream: `https://api.ani.zip/mappings`
-  - Allowed query params (at least one required): `tmdb_id`, `anilist_id`, `mal_id`, `thetvdb_id`, `imdb_id`, `type`.
+  - Allowed query params (at least one required): `tmdb_id`, `themoviedb_id`, `anilist_id`, `mal_id`, `thetvdb_id`, `imdb_id`, `type`.
   - Cache TTL: 86400s.
 
 - `GET /anime/aniskip/skip-times/:malId/:episode`

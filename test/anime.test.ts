@@ -5,6 +5,8 @@ describe("buildAniZipUrl", () => {
   it("forwards allowlisted mapping query params", () => {
     const url = buildAniZipUrl(new URLSearchParams({ tmdb_id: "550", evil: "1" }));
     expect(url?.toString()).toBe("https://api.ani.zip/mappings?tmdb_id=550");
+    const tmdbUrl = buildAniZipUrl(new URLSearchParams({ themoviedb_id: "224377" }));
+    expect(tmdbUrl?.toString()).toBe("https://api.ani.zip/mappings?themoviedb_id=224377");
   });
 
   it("returns null when no valid query params are provided", () => {

@@ -3,6 +3,7 @@ const ANISKIP_BASE_URL = "https://api.aniskip.com/v2/skip-times";
 
 const ANIZIP_ALLOWED_QUERY_KEYS = new Set([
   "tmdb_id",
+  "themoviedb_id",
   "anilist_id",
   "mal_id",
   "thetvdb_id",
