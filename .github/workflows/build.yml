@@ -42,11 +42,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Bots that push on the owner's behalf. Everything else has to earn it
-          # through repository membership.
-          # read -a splits on whitespace without pathname expansion, which the
-          # bracketed bot logins need: unquoted `claude[bot]` is a glob pattern.
-          read -r -a TRUSTED <<< "${REPO_OWNER} claude claude[bot] claude-bot claude-code[bot] ${EXTRA_TRUSTED//,/ }"
+          # Only the repository owner and logins explicitly listed in the
+          # TRUSTED_ACTORS repo variable are trusted by default.
+          read -r -a TRUSTED <<< "${REPO_OWNER} ${EXTRA_TRUSTED//,/ }"
 
           actor_is_trusted() {
             local candidate
