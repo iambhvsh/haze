@@ -2,9 +2,10 @@ name: Build
 
 on:
   push:
-    branches: [main, beta]
+    branches: [apple]
     tags: ["v*"]
   pull_request:
+    branches: [apple]
   workflow_dispatch:
 
 permissions:
@@ -129,17 +130,17 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" OpenStream-iOS.ipa --clobber
           gh release edit "$GITHUB_REF_NAME" --draft=false
 
-      # People's SideStore and AltStore read source.json from main, whichever branch was tagged.
+      # People's SideStore and AltStore read source.json from apple, whichever branch was tagged.
       - name: Update the SideStore source
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          git fetch origin main
-          git worktree add main-branch origin/main
-          [ -f main-branch/source.json ] || cp source.json main-branch/source.json
-          scripts/add-to-source.sh OpenStream-iOS.ipa "$GITHUB_REF_NAME" main-branch/source.json
-          cd main-branch
+          git fetch origin apple
+          git worktree add apple-branch origin/apple
+          [ -f apple-branch/source.json ] || cp source.json apple-branch/source.json
+          scripts/add-to-source.sh OpenStream-iOS.ipa "$GITHUB_REF_NAME" apple-branch/source.json
+          cd apple-branch
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source.json
           git commit -m "Add $GITHUB_REF_NAME to the SideStore source"
-          git push origin HEAD:main
+          git push origin HEAD:apple
