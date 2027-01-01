@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.080Z" hostname="Bhaveshs-MacBook-Air.local" time="0.036">
+  <properties/>
+  <testcase name="entries without an id are dropped" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.008"/>
+  <testcase name="a pasted subtitle add-on is used for subtitles only" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.016"/>
+  <testcase name="maps entry fields onto a manifest" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.009"/>
+  <testcase name="a pasted add-on with only catalogs is not usable" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.0"/>
+  <testcase name="direct engine without an endpoint cannot run" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.001"/>
+  <testcase name="unknown engines are parsed but not runnable" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.0"/>
+  <testcase name="parses repository object with inline extensions" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.0"/>
+  <testcase name="keeps good entries when one entry is malformed" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.001"/>
+  <testcase name="parses bare array index like Mihon style repositories" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.0"/>
+  <testcase name="manifests declaring a future api version are not installable" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.0"/>
+  <testcase name="timestamps accept iso dates epoch millis and nothing" classname="in.iambhvsh.haze.data.extensions.ExtensionIndexParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

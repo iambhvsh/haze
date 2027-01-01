@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.347Z" hostname="Bhaveshs-MacBook-Air.local" time="0.008">
+  <properties/>
+  <testcase name="turkishCodepageIsGuessedWithoutLanguage" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.002"/>
+  <testcase name="utf16WithoutBomIsRecognised" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.001"/>
+  <testcase name="turkishCodepageIsReadByLanguage" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.0"/>
+  <testcase name="otherLanguagesUseTheirCodepage" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.004"/>
+  <testcase name="westernTextStaysWindows1252" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.001"/>
+  <testcase name="cyrillicCodepageIsReadByLanguageOrGuessed" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.0"/>
+  <testcase name="byteOrderMarksDecideAndAreDropped" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.0"/>
+  <testcase name="validUtf8IsReadAsUtf8WhateverTheLanguage" classname="in.iambhvsh.haze.data.subtitles.SubtitleCharsetTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

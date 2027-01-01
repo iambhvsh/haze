@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.streaming.StreamProbeTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.217Z" hostname="Bhaveshs-MacBook-Air.local" time="0.069">
+  <properties/>
+  <testcase name="playbackHeadersAreSentToTheSource" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.034"/>
+  <testcase name="aJsonErrorIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="plaintextErrorBodyIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="aMissingFileIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="encryptedHlsPlaylistWithDeadKeyUriIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="aForbiddenHostIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.001"/>
+  <testcase name="anHtmlErrorPageIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="aProgressiveFileIsPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="aPlaylistWhoseSegmentsAreGoneIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.003"/>
+  <testcase name="hlsMediaPlaylistWithALiveSegmentIsPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.003"/>
+  <testcase name="masterPlaylistIsFollowedToItsFirstVariantAndSegment" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.004"/>
+  <testcase name="aHlsSegmentRequestHonoursItsByteRange" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.004"/>
+  <testcase name="aDashManifestIsPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <testcase name="aPlaylistWithNoSegmentsIsNotPlayable" classname="in.iambhvsh.haze.data.streaming.StreamProbeTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

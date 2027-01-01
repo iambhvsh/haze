@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.presentation.downloads.UpNextTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.383Z" hostname="Bhaveshs-MacBook-Air.local" time="0.001">
+  <properties/>
+  <testcase name="starts over when all are seen" classname="in.iambhvsh.haze.presentation.downloads.UpNextTest" time="0.0"/>
+  <testcase name="finds one that was skipped once the last is seen" classname="in.iambhvsh.haze.presentation.downloads.UpNextTest" time="0.0"/>
+  <testcase name="goes back to the one left half way" classname="in.iambhvsh.haze.presentation.downloads.UpNextTest" time="0.001"/>
+  <testcase name="starts at the first when nothing was watched" classname="in.iambhvsh.haze.presentation.downloads.UpNextTest" time="0.0"/>
+  <testcase name="goes on after the one just finished, not back to an older half" classname="in.iambhvsh.haze.presentation.downloads.UpNextTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

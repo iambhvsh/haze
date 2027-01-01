@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.domain.model.StreamQualityCapTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.374Z" hostname="Bhaveshs-MacBook-Air.local" time="0.001">
+  <properties/>
+  <testcase name="a 4K cap admits everything" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.001"/>
+  <testcase name="maxRankForHeight steps down through the scale" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.0"/>
+  <testcase name="no cap admits everything" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.0"/>
+  <testcase name="a 720p cap admits 720p and below but not 1080p" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.0"/>
+  <testcase name="a 1080p cap admits 1080p and below but not 1440p or 4K" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.0"/>
+  <testcase name="an adaptive stream is always admitted regardless of the cap" classname="in.iambhvsh.haze.domain.model.StreamQualityCapTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

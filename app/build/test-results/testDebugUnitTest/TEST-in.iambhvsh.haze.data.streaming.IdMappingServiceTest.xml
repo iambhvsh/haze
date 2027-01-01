@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.200Z" hostname="Bhaveshs-MacBook-Air.local" time="0.0">
+  <properties/>
+  <testcase name="entry older than ttl is expired" classname="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" time="0.0"/>
+  <testcase name="entry a day under the ttl is still fresh" classname="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" time="0.0"/>
+  <testcase name="entry at the ttl is expired" classname="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" time="0.0"/>
+  <testcase name="resolvedAt in the future counts as not fresh" classname="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" time="0.0"/>
+  <testcase name="entry saved just now counts as fresh" classname="in.iambhvsh.haze.data.streaming.IdMappingServiceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

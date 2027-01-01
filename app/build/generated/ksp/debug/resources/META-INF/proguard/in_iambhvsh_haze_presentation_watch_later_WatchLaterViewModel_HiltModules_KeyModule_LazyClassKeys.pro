@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class in.iambhvsh.haze.presentation.watch_later.WatchLaterViewModel

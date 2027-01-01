@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.cache.CacheBudgetTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:13.781Z" hostname="Bhaveshs-MacBook-Air.local" time="0.016">
+  <properties/>
+  <testcase name="a folder that exists but cannot be measured hands back the wanted size" classname="in.iambhvsh.haze.data.cache.CacheBudgetTest" time="0.009"/>
+  <testcase name="a folder that is not on disk hands back the wanted size" classname="in.iambhvsh.haze.data.cache.CacheBudgetTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

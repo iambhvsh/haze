@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.domain.model.ProfilePictureTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.369Z" hostname="Bhaveshs-MacBook-Air.local" time="0.004">
+  <properties/>
+  <testcase name="anything unreadable is still somebody" classname="in.iambhvsh.haze.domain.model.ProfilePictureTest" time="0.001"/>
+  <testcase name="the icons profiles used to have become characters" classname="in.iambhvsh.haze.domain.model.ProfilePictureTest" time="0.0"/>
+  <testcase name="a face and its photo come back as they were saved" classname="in.iambhvsh.haze.domain.model.ProfilePictureTest" time="0.003"/>
+  <testcase name="a photo can only be a file name" classname="in.iambhvsh.haze.domain.model.ProfilePictureTest" time="0.0"/>
+  <testcase name="a photo stays on the device" classname="in.iambhvsh.haze.domain.model.ProfilePictureTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

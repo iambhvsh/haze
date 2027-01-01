@@ -1,0 +1,986 @@
+-- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:132:9-140:20
+	android:grantUriPermissions
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:136:13-47
+	android:authorities
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:134:13-60
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:135:13-37
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:133:13-62
+manifest
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:2:1-143:12
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:2:1-143:12
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:2:1-143:12
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:2:1-143:12
+MERGED from [com.google.android.material:material:1.14.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7d1de8bd59317655a0aa4f7af0ccda77/transformed/material-1.14.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media3:media3-exoplayer-hls:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93ba3b314c10108c242981d114576aad/transformed/media3-exoplayer-hls-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer-dash:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ecb5e6a2b6552c7ce4ca121d89292b7/transformed/media3-exoplayer-dash-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-ui:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c9b0fe47202a9934800afb207e6e57d/transformed/smoothmotion-ui-0.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-media3:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bcb246b807f91f8a4534debcc7a90aef/transformed/smoothmotion-media3-0.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:17:1-25:12
+MERGED from [androidx.media3:media3-ui:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1128c7c86659fabbb392b9a41c13c29a/transformed/media3-ui-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:17:1-46:12
+MERGED from [androidx.media3:media3-extractor:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/150a805e3b514515453e548519d1bd37/transformed/media3-extractor-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-container:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d0cbcb32e9f790b04ade416f63d56b7f/transformed/media3-container-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-effect:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34897d8457d40ff7e61fff9b7826132a/transformed/media3-effect-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-datasource:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1a550545bc7bbea39a7eff5e374d79c4/transformed/media3-datasource-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-decoder:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4fa710796e9afd2fbc73e93c111cff90/transformed/media3-decoder-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-database:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/afa9b4b1bf50526b17becf2f7b25e76a/transformed/media3-database-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-common:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b3e68eb862ccd930fcae0bfdad9341c/transformed/media3-common-1.11.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media3:media3-cast:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/eb7b85fd52910c19043f13dafd39d776/transformed/media3-cast-1.11.2/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:2:1-28:12
+MERGED from [com.google.android.gms:play-services-cast:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f8787325a4a0fb95c8f01fd9ed340289/transformed/play-services-cast-22.3.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.mediarouter:mediarouter:1.8.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba9e56995752c0f243ce94e41022e9ab/transformed/mediarouter-1.8.1/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a8abb3bce1f4a7f32e114dc395702bd7/transformed/coil-network-okhttp/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dfe77a4d627d1ca35341e689e4520d64/transformed/coil-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/8d0b8cd8742b1c9219c13b3156843b97/transformed/coil/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34f336855ca84b80b021c7f9e460c101/transformed/coil-compose-core/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5a0eb4c5e4d085aced0e40d89222aa78/transformed/coil-network-core/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97e15c08ac06b601c3e07cdd80fccdc7/transformed/coil-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/17a67934fb4d01bf2f2aa68ce5d8dbed/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3a767a432d60323c333f279984d47531/transformed/constraintlayout-2.2.1/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.appcompat:appcompat:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/db21fe35b3496f9e00c48d02b6056ca9/transformed/appcompat-1.8.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.hilt:hilt-navigation-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/54f6dfa4a1a9b72d25b04718d372814d/transformed/hilt-navigation-compose-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d7e2bf67800ffa4b88ce23a37647c19f/transformed/hilt-lifecycle-viewmodel-compose-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/045421de6ba06da0311f318789f72c1b/transformed/hilt-lifecycle-viewmodel-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.dagger:hilt-android:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93914a7c34a7ab7df7bbf99293bf2a2e/transformed/hilt-android-2.61/AndroidManifest.xml:16:1-19:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2b4b9f5a6333d5dc5d73a8d9e5205d3e/transformed/viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-flags:18.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0e7ca5eded095a1e9ab791c06c529d00/transformed/play-services-flags-18.1.0/AndroidManifest.xml:2:1-6:12
+MERGED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:16:1-24:12
+MERGED from [com.google.android.gms:play-services-tasks:18.3.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/efc7311c8b9e9e84361775aa57c05aaf/transformed/play-services-tasks-18.3.2/AndroidManifest.xml:2:1-6:12
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:16:1-26:12
+MERGED from [androidx.fragment:fragment:1.5.4] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b2772ca143f48a5ec20c26b6d5c2da/transformed/fragment-1.5.4/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.tv:tv-material:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6c165ffe1c3543e9084a8da2d5bd21f/transformed/tv-material-1.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/df698dc303d9044bb973b2f81a529200/transformed/material3-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-window-size-class-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/53fae387f651dea7e68eedeee05f46f4/transformed/material3-window-size-class/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/30f357662130444b888b7f20372dc1a7/transformed/navigation-runtime/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/896125910e26339271137cd1b479dc21/transformed/navigation-common/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-compose-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fe4a0b2e63dee3970a1cefc6f8b25ed/transformed/navigation-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9d5519aa242896c1cf68649540e639d7/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/57fb1732bf952fed46d5a0462d728910/transformed/foundation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b3260a0717cfd3013dcd3a97c92b18f/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad6372b916abaf7d99e6050daea85bab/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/61ccd19a2efb21ea366e146ef03af1a9/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9fe17aae3e2670d4bf93342700364d31/transformed/material-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/86253692d33ee601e006dc9018000d42/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ff2625c50f2125dd1a7dd8d749968bbb/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/772b2e5a4a5b32469fb3143e5a9fe8d0/transformed/foundation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b925656a9dac553658205d2682553baf/transformed/ui-tooling-data/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/68662a77c183a83da065b13eb589cfce/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/058112fa85af8f722524085f707a691a/transformed/ui-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03c65964404af723ee6f0f9393567549/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9f60c9791843cccf2deaab410ecb156c/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fbca8800a8caabc77b144f283a940ca/transformed/ui/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b25d0dd599c6a24341e1eed36f5139d/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58b7143c4857de844d044a312ab44537/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1fb43fbd5579540fc9ef0e319e64d641/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2df3e4a94d83357360f375e8b407342f/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6e89f6323e98b39774268321207ab091/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c7f994156b90850a48b6718d5659ed8/transformed/ui-tooling-preview/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/95db6234f9ad1d1848cde608e8e83a53/transformed/ui-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0a7464e592c9e267ab6859562b8b4df/transformed/material3/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b2061df0f7e0640c5795a76b5edbd418/transformed/drawerlayout-1.1.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/84caa1607a8ba4a02a1c63dfce29c3c7/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/967aeb1fc9bef0c9f737ca42e44ffd8a/transformed/recyclerview-1.3.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9b24e37ec63902c963bd63008fdc5d93/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2bb2e07107c79c09b18a4259bcdd7623/transformed/customview-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.transition:transition:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b7b14d74fd5c4ba2063313050155e853/transformed/transition-1.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f33243a5adb2cfcb7ef20869e240bb4f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ed02f6b2d3ad7a7d9773254480bfacc4/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/cfc93980cc3bc91d6cb85ef17aae4fae/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media:media:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5e9ee3c6828c0391689222b83f854448/transformed/media-1.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.palette:palette:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/710eda57682cc74155f9591da8ebfc7d/transformed/palette-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0cec8febc22f6ab3a83a1e92cd6ae8bd/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/774d8a5a6e0b3e75973acea1938a1268/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fd8d549827cb5b28cbfe1200fa0104cc/transformed/emoji2-views-helper-1.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.window:window-core-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d81d5afd45c1d5a58e0bc1ce89fe7639/transformed/window-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/12e886c1eecb9b2827ca09f9bc47f742/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/490eb95d0a82c43167c1e62e292d9bec/transformed/graphics-path-1.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.activity:activity-ktx:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c7aeaa99d190481f2be219ae6c2122d1/transformed/activity-ktx-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0fb0556267da1166ee4eea0ffe6bf83c/transformed/lifecycle-livedata-core-ktx-2.11.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/646c55f452a4bec0b5761a38822d5473/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/345798014485626ba309fc915eff5b93/transformed/lifecycle-livedata-2.11.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/942a66250597ad1e40462633b7d82b46/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0c3645752288116c62aa5492a02ba3d/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/357a772f3ec996f64cded1a12b6aa288/transformed/navigationevent/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ddb60b2c05e8396e6a0e22e079aa6a9b/transformed/navigationevent-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5121d3873e43a89585cf64060eeb80e3/transformed/runtime-retain/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/858f1cb90ced70659ca613e35378cfc0/transformed/runtime-annotation/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4378923a511dd4da4c1f182296f3db04/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/badd1e03456ce21821c94b27dc0b355f/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bb987f1cf0c0250d334d8f2ac2451cb3/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ace7e8c0d89e46f1ca22d030783e660/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8496d55d4ab0c1b21a1bc64d3fb238c/transformed/savedstate-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/868b17c27bfb654f472d98e87e9695a0/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9c2e2b2dab2c3436be80972aeda6dfe8/transformed/savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42f4e3aa02176ee76b7cba123ad8e7c9/transformed/lifecycle-viewmodel-2.11.1/AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42540d94dc320b36ecb08888bc4249ab/transformed/lifecycle-viewmodel/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5ee02e4a53ca4ef1bcbd9bf85dfd256e/transformed/lifecycle-runtime/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97fa568ed5dd489e01baf29619eea823/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fad866584d5053b637cfa0ee9477194f/transformed/lifecycle-service-2.11.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03bbd5482c086f3378116093b68aaa40/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/22465bba8c0b098c9173248766184e18/transformed/lifecycle-runtime-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/063b1bc427b2136b7d1dd12f57758ea1/transformed/material-icons-extended-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dc169559d4b5ed39f3f1f83464622307/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/63ba1f911e4214f9ebe0b15711345e74/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6097a8b189126be3dd6d8b0426d9566/transformed/ui/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.activity:activity:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e1fe30cea4fd8be68fcd7c4c113950eb/transformed/activity-1.13.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c973f613b86d7732da25ff2f5a2d3c4c/transformed/activity-compose-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c523a0865a4772f2b318cb8789b1c5d4/transformed/graphics-shapes/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/722bc46570389e3c67b4baad63d8c52b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e832dfbb2b89a9142f1f834b5a7dc2c4/transformed/core-ktx-1.20.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dcd9f69dd78e9457ecad9391bc401eaa/transformed/room-ktx-2.8.5/AndroidManifest.xml:17:1-22:12
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:2:1-22:12
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-core:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/09c9874938a4ac8c412835c5ec218e60/transformed/smoothmotion-core-0.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4ecff0743b049520221f30dafa3676b7/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/572cf6d4cdaff69f26d81e82a4fea2d4/transformed/annotation-experimental-1.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f4885cf210c9525880cc5c9f7b3b108e/transformed/sqlite-framework/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5fdfcabd136ce67c6c633583cafd261f/transformed/sqlite/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5b8e32d3528ac1c304adbcec01d358ba/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7058e051bdda03d238e06157362cf99c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0764826ac47416cea19a86e8912f52a9/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba86528ab517aa2d8a75ef657302718c/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d78f95f0229ac4da819c36675f764b39/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/91353e81e8033a680c5c360d2bfba6a2/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b48bc5fb543d4e0a4f1b5ee0a45d0c/transformed/transport-api-3.0.0/AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3accaa023baf88a6f1e87e3f3c932658/transformed/firebase-encoders-json-18.0.0/AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1547d5996346cbee9979ce22de79bd5e/transformed/exifinterface-1.4.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a9c66ec8316c843f8336f5dd0f8dea52/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/209ee2aeafb4e9b9cfde44257ebe9e4e/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2e534081226cb91e8801582fb6baae22/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.dagger:dagger-lint-aar:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b1212946d8e02275f1859dad81578a9/transformed/dagger-lint-aar-2.61/AndroidManifest.xml:16:1-19:12
+	package
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:3:5-51
+	android:versionCode
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:5:5-67
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:8:5-67
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:8:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:5:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:6:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-common:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b3e68eb862ccd930fcae0bfdad9341c/transformed/media3-common-1.11.2/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-common:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b3e68eb862ccd930fcae0bfdad9341c/transformed/media3-common-1.11.2/AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:10:5-79
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:10:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:6:22-76
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:7:5-108
+	android:maxSdkVersion
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:7:79-105
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:7:22-78
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:8:5-77
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:8:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:9:5-77
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:12:5-77
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:12:5-77
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:9:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:10:5-92
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:10:22-89
+uses-permission#android.permission.FOREGROUND_SERVICE_DATA_SYNC
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:11:5-87
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:11:22-84
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:13:5-68
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:23:5-68
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:23:5-68
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:13:22-65
+uses-permission#android.permission.REQUEST_INSTALL_PACKAGES
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:15:5-83
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:15:22-80
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:17:5-81
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:17:22-78
+uses-feature#android.software.leanback
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:20:5-87
+	android:required
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:20:60-84
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:20:19-59
+uses-feature#android.hardware.touchscreen
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:21:5-90
+	android:required
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:21:63-87
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:21:19-62
+application
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:23:5-141:19
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:23:5-141:19
+MERGED from [com.google.android.material:material:1.14.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7d1de8bd59317655a0aa4f7af0ccda77/transformed/material-1.14.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.14.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7d1de8bd59317655a0aa4f7af0ccda77/transformed/material-1.14.0/AndroidManifest.xml:22:5-20
+MERGED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:22:5-44:19
+MERGED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:22:5-44:19
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:18:5-26:19
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:18:5-26:19
+MERGED from [com.google.android.gms:play-services-cast:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f8787325a4a0fb95c8f01fd9ed340289/transformed/play-services-cast-22.3.1/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-cast:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f8787325a4a0fb95c8f01fd9ed340289/transformed/play-services-cast-22.3.1/AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3a767a432d60323c333f279984d47531/transformed/constraintlayout-2.2.1/AndroidManifest.xml:7:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3a767a432d60323c333f279984d47531/transformed/constraintlayout-2.2.1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:19:5-23:19
+MERGED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:19:5-23:19
+MERGED from [com.google.android.gms:play-services-tasks:18.3.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/efc7311c8b9e9e84361775aa57c05aaf/transformed/play-services-tasks-18.3.2/AndroidManifest.xml:5:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.3.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/efc7311c8b9e9e84361775aa57c05aaf/transformed/play-services-tasks-18.3.2/AndroidManifest.xml:5:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:20:5-24:19
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:20:5-24:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:22:5-27:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:22:5-27:19
+MERGED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:23:5-29:19
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:10:5-20:19
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:10:5-20:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5b8e32d3528ac1c304adbcec01d358ba/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5b8e32d3528ac1c304adbcec01d358ba/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:23:5-29:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:25:5-39:19
+	android:extractNativeLibs
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+	android:roundIcon
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:30:9-54
+	android:icon
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:28:9-43
+	android:localeConfig
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:32:9-51
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:31:9-35
+	android:label
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:29:9-41
+	android:fullBackupContent
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:27:9-54
+	tools:targetApi
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:36:9-29
+	android:allowBackup
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:25:9-35
+	android:theme
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:33:9-42
+	android:enableOnBackInvokedCallback
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:35:9-51
+	android:dataExtractionRules
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:26:9-65
+	android:usesCleartextTraffic
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:34:9-44
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:24:9-32
+activity#in.iambhvsh.haze.MainActivity
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:37:9-76:20
+	android:label
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:41:13-45
+	android:launchMode
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:40:13-44
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:39:13-36
+	android:supportsPictureInPicture
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:44:13-52
+	android:resizeableActivity
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:45:13-46
+	android:configChanges
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:43:13-106
+	android:banner
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:42:13-49
+	android:theme
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:46:13-46
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:38:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:47:13-51:29
+action#android.intent.action.MAIN
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:48:17-69
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:48:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:50:17-77
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:50:27-74
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LEANBACK_LAUNCHER
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:53:13-57:29
+category#android.intent.category.LEANBACK_LAUNCHER
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:56:17-86
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:56:27-83
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:themoviedb.org+data:host:www.themoviedb.org+data:pathPrefix:/movie/+data:pathPrefix:/tv/+data:scheme:http+data:scheme:https
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:60:13-70:29
+action#android.intent.action.VIEW
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:61:17-69
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:61:25-66
+category#android.intent.category.DEFAULT
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:62:17-76
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:62:27-73
+category#android.intent.category.BROWSABLE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:63:17-78
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:63:27-75
+data
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:64:17-48
+	android:host
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:66:23-56
+	android:scheme
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:64:23-45
+	android:mimeType
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:74:23-52
+	android:pathPrefix
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:68:23-51
+intent-filter#action:name:android.intent.action.SEND+category:name:android.intent.category.DEFAULT+data:mimeType:text/plain
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:71:13-75:29
+action#android.intent.action.SEND
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:72:17-69
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:72:25-66
+service#in.iambhvsh.haze.data.service.HlsDownloadService
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:78:9-86:19
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:80:13-37
+	android:foregroundServiceType
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:81:13-53
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:79:13-60
+intent-filter#action:name:androidx.media3.exoplayer.offline.action.RESTART+category:name:android.intent.category.DEFAULT
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:82:13-85:29
+action#androidx.media3.exoplayer.offline.action.RESTART
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:83:17-91
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:83:25-88
+service#in.iambhvsh.haze.presentation.player.PlaybackService
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:89:9-96:19
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:91:13-37
+	android:foregroundServiceType
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:92:13-58
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:90:13-64
+intent-filter#action:name:androidx.media3.session.MediaSessionService
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:93:13-95:29
+action#androidx.media3.session.MediaSessionService
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:94:17-86
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:94:25-83
+meta-data#com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:99:9-101:78
+	android:value
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:101:13-75
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:100:13-93
+receiver#in.iambhvsh.haze.data.notifications.EpisodeCheckReceiver
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:104:9-110:20
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:106:13-37
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:105:13-68
+intent-filter#action:name:in.iambhvsh.haze.EPISODE_CHECK
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:107:13-109:29
+action#in.iambhvsh.haze.EPISODE_CHECK
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:108:17-73
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:108:25-70
+receiver#in.iambhvsh.haze.data.notifications.BootReceiver
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:111:9-117:20
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:113:13-37
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:112:13-60
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:114:13-116:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:115:17-79
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:115:25-76
+receiver#in.iambhvsh.haze.presentation.widget.ContinueWatchingWidget
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:120:9-130:20
+	android:label
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:123:13-59
+	android:exported
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:122:13-37
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:121:13-71
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:124:13-126:29
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:125:17-84
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:125:25-81
+meta-data#android.appwidget.provider
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:127:13-129:68
+	android:resource
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:129:17-65
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:128:17-58
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:137:13-139:63
+	android:resource
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:139:17-60
+	android:name
+		ADDED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml:138:17-67
+uses-sdk
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+MERGED from [com.google.android.material:material:1.14.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7d1de8bd59317655a0aa4f7af0ccda77/transformed/material-1.14.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.14.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7d1de8bd59317655a0aa4f7af0ccda77/transformed/material-1.14.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-hls:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93ba3b314c10108c242981d114576aad/transformed/media3-exoplayer-hls-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-hls:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93ba3b314c10108c242981d114576aad/transformed/media3-exoplayer-hls-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-dash:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ecb5e6a2b6552c7ce4ca121d89292b7/transformed/media3-exoplayer-dash-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-dash:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ecb5e6a2b6552c7ce4ca121d89292b7/transformed/media3-exoplayer-dash-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-ui:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c9b0fe47202a9934800afb207e6e57d/transformed/smoothmotion-ui-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-ui:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c9b0fe47202a9934800afb207e6e57d/transformed/smoothmotion-ui-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-media3:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bcb246b807f91f8a4534debcc7a90aef/transformed/smoothmotion-media3-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-media3:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bcb246b807f91f8a4534debcc7a90aef/transformed/smoothmotion-media3-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/be987ee5f2b149beef3cd9922f7361e6/transformed/media3-exoplayer-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1128c7c86659fabbb392b9a41c13c29a/transformed/media3-ui-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1128c7c86659fabbb392b9a41c13c29a/transformed/media3-ui-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/150a805e3b514515453e548519d1bd37/transformed/media3-extractor-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/150a805e3b514515453e548519d1bd37/transformed/media3-extractor-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d0cbcb32e9f790b04ade416f63d56b7f/transformed/media3-container-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d0cbcb32e9f790b04ade416f63d56b7f/transformed/media3-container-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-effect:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34897d8457d40ff7e61fff9b7826132a/transformed/media3-effect-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-effect:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34897d8457d40ff7e61fff9b7826132a/transformed/media3-effect-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1a550545bc7bbea39a7eff5e374d79c4/transformed/media3-datasource-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1a550545bc7bbea39a7eff5e374d79c4/transformed/media3-datasource-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4fa710796e9afd2fbc73e93c111cff90/transformed/media3-decoder-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4fa710796e9afd2fbc73e93c111cff90/transformed/media3-decoder-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/afa9b4b1bf50526b17becf2f7b25e76a/transformed/media3-database-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/afa9b4b1bf50526b17becf2f7b25e76a/transformed/media3-database-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b3e68eb862ccd930fcae0bfdad9341c/transformed/media3-common-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b3e68eb862ccd930fcae0bfdad9341c/transformed/media3-common-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-cast:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/eb7b85fd52910c19043f13dafd39d776/transformed/media3-cast-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-cast:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/eb7b85fd52910c19043f13dafd39d776/transformed/media3-cast-1.11.2/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:6:5-8:41
+MERGED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:6:5-8:41
+MERGED from [com.google.android.gms:play-services-cast:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f8787325a4a0fb95c8f01fd9ed340289/transformed/play-services-cast-22.3.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-cast:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f8787325a4a0fb95c8f01fd9ed340289/transformed/play-services-cast-22.3.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.mediarouter:mediarouter:1.8.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba9e56995752c0f243ce94e41022e9ab/transformed/mediarouter-1.8.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.mediarouter:mediarouter:1.8.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba9e56995752c0f243ce94e41022e9ab/transformed/mediarouter-1.8.1/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a8abb3bce1f4a7f32e114dc395702bd7/transformed/coil-network-okhttp/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a8abb3bce1f4a7f32e114dc395702bd7/transformed/coil-network-okhttp/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dfe77a4d627d1ca35341e689e4520d64/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dfe77a4d627d1ca35341e689e4520d64/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/8d0b8cd8742b1c9219c13b3156843b97/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/8d0b8cd8742b1c9219c13b3156843b97/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34f336855ca84b80b021c7f9e460c101/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/34f336855ca84b80b021c7f9e460c101/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5a0eb4c5e4d085aced0e40d89222aa78/transformed/coil-network-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5a0eb4c5e4d085aced0e40d89222aa78/transformed/coil-network-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97e15c08ac06b601c3e07cdd80fccdc7/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97e15c08ac06b601c3e07cdd80fccdc7/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/17a67934fb4d01bf2f2aa68ce5d8dbed/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/17a67934fb4d01bf2f2aa68ce5d8dbed/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3a767a432d60323c333f279984d47531/transformed/constraintlayout-2.2.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3a767a432d60323c333f279984d47531/transformed/constraintlayout-2.2.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/db21fe35b3496f9e00c48d02b6056ca9/transformed/appcompat-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/db21fe35b3496f9e00c48d02b6056ca9/transformed/appcompat-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-navigation-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/54f6dfa4a1a9b72d25b04718d372814d/transformed/hilt-navigation-compose-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-navigation-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/54f6dfa4a1a9b72d25b04718d372814d/transformed/hilt-navigation-compose-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d7e2bf67800ffa4b88ce23a37647c19f/transformed/hilt-lifecycle-viewmodel-compose-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel-compose:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d7e2bf67800ffa4b88ce23a37647c19f/transformed/hilt-lifecycle-viewmodel-compose-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/045421de6ba06da0311f318789f72c1b/transformed/hilt-lifecycle-viewmodel-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.hilt:hilt-lifecycle-viewmodel:1.4.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/045421de6ba06da0311f318789f72c1b/transformed/hilt-lifecycle-viewmodel-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.dagger:hilt-android:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93914a7c34a7ab7df7bbf99293bf2a2e/transformed/hilt-android-2.61/AndroidManifest.xml:18:3-42
+MERGED from [com.google.dagger:hilt-android:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/93914a7c34a7ab7df7bbf99293bf2a2e/transformed/hilt-android-2.61/AndroidManifest.xml:18:3-42
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2b4b9f5a6333d5dc5d73a8d9e5205d3e/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2b4b9f5a6333d5dc5d73a8d9e5205d3e/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.gms:play-services-flags:18.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0e7ca5eded095a1e9ab791c06c529d00/transformed/play-services-flags-18.1.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.gms:play-services-flags:18.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0e7ca5eded095a1e9ab791c06c529d00/transformed/play-services-flags-18.1.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-tasks:18.3.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/efc7311c8b9e9e84361775aa57c05aaf/transformed/play-services-tasks-18.3.2/AndroidManifest.xml:4:5-43
+MERGED from [com.google.android.gms:play-services-tasks:18.3.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/efc7311c8b9e9e84361775aa57c05aaf/transformed/play-services-tasks-18.3.2/AndroidManifest.xml:4:5-43
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:18:5-43
+MERGED from [androidx.fragment:fragment:1.5.4] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b2772ca143f48a5ec20c26b6d5c2da/transformed/fragment-1.5.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.4] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b2772ca143f48a5ec20c26b6d5c2da/transformed/fragment-1.5.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tv:tv-material:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6c165ffe1c3543e9084a8da2d5bd21f/transformed/tv-material-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.tv:tv-material:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6c165ffe1c3543e9084a8da2d5bd21f/transformed/tv-material-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/df698dc303d9044bb973b2f81a529200/transformed/material3-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-ripple-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/df698dc303d9044bb973b2f81a529200/transformed/material3-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-window-size-class-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/53fae387f651dea7e68eedeee05f46f4/transformed/material3-window-size-class/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-window-size-class-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/53fae387f651dea7e68eedeee05f46f4/transformed/material3-window-size-class/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/30f357662130444b888b7f20372dc1a7/transformed/navigation-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/30f357662130444b888b7f20372dc1a7/transformed/navigation-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/896125910e26339271137cd1b479dc21/transformed/navigation-common/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/896125910e26339271137cd1b479dc21/transformed/navigation-common/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fe4a0b2e63dee3970a1cefc6f8b25ed/transformed/navigation-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.10.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fe4a0b2e63dee3970a1cefc6f8b25ed/transformed/navigation-compose/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9d5519aa242896c1cf68649540e639d7/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-layout-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9d5519aa242896c1cf68649540e639d7/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/57fb1732bf952fed46d5a0462d728910/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.foundation:foundation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/57fb1732bf952fed46d5a0462d728910/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b3260a0717cfd3013dcd3a97c92b18f/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b3260a0717cfd3013dcd3a97c92b18f/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad6372b916abaf7d99e6050daea85bab/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.animation:animation-core-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad6372b916abaf7d99e6050daea85bab/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/61ccd19a2efb21ea366e146ef03af1a9/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/61ccd19a2efb21ea366e146ef03af1a9/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9fe17aae3e2670d4bf93342700364d31/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9fe17aae3e2670d4bf93342700364d31/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/86253692d33ee601e006dc9018000d42/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/86253692d33ee601e006dc9018000d42/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ff2625c50f2125dd1a7dd8d749968bbb/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ff2625c50f2125dd1a7dd8d749968bbb/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/772b2e5a4a5b32469fb3143e5a9fe8d0/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/772b2e5a4a5b32469fb3143e5a9fe8d0/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b925656a9dac553658205d2682553baf/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b925656a9dac553658205d2682553baf/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/68662a77c183a83da065b13eb589cfce/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-unit-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/68662a77c183a83da065b13eb589cfce/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/058112fa85af8f722524085f707a691a/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-graphics-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/058112fa85af8f722524085f707a691a/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03c65964404af723ee6f0f9393567549/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-util-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03c65964404af723ee6f0f9393567549/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9f60c9791843cccf2deaab410ecb156c/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-text-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9f60c9791843cccf2deaab410ecb156c/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fbca8800a8caabc77b144f283a940ca/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6fbca8800a8caabc77b144f283a940ca/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b25d0dd599c6a24341e1eed36f5139d/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-geometry-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7b25d0dd599c6a24341e1eed36f5139d/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58b7143c4857de844d044a312ab44537/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58b7143c4857de844d044a312ab44537/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1fb43fbd5579540fc9ef0e319e64d641/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1fb43fbd5579540fc9ef0e319e64d641/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2df3e4a94d83357360f375e8b407342f/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2df3e4a94d83357360f375e8b407342f/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6e89f6323e98b39774268321207ab091/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/6e89f6323e98b39774268321207ab091/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c7f994156b90850a48b6718d5659ed8/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2c7f994156b90850a48b6718d5659ed8/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/95db6234f9ad1d1848cde608e8e83a53/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/95db6234f9ad1d1848cde608e8e83a53/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0a7464e592c9e267ab6859562b8b4df/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0a7464e592c9e267ab6859562b8b4df/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b2061df0f7e0640c5795a76b5edbd418/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b2061df0f7e0640c5795a76b5edbd418/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/84caa1607a8ba4a02a1c63dfce29c3c7/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/84caa1607a8ba4a02a1c63dfce29c3c7/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/967aeb1fc9bef0c9f737ca42e44ffd8a/transformed/recyclerview-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/967aeb1fc9bef0c9f737ca42e44ffd8a/transformed/recyclerview-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9b24e37ec63902c963bd63008fdc5d93/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9b24e37ec63902c963bd63008fdc5d93/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2bb2e07107c79c09b18a4259bcdd7623/transformed/customview-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2bb2e07107c79c09b18a4259bcdd7623/transformed/customview-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b7b14d74fd5c4ba2063313050155e853/transformed/transition-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b7b14d74fd5c4ba2063313050155e853/transformed/transition-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f33243a5adb2cfcb7ef20869e240bb4f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f33243a5adb2cfcb7ef20869e240bb4f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ed02f6b2d3ad7a7d9773254480bfacc4/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ed02f6b2d3ad7a7d9773254480bfacc4/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/cfc93980cc3bc91d6cb85ef17aae4fae/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/cfc93980cc3bc91d6cb85ef17aae4fae/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.media:media:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5e9ee3c6828c0391689222b83f854448/transformed/media-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.media:media:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5e9ee3c6828c0391689222b83f854448/transformed/media-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.palette:palette:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/710eda57682cc74155f9591da8ebfc7d/transformed/palette-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.palette:palette:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/710eda57682cc74155f9591da8ebfc7d/transformed/palette-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0cec8febc22f6ab3a83a1e92cd6ae8bd/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0cec8febc22f6ab3a83a1e92cd6ae8bd/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/774d8a5a6e0b3e75973acea1938a1268/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/774d8a5a6e0b3e75973acea1938a1268/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fd8d549827cb5b28cbfe1200fa0104cc/transformed/emoji2-views-helper-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fd8d549827cb5b28cbfe1200fa0104cc/transformed/emoji2-views-helper-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.window:window-core-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d81d5afd45c1d5a58e0bc1ce89fe7639/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window-core-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d81d5afd45c1d5a58e0bc1ce89fe7639/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/12e886c1eecb9b2827ca09f9bc47f742/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/12e886c1eecb9b2827ca09f9bc47f742/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.graphics:graphics-path:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/490eb95d0a82c43167c1e62e292d9bec/transformed/graphics-path-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/490eb95d0a82c43167c1e62e292d9bec/transformed/graphics-path-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c7aeaa99d190481f2be219ae6c2122d1/transformed/activity-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c7aeaa99d190481f2be219ae6c2122d1/transformed/activity-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0fb0556267da1166ee4eea0ffe6bf83c/transformed/lifecycle-livedata-core-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0fb0556267da1166ee4eea0ffe6bf83c/transformed/lifecycle-livedata-core-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/646c55f452a4bec0b5761a38822d5473/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/646c55f452a4bec0b5761a38822d5473/transformed/lifecycle-viewmodel-ktx-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/345798014485626ba309fc915eff5b93/transformed/lifecycle-livedata-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/345798014485626ba309fc915eff5b93/transformed/lifecycle-livedata-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/942a66250597ad1e40462633b7d82b46/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/942a66250597ad1e40462633b7d82b46/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0c3645752288116c62aa5492a02ba3d/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a0c3645752288116c62aa5492a02ba3d/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/357a772f3ec996f64cded1a12b6aa288/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/357a772f3ec996f64cded1a12b6aa288/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ddb60b2c05e8396e6a0e22e079aa6a9b/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ddb60b2c05e8396e6a0e22e079aa6a9b/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5121d3873e43a89585cf64060eeb80e3/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5121d3873e43a89585cf64060eeb80e3/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/858f1cb90ced70659ca613e35378cfc0/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/858f1cb90ced70659ca613e35378cfc0/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4378923a511dd4da4c1f182296f3db04/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4378923a511dd4da4c1f182296f3db04/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/badd1e03456ce21821c94b27dc0b355f/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.runtime:runtime-android:1.13.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/badd1e03456ce21821c94b27dc0b355f/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bb987f1cf0c0250d334d8f2ac2451cb3/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/bb987f1cf0c0250d334d8f2ac2451cb3/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ace7e8c0d89e46f1ca22d030783e660/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3ace7e8c0d89e46f1ca22d030783e660/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8496d55d4ab0c1b21a1bc64d3fb238c/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8496d55d4ab0c1b21a1bc64d3fb238c/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/868b17c27bfb654f472d98e87e9695a0/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/868b17c27bfb654f472d98e87e9695a0/transformed/savedstate-ktx-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9c2e2b2dab2c3436be80972aeda6dfe8/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9c2e2b2dab2c3436be80972aeda6dfe8/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42f4e3aa02176ee76b7cba123ad8e7c9/transformed/lifecycle-viewmodel-2.11.1/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42f4e3aa02176ee76b7cba123ad8e7c9/transformed/lifecycle-viewmodel-2.11.1/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42540d94dc320b36ecb08888bc4249ab/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/42540d94dc320b36ecb08888bc4249ab/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5ee02e4a53ca4ef1bcbd9bf85dfd256e/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5ee02e4a53ca4ef1bcbd9bf85dfd256e/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97fa568ed5dd489e01baf29619eea823/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/97fa568ed5dd489e01baf29619eea823/transformed/lifecycle-livedata-core-2.11.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fad866584d5053b637cfa0ee9477194f/transformed/lifecycle-service-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/fad866584d5053b637cfa0ee9477194f/transformed/lifecycle-service-2.11.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03bbd5482c086f3378116093b68aaa40/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/03bbd5482c086f3378116093b68aaa40/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/22465bba8c0b098c9173248766184e18/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/22465bba8c0b098c9173248766184e18/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/063b1bc427b2136b7d1dd12f57758ea1/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/063b1bc427b2136b7d1dd12f57758ea1/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dc169559d4b5ed39f3f1f83464622307/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dc169559d4b5ed39f3f1f83464622307/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/63ba1f911e4214f9ebe0b15711345e74/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/63ba1f911e4214f9ebe0b15711345e74/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6097a8b189126be3dd6d8b0426d9566/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6097a8b189126be3dd6d8b0426d9566/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e1fe30cea4fd8be68fcd7c4c113950eb/transformed/activity-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e1fe30cea4fd8be68fcd7c4c113950eb/transformed/activity-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c973f613b86d7732da25ff2f5a2d3c4c/transformed/activity-compose-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c973f613b86d7732da25ff2f5a2d3c4c/transformed/activity-compose-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c523a0865a4772f2b318cb8789b1c5d4/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c523a0865a4772f2b318cb8789b1c5d4/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/722bc46570389e3c67b4baad63d8c52b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/722bc46570389e3c67b4baad63d8c52b/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e832dfbb2b89a9142f1f834b5a7dc2c4/transformed/core-ktx-1.20.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/e832dfbb2b89a9142f1f834b5a7dc2c4/transformed/core-ktx-1.20.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dcd9f69dd78e9457ecad9391bc401eaa/transformed/room-ktx-2.8.5/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/dcd9f69dd78e9457ecad9391bc401eaa/transformed/room-ktx-2.8.5/AndroidManifest.xml:20:5-44
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:6:5-44
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:6:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-core:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/09c9874938a4ac8c412835c5ec218e60/transformed/smoothmotion-core-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [com.github.Ivorisnoob.smoothmotion-android:smoothmotion-core:0.1.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/09c9874938a4ac8c412835c5ec218e60/transformed/smoothmotion-core-0.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4ecff0743b049520221f30dafa3676b7/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/4ecff0743b049520221f30dafa3676b7/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/572cf6d4cdaff69f26d81e82a4fea2d4/transformed/annotation-experimental-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/572cf6d4cdaff69f26d81e82a4fea2d4/transformed/annotation-experimental-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f4885cf210c9525880cc5c9f7b3b108e/transformed/sqlite-framework/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/f4885cf210c9525880cc5c9f7b3b108e/transformed/sqlite-framework/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5fdfcabd136ce67c6c633583cafd261f/transformed/sqlite/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5fdfcabd136ce67c6c633583cafd261f/transformed/sqlite/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5b8e32d3528ac1c304adbcec01d358ba/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/5b8e32d3528ac1c304adbcec01d358ba/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7058e051bdda03d238e06157362cf99c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7058e051bdda03d238e06157362cf99c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0764826ac47416cea19a86e8912f52a9/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0764826ac47416cea19a86e8912f52a9/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba86528ab517aa2d8a75ef657302718c/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ba86528ab517aa2d8a75ef657302718c/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d78f95f0229ac4da819c36675f764b39/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d78f95f0229ac4da819c36675f764b39/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/91353e81e8033a680c5c360d2bfba6a2/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/91353e81e8033a680c5c360d2bfba6a2/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b48bc5fb543d4e0a4f1b5ee0a45d0c/transformed/transport-api-3.0.0/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/10b48bc5fb543d4e0a4f1b5ee0a45d0c/transformed/transport-api-3.0.0/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3accaa023baf88a6f1e87e3f3c932658/transformed/firebase-encoders-json-18.0.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/3accaa023baf88a6f1e87e3f3c932658/transformed/firebase-encoders-json-18.0.0/AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1547d5996346cbee9979ce22de79bd5e/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/1547d5996346cbee9979ce22de79bd5e/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a9c66ec8316c843f8336f5dd0f8dea52/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a9c66ec8316c843f8336f5dd0f8dea52/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/209ee2aeafb4e9b9cfde44257ebe9e4e/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/209ee2aeafb4e9b9cfde44257ebe9e4e/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2e534081226cb91e8801582fb6baae22/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/2e534081226cb91e8801582fb6baae22/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.dagger:dagger-lint-aar:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b1212946d8e02275f1859dad81578a9/transformed/dagger-lint-aar-2.61/AndroidManifest.xml:18:3-42
+MERGED from [com.google.dagger:dagger-lint-aar:2.61] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0b1212946d8e02275f1859dad81578a9/transformed/dagger-lint-aar-2.61/AndroidManifest.xml:18:3-42
+	android:targetSdkVersion
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/iambhvsh/Code/haze/app/src/main/AndroidManifest.xml
+activity#androidx.media3.session.BluetoothValidationActivity
+ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:25:9-43:20
+	android:excludeFromRecents
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:27:13-46
+	android:noHistory
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:29:13-37
+	android:exported
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:28:13-36
+	android:permission
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:30:13-73
+	android:theme
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:31:13-59
+	android:name
+		ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:26:13-79
+intent-filter#action:name:android.intent.action.VIEW+data:host:media+data:mimeType:audio/*+data:pathPrefix:/internal/audio/media/+data:scheme:content
+ADDED from [androidx.media3:media3-session:1.11.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7ba60b42b180348a9adc3e9db1cd9544/transformed/media3-session-1.11.2/AndroidManifest.xml:32:13-42:29
+queries
+ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:14:5-16:15
+package#com.google.android.gms.policy_cast_dynamite
+ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:15:9-79
+	android:name
+		ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:15:18-76
+receiver#com.google.android.gms.cast.framework.media.MediaIntentReceiver
+ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:19:9-21:40
+	android:exported
+		ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:21:13-37
+	android:name
+		ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:20:13-91
+service#com.google.android.gms.cast.framework.ReconnectionService
+ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:23:9-25:40
+	android:exported
+		ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [com.google.android.gms:play-services-cast-framework:22.3.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/0d1f194bb7be9072b4fab333b7c8e816/transformed/play-services-cast-framework-22.3.1/AndroidManifest.xml:24:13-85
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:20:9-22:45
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:22:19-43
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:21:19-78
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.7.2] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/7a023937b6048a003077ca2ccecd1a3a/transformed/play-services-base-18.7.2/AndroidManifest.xml:20:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:21:9-23:69
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:23:13-66
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.9.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c3c6a5affaa4c29c47543cc7be1e2d4e/transformed/play-services-basement-18.9.0/AndroidManifest.xml:22:13-58
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ac80e3056c2cc38cc4ac818a8f26b420/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:24:9-32:20
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:11:9-19:20
+MERGED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:11:9-19:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:24:9-28:34
+MERGED from [androidx.startup:startup-runtime:1.2.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b0504cde86b709ae62806feae90f9e8b/transformed/startup-runtime-1.2.0/AndroidManifest.xml:24:9-28:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.7.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/58ff6f1cc19581f628fd7d2f31878b87/transformed/emoji2-1.7.0/AndroidManifest.xml:30:17-75
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a5f0d111917866555e9337cfd61ac574/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:23:9-81
+permission#in.iambhvsh.haze.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:26:22-94
+uses-permission#in.iambhvsh.haze.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.20.0] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/a667cd3ea84661c652882b056ac2dce8/transformed/core-1.20.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.11.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/abad764aa4d164203336e59238e2ffea/transformed/lifecycle-process-2.11.1/AndroidManifest.xml:30:17-78
+activity#androidx.activity.ComponentActivity
+ADDED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:23:9-26:79
+	android:exported
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:25:13-36
+	android:theme
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:26:13-76
+	android:name
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.13.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c6902925152febe553be2c534c7284d4/transformed/ui-test-manifest-1.13.1/AndroidManifest.xml:24:13-63
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime-android:2.8.5] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/b39c2fe51dc72cdc1d2d4dc5f4a8b00c/transformed/room-runtime/AndroidManifest.xml:25:13-74
+meta-data#okhttp3.internal.platform.PlatformInitializer
+ADDED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:16:13-18:52
+	android:value
+		ADDED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:18:17-49
+	android:name
+		ADDED from [com.squareup.okhttp3:okhttp-android:5.5.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/9df97b87ddd5c4fe05c2d3bfc6a98bd0/transformed/okhttp/AndroidManifest.xml:17:17-77
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/ad49f88c249610d13f67b2880f23ebf0/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/d25b397a152cf2263a956653e847e4ba/transformed/transport-backend-cct-3.1.3/AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.3] /Users/iambhvsh/.gradle/caches/9.9.4/transforms/c8f50ae5358e86177666e48a117f791d/transformed/transport-runtime-3.1.3/AndroidManifest.xml:33:13-132

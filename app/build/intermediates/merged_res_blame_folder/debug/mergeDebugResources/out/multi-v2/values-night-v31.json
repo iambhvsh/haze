@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "in.iambhvsh.haze.app-mergeDebugResources-77:/values-night-v31/values-night-v31.xml",
+            "map": [
+                {
+                    "source": "/Users/iambhvsh/Code/haze/app/src/main/res/values-night-v31/widget_colors.xml",
+                    "from": {
+                        "startLines": "6,3,4,5,7",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "367,136,212,284,441",
+                        "endColumns": "73,75,71,82,73",
+                        "endOffsets": "436,207,279,362,510"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6",
+                        "startColumns": "4,4,4,4,4",
+                        "startOffsets": "55,129,205,277,360",
+                        "endColumns": "73,75,71,82,73",
+                        "endOffsets": "124,200,272,355,429"
+                    }
+                }
+            ]
+        }
+    ]
+}

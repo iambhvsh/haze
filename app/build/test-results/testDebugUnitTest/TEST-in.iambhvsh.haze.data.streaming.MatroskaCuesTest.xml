@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="in.iambhvsh.haze.data.streaming.MatroskaCuesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.201Z" hostname="Bhaveshs-MacBook-Air.local" time="0.002">
+  <properties/>
+  <testcase name="every entry is used when the video has none" classname="in.iambhvsh.haze.data.streaming.MatroskaCuesTest" time="0.001"/>
+  <testcase name="subtitle entries sharing a cluster do not spoil the video's index" classname="in.iambhvsh.haze.data.streaming.MatroskaCuesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
