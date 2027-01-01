@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.presentation.player.components.CaptionReplayTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.387Z" hostname="Bhaveshs-MacBook-Air.local" time="0.005">
-  <properties/>
-  <testcase name="picks the words being said, from the video itself when it can" classname="in.iambhvsh.haze.presentation.player.components.CaptionReplayTest" time="0.004"/>
-  <testcase name="ends back where it was asked, or after a jump elsewhere" classname="in.iambhvsh.haze.presentation.player.components.CaptionReplayTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

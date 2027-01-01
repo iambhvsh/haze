@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.presentation.stats.WatchStatsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.396Z" hostname="Bhaveshs-MacBook-Air.local" time="0.001">
-  <properties/>
-  <testcase name="a title counts towards each of its genres" classname="in.iambhvsh.haze.presentation.stats.WatchStatsTest" time="0.001"/>
-  <testcase name="finished rows count in full and queued rows not at all" classname="in.iambhvsh.haze.presentation.stats.WatchStatsTest" time="0.0"/>
-  <testcase name="specials do not finish a show and neither does one with more to come" classname="in.iambhvsh.haze.presentation.stats.WatchStatsTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

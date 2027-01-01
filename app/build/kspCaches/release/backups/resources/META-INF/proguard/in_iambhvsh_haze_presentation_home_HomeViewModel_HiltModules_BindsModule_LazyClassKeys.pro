@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class in.iambhvsh.haze.presentation.home.HomeViewModel

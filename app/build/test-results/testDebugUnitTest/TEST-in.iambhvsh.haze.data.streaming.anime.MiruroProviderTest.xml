@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.data.streaming.anime.MiruroProviderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.298Z" hostname="Bhaveshs-MacBook-Air.local" time="0.002">
-  <properties/>
-  <testcase name="parseMiruroEpisodeLinks orders providers sun then hop then bee and matches episode number" classname="in.iambhvsh.haze.data.streaming.anime.MiruroProviderTest" time="0.001"/>
-  <testcase name="parseMiruroWatchPayload sorts by priority, drops inactive streams, and reads subtitles and skip timings" classname="in.iambhvsh.haze.data.streaming.anime.MiruroProviderTest" time="0.001"/>
-  <testcase name="miruroSubtitleHeaders uses vault referer for disguised image subtitles and stream referer for vtt" classname="in.iambhvsh.haze.data.streaming.anime.MiruroProviderTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

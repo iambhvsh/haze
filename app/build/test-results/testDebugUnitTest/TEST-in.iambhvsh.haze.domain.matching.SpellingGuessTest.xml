@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.domain.matching.SpellingGuessTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.357Z" hostname="Bhaveshs-MacBook-Air.local" time="0.004">
-  <properties/>
-  <testcase name="searches with the words that may be right, then with the start of the longest" classname="in.iambhvsh.haze.domain.matching.SpellingGuessTest" time="0.001"/>
-  <testcase name="is sure of titles that are a slip away" classname="in.iambhvsh.haze.domain.matching.SpellingGuessTest" time="0.002"/>
-  <testcase name="is not sure of titles that only look a little like it" classname="in.iambhvsh.haze.domain.matching.SpellingGuessTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

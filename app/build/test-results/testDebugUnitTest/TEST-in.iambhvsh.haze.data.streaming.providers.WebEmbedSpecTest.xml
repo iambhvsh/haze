@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.data.streaming.providers.WebEmbedSpecTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.346Z" hostname="Bhaveshs-MacBook-Air.local" time="0.0">
-  <properties/>
-  <testcase name="renders movie and tv url templates safely" classname="in.iambhvsh.haze.data.streaming.providers.WebEmbedSpecTest" time="0.0"/>
-  <testcase name="rejects non-https templates and missing imdb ids" classname="in.iambhvsh.haze.data.streaming.providers.WebEmbedSpecTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

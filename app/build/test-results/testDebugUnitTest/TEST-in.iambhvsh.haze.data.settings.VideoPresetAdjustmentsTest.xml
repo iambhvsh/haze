@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.data.settings.VideoPresetAdjustmentsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.179Z" hostname="Bhaveshs-MacBook-Air.local" time="0.02">
-  <properties/>
-  <testcase name="old settings migrate and each look keeps its adjustments on disk" classname="in.iambhvsh.haze.data.settings.VideoPresetAdjustmentsTest" time="0.02"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

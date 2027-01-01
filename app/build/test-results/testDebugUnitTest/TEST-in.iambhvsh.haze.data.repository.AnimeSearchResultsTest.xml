@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="in.iambhvsh.haze.data.repository.AnimeSearchResultsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T12:00:14.176Z" hostname="Bhaveshs-MacBook-Air.local" time="0.003">
-  <properties/>
-  <testcase name="keeps every kind of title, not only anime" classname="in.iambhvsh.haze.data.repository.AnimeSearchResultsTest" time="0.002"/>
-  <testcase name="keeps Japanese animation from both TV and movie title searches" classname="in.iambhvsh.haze.data.repository.AnimeSearchResultsTest" time="0.0"/>
-  <testcase name="sorts combined results using the selected option" classname="in.iambhvsh.haze.data.repository.AnimeSearchResultsTest" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
