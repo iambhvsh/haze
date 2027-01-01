@@ -26,3 +26,6 @@ shapes.md
 
 # Local clone of smoothmotion-android
 .smoothmotion/
+
+# Graphify local knowledge graph
+graphify-out/
