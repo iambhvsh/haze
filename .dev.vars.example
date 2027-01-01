@@ -1,0 +1,15 @@
+# TMDB v3 API key (single key, or comma-separated keys for round-robin rotation)
+TMDB_API_KEY=your_tmdb_api_key
+
+# GitHub token for /updates/:platform (optional; single or comma-separated for rotation)
+GITHUB_TOKEN=
+
+# GitHub "owner/repo" slug for /updates/:platform (branches: apple, android, windows)
+GITHUB_REPO=owner/repo
+
+# OpenSubtitles User-Agent / X-User-Agent header (format: "AppName vVersion"; register for production)
+OPENSUBTITLES_USER_AGENT="Haze v1.0.0"
+
+# Fallback in-memory rate limiter (used when RATE_LIMITER binding is absent)
+RATE_LIMIT_MAX=60
+RATE_LIMIT_WINDOW_MS=60000
