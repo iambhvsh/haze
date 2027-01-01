@@ -11,8 +11,6 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image
-
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "export"
 EDGE_CANDIDATES = [
@@ -23,18 +21,11 @@ EDGE_CANDIDATES = [
 ]
 
 # name, page (with query), width, height, scales, also export JPG
-# Each piece renders twice: with Japanese accents (the default) and English only ("-en").
-BASE = [
+PIECES = [
     ("cover", "cover.html", 1280, 640, [1, 2], False),
     ("cover-2.3", "cover-2.3.html", 1280, 640, [1, 2], False),
     *[(f"card-{i}", f"card.html?card={i}", 1080, 1350, [1], True) for i in range(1, 7)],
     ("changelog", "changelog.html", 1080, 3056, [1], True),
-]
-PIECES = [
-    (name + ("-en" if lang == "en" else ""), page + ("&" if "?" in page else "?") + f"lang={lang}",
-     width, height, scales, jpg)
-    for name, page, width, height, scales, jpg in BASE
-    for lang in ("ja", "en")
 ]
 
 
@@ -64,17 +55,20 @@ def main():
     only = sys.argv[1] if len(sys.argv) > 1 else ""
     OUT.mkdir(exist_ok=True)
     browser = edge()
+    sips = shutil.which("sips")
     for name, page, width, height, scales, jpg in PIECES:
         if not name.startswith(only):
             continue
         for scale in scales:
             png = render(name, page, width, height, scale, browser)
-            image = Image.open(png).convert("RGB")
-            image.save(png, optimize=True)
-            line = f"{png.name}: {image.size[0]}x{image.size[1]}, {png.stat().st_size // 1024} KB"
-            if jpg:
+            line = f"{png.name}: {width * scale}x{height * scale}, {png.stat().st_size // 1024} KB"
+            if jpg and sips:
                 jpeg = png.with_suffix(".jpg")
-                image.save(jpeg, quality=90, optimize=True, progressive=True)
+                subprocess.run(
+                    [sips, "-s", "format", "jpeg", "-s", "formatOptions", "90", str(png), "--out", str(jpeg)],
+                    check=True,
+                    capture_output=True,
+                )
                 line += f"; {jpeg.name}: {jpeg.stat().st_size // 1024} KB"
             print(line)
 

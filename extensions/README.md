@@ -27,7 +27,7 @@ as "Needs a newer app version".
 
 | `engine.type` | Use it for | Fields |
 | --- | --- | --- |
-| `vidking-direct` | No live source uses this: the API moved and refuses the app (see `CLAUDE.md`). A route of the Vidking API (`<route>/sources-with-title`) | `endpoint` (e.g. `cdn/sources-with-title`), optional `language`, `qualityFilter` |
+| `vidking-direct` | No live source uses this: the API moved and refuses the app (see `GEMINI.md`). A route of the Vidking API (`<route>/sources-with-title`) | `endpoint` (e.g. `cdn/sources-with-title`), optional `language`, `qualityFilter` |
 | `web-embed` | Any web player page the app can load in a hidden browser and record the video requests of | `movieUrl` and/or `tvUrl` |
 | `vidking-webview` | The built-in Vidking page fallback; there is already one, don't add another | none |
 | `anikoto` / `reanime` / `animepahe` | Anime sites with a built-in scraper; point `endpoint` at the site's current domain when it moves | `endpoint` (e.g. `https://anikototv.to`) |

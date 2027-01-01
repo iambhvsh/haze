@@ -51,7 +51,7 @@ Be respectful and professional in all interactions. We aim to maintain a welcomi
 - Use Material Design 3 Expressive components
 - Check for Expressive versions before using standard M3 components
 - Never create custom components that duplicate M3 functionality
-- Follow the design rules in `CLAUDE.md`
+- Follow the design rules in `GEMINI.md`
 - Maintain consistent spacing and layout patterns
 
 ### Commit Messages
@@ -97,7 +97,7 @@ list back as a user before committing.
 2. **For anything bigger than a small fix, open an issue first** so the
    approach can be agreed before you spend time on it.
 
-3. **Read [CLAUDE.md](CLAUDE.md) before you write code.** It is short, and it
+3. **Read [GEMINI.md](GEMINI.md) before you write code.** It is short, and it
    holds the rules that are bugs to break even when the build passes (no
    hardcoded colors, how sources are resolved, how Room migrations are
    written).
@@ -111,7 +111,7 @@ builds it when reviewing. Once it is merged into `beta`, a signed build goes
 to the beta testers.
 
 5. **Update Documentation**
-   - Update `CLAUDE.md` if you change architecture or add major features
+   - Update `GEMINI.md` if you change architecture or add major features
    - Update README.md if you add user-facing features
    - Add inline code documentation for complex logic
 
@@ -205,7 +205,7 @@ When reporting bugs, include:
 - Keep documentation up-to-date with code changes
 
 ### Architecture Documentation
-- Update `CLAUDE.md` for architectural changes
+- Update `GEMINI.md` for architectural changes
 - Document design decisions in commit messages
 - Add diagrams for complex flows if helpful
 
@@ -213,7 +213,7 @@ When reporting bugs, include:
 
 If you have questions about contributing:
 - Check existing issues and discussions
-- Review `CLAUDE.md` for codebase context
+- Review `GEMINI.md` for codebase context
 - Open a discussion for general questions
 - Open an issue for specific problems
 

@@ -20,11 +20,18 @@ When a doc and the code disagree, trust the code, then fix the doc.
 `OPENSTREAM_KEYSTORE_PASSWORD`, `OPENSTREAM_KEY_ALIAS` and `OPENSTREAM_KEY_PASSWORD` are set in the
 environment.
 `.github/workflows/build.yml` builds debug and release APKs as artifacts on pushes to (and pull
-requests into) `main` and `beta`, behind an `authorize` job so fork PRs from outsiders build
-nothing. A pull request builds its APKs as artifacts and posts nothing; the push that lands it on
-`beta` posts the signed APK and its changelog to Telegram. There are no other CI checks.
-`codeql.yml` scans `main` and `beta`; `telegram-notify.yml` announces stars and published
-releases. Detail: `docs/CI.md`.
+requests into) `android`, behind an `authorize` job so fork PRs from outsiders build
+nothing. `codeql.yml` scans `android`. Detail: `docs/CI.md`.
+
+## Agent Skills & Guardrails
+
+Repo-local skills live in `.agent/skills/` (`karpathy-guidelines`, `android-security-owasp`,
+`media3-playback-and-cast`, `room-hilt-networking`, `android-i18n-rtl`, `android-tv-material`,
+`android-unit-testing`, `material-thinking`).
+Rules live in `.agent/rules/code-style-guide.md`. Pair with global `gravitas`, official Google
+`android/skills` (`media3-cast-integration`, `android-intent-security`,
+`android-permissions-security`, `anr-audit-and-fix`, `r8-analyzer`, `edge-to-edge`), and
+Kotlin/Compose skills for disciplined, verified changes.
 
 ## Toolchain
 

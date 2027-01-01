@@ -1,6 +1,6 @@
 # How the main features work
 
-Moved from CLAUDE.md. One heading per feature.
+Moved from GEMINI.md. One heading per feature.
 
 ## Sources
 

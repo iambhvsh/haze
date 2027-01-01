@@ -129,7 +129,7 @@ Without a key the app falls back to TMDB's `DEMO_KEY`, which is heavily rate-lim
 | Data | Retrofit, OkHttp, kotlinx-serialization, Room, Coil 3 |
 | Playback | Media3 ExoPlayer (HLS and MP4), a Media3 download service, and a hidden WebView fallback for web sources |
 
-Architecture notes and conventions are in [CLAUDE.md](CLAUDE.md).
+Architecture notes and conventions are in [GEMINI.md](GEMINI.md).
 
 ## Contributing
 
