@@ -1,0 +1,17 @@
+node_modules/
+.wrangler/
+dist/
+coverage/
+.dev.vars
+.dev.vars.*
+*.env
+.env*
+secrets/
+
+# Ignore local artifacts if switching from Android branch
+.gradle/
+graphify-out/
+local.properties
+app/
+build/
+.DS_Store
