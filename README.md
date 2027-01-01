@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" width="128" alt="OpenStream app icon">
+<img src="docs/assets/icon.png" width="128" alt="Haze app icon">
 
-# OpenStream
+# Haze
 
 **Movies, series and anime in one native Android app.**
 
@@ -17,45 +17,6 @@ quality switching, subtitles, dubs, downloads and picture-in-picture.
 [**Download the latest APK**](https://github.com/iambhvsh/haze/releases/latest)
 
 </div>
-
-## Screenshots
-
-<p align="center">
-  <img src="screenshots/player-fullscreen.jpg" width="740" alt="Full-screen player"><br><sub>Full-screen player</sub>
-</p>
-
-<table>
-  <tr>
-    <td align="center"><img src="screenshots/home.jpg" width="240" alt="Home"><br><sub>Home</sub></td>
-    <td align="center"><img src="screenshots/home-continue.jpg" width="240" alt="Pick up where you left off"><br><sub>Pick up where you left off</sub></td>
-    <td align="center"><img src="screenshots/home-shelves.jpg" width="240" alt="Made for you, and the top 10"><br><sub>Made for you, and the top 10</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/details.jpg" width="240" alt="Title page"><br><sub>Title page</sub></td>
-    <td align="center"><img src="screenshots/episodes.jpg" width="240" alt="Episodes"><br><sub>Episodes</sub></td>
-    <td align="center"><img src="screenshots/details-more.jpg" width="240" alt="Cast and trailers"><br><sub>Cast and trailers</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/player.jpg" width="240" alt="Player"><br><sub>Player</sub></td>
-    <td align="center"><img src="screenshots/player-settings.jpg" width="240" alt="Playback settings"><br><sub>Playback settings</sub></td>
-    <td align="center"><img src="screenshots/player-mini.jpg" width="240" alt="Mini player"><br><sub>Mini player</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/search.jpg" width="240" alt="Search by mood"><br><sub>Search by mood</sub></td>
-    <td align="center"><img src="screenshots/search-results.jpg" width="240" alt="Search results"><br><sub>Search results</sub></td>
-    <td align="center"><img src="screenshots/genre.jpg" width="240" alt="Genre page"><br><sub>Genre page</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/cant-decide.jpg" width="240" alt="Can't decide?"><br><sub>Can't decide?</sub></td>
-    <td align="center"><img src="screenshots/short-on-time.jpg" width="240" alt="Short on time?"><br><sub>Short on time?</sub></td>
-    <td align="center"><img src="screenshots/library.jpg" width="240" alt="Your stuff"><br><sub>Your stuff</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/history.jpg" width="240" alt="History"><br><sub>History</sub></td>
-    <td align="center"><img src="screenshots/stats.jpg" width="240" alt="Your stats"><br><sub>Your stats</sub></td>
-    <td align="center"><img src="screenshots/profiles.jpg" width="240" alt="Profiles"><br><sub>Profiles</sub></td>
-  </tr>
-</table>
 
 ## Features
 
@@ -96,7 +57,7 @@ quality switching, subtitles, dubs, downloads and picture-in-picture.
 
 ## How streams work
 
-OpenStream doesn't host any video. Titles and artwork come from [TMDB](https://www.themoviedb.org/).
+Haze doesn't host any video. Titles and artwork come from [TMDB](https://www.themoviedb.org/).
 Streams come from **source extensions** listed in a JSON catalog. The app checks every installed
 source in parallel, ranks the results, and plays the best one. If a source fails, it moves on to
 the next.
@@ -112,7 +73,7 @@ You need Android Studio (or JDK 17 and the Android SDK) and a free
 
 ```bash
 git clone https://github.com/iambhvsh/haze.git
-cd OpenStream
+cd Haze
 echo "TMDB_API_KEY=your_key_here" >> local.properties
 ./gradlew installDebug
 ```

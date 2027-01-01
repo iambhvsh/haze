@@ -10,7 +10,7 @@ This repository already contains 39 JVM unit test files using **JUnit 4** (`juni
 ## Dependencies & Style
 - Stick to the test dependencies already in `gradle/libs.versions.toml` (`junit`, `okhttp-mockwebserver`, `androidx-junit`, `espresso-core`, `compose-ui-test-junit4`).
 - Do **not** add MockK, Mockito, Robolectric, Kotest, or Truth unless explicitly requested.
-- Match existing naming and package structure (e.g., `app/src/test/java/com/ivor/openstream/.../*Test.kt`).
+- Match existing naming and package structure (e.g., `app/src/test/java/in/iambhvsh/haze/.../*Test.kt`).
 
 ## What to Test
 - Focus on pure deterministic logic: parsers, rankers, matchers, cache policies, charset handling, URL validation, and presentation mappers.

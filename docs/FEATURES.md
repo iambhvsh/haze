@@ -227,7 +227,7 @@ Moved from GEMINI.md. One heading per feature.
 ## Network
 
 - **Network.** `AppDns` (DNS-over-HTTPS, default AdGuard, chosen in Settings) backs every OkHttp
-  client and Coil's image loader (`OpenStreamApp`), because some ISPs block TMDB at the DNS level.
+  client and Coil's image loader (`HazeApp`), because some ISPs block TMDB at the DNS level.
   Media3 playback/downloads and WebView sources still use the system resolver.
 
 ## Caching
@@ -358,7 +358,7 @@ Moved from GEMINI.md. One heading per feature.
 - **Backup / diagnostics.** `LibraryBackup` (JSON, merge on restore: every profile's
   Watch Later, progress, hidden titles and lists, plus app settings; likes, reminders, PINs and
   downloads are not in it) and `Diagnostics` (crash files
-  in `filesDir/crashes`, recorder installed in `OpenStreamApp`) back the Settings entries.
+  in `filesDir/crashes`, recorder installed in `HazeApp`) back the Settings entries.
 
 ## Deep links
 

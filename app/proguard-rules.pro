@@ -23,12 +23,12 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
--keepclassmembers class com.ivor.openstream.data.streaming.providers.WebEmbedResolver$MetadataBridge {
+-keepclassmembers class in.iambhvsh.haze.data.streaming.providers.WebEmbedResolver$MetadataBridge {
     public *;
 }
 
 # Named only in the manifest (Cast framework options), so R8 can't see it's used.
--keep class com.ivor.openstream.data.cast.CastOptionsProvider { *; }
+-keep class in.iambhvsh.haze.data.cast.CastOptionsProvider { *; }
 
 # Release: strip verbose logging (14+ files use android.util.Log).
 # Keep warnings/errors so crash triage still has signal.

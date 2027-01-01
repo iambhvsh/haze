@@ -1,226 +1,85 @@
-# Contributing to OpenStream
+# Contributing to Haze
 
-Thank you for considering contributing to OpenStream. This document outlines the process and guidelines for contributing to the project.
+Thank you for contributing to Haze. This guide covers how to set up the repo, follow project rules,
+and submit pull requests on `iambhvsh/haze`.
 
-## Code of Conduct
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces. To report a security
+vulnerability, see [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
-Be respectful and professional in all interactions. We aim to maintain a welcoming environment for all contributors.
+## Branch structure
 
-## Getting Started
+This repository hosts each platform on its own independent branch:
 
-1. Fork the repository
-2. Clone your fork locally
-3. Create a new branch for your feature or bugfix
-4. Make your changes
-5. Test thoroughly
-6. Submit a pull request
+- `android` (default branch): Kotlin, Jetpack Compose, Material 3 Expressive, Media3
+- `apple`: SwiftUI app for macOS and iOS
+- `windows`: .NET desktop app
 
-## Development Setup
+Open Android pull requests against `android`. Do not mix changes across platform branches.
+
+## Development setup
 
 ### Prerequisites
 - JDK 17
-- Android Studio (latest stable version)
-- TMDB API key (add to `local.properties`)
+- Android SDK with platform `37.1` (for `compileSdk = 37.1`)
+- Android Studio (latest stable) or CLI tools
 
-### Building the Project
-```bash
-./gradlew assembleDebug
+### Local configuration
+Create a gitignored `local.properties` file in the repo root:
+
+```properties
+sdk.dir=/path/to/android/sdk
+# Optional for live TMDB metadata
+TMDB_API_KEY=your_key_here
 ```
 
-### Running Tests
-```bash
-./gradlew test
-./gradlew connectedAndroidTest
+Never commit `local.properties`, keystores, signing passwords, or API keys.
+
+### Build and verify
+
+```sh
+./gradlew :app:compileDebugKotlin          # compile check
+./gradlew :app:testDebugUnitTest           # JVM unit tests
+./gradlew :app:connectedDebugAndroidTest   # instrumented / E2E tests (device or emulator)
+./gradlew installDebug                     # build and install in.iambhvsh.haze.debug
 ```
 
-## Development Guidelines
+## Engineering standards
 
-### Architecture
-- Follow Clean Architecture principles
-- Maintain clear separation between domain, data, and presentation layers
-- Use dependency injection via Hilt
-- Keep ViewModels focused on state management
+Read [GEMINI.md](GEMINI.md) before writing code. Key expectations:
 
-### Code Style
-- Follow Kotlin coding conventions
-- Use meaningful variable and function names
-- Write self-documenting code with minimal comments
-- Keep functions small and focused on a single responsibility
+- **Type safety**: keep changes strictly type safe. Do not use `Any`, unchecked `as` casts, `!!`,
+  `@Suppress`, `@SuppressWarnings`, `@Ignore`, empty/silent `catch` blocks, lint disables, or TODO
+  stubs.
+- **File naming**: new files use a single-word name (lowercase for dirs, configs, and assets;
+  PascalCase only where Kotlin or Android requires it to match the class). Do not rename existing
+  files unless the task asks for it.
+- **Tests**: include unit tests for new logic and bug fixes, plus instrumented/E2E tests where
+  applicable.
+- **UI**: use Material 3 Expressive components first, resolve colors from
+  `MaterialTheme.colorScheme`, support touch and TV D-pad, keep edge-to-edge and 48dp touch targets,
+  and support RTL (Arabic). Put user-visible text in string resources.
+- **Docs**: update `docs/FEATURES.md` or other docs in the same PR when behavior or workflows change.
+- **Writing**: keep code comments, docs, commits, and PRs plain and direct. No emojis or em dashes.
 
-### UI Development
-- Use Material Design 3 Expressive components
-- Check for Expressive versions before using standard M3 components
-- Never create custom components that duplicate M3 functionality
-- Follow the design rules in `GEMINI.md`
-- Maintain consistent spacing and layout patterns
+## Pull request process
 
-### Commit Messages
-Use clear, descriptive commit messages written for whoever reads `git log` in a
-month: imperative, 72 characters or fewer, naming the user-visible change
-rather than the files touched. Add a body when the reason is not obvious.
-```
-Add search history persistence
+1. Open an issue first for larger features or architectural changes.
+2. Branch from `android` and keep each PR focused on a single topic.
+3. Fill in the PR template completely, including screenshots or recordings for UI changes.
+4. Make sure `:app:compileDebugKotlin` and `:app:testDebugUnitTest` pass.
+5. External fork PRs require maintainer approval before GitHub Actions runs.
 
-- Implement SharedPreferences storage
-- Add JSON serialization for search queries
-- Update SearchViewModel to load/save history
-```
+### Commit messages
 
-If someone using the app would notice your change, end the commit message with
-a `Changelog:` section: one `- ` bullet per change, each on a single line, in
-plain words for someone using the app (no internals, class or file names, or
-filler). Those bullets are sent to beta testers with the build. Only git
-trailers (`Token: value` lines) may follow the section. Omit it for
-docs/CI/refactors with no user-visible effect.
+Use short, imperative subjects (72 characters or fewer). For commits that change the APK in a
+user-visible way, end the message with a `Changelog:` section:
 
-```
-Fix the queue jumping back to the top after a reorder
+```text
+Fix queue scrolling back to the top after reorder
 
 Changelog:
-- Fixed the queue scrolling back to the top after you move a song.
+- Fixed the queue scrolling back to the top after moving an item.
 ```
 
-Write each bullet so it stands alone: several commits' bullets arrive in one
-message with no commit boundaries between them. Open with a clear verb (Added,
-Fixed, Improved), describe a fix as the bug looked to the user, and read the
-list back as a user before committing.
-
-### Pull Request Process
-
-1. **Branch from `beta` and open the pull request against `beta`.** `beta` is
-   where new work lands and what beta testers get builds from; `main` only
-   moves when a tested `beta` is released. A pull request opened against
-   `main` will be retargeted before it is reviewed. Open it with
-   `gh pr create --base beta` and merge into `beta` with a merge commit,
-   never a squash (a squash folds several `Changelog:` sections into one and
-   the testers' post comes out mangled).
-2. **For anything bigger than a small fix, open an issue first** so the
-   approach can be agreed before you spend time on it.
-
-3. **Read [GEMINI.md](GEMINI.md) before you write code.** It is short, and it
-   holds the rules that are bugs to break even when the build passes (no
-   hardcoded colors, how sources are resolved, how Room migrations are
-   written).
-4. **Keep a pull request to one topic** and fill in the template, including
-   screenshots or a recording for anything visible.
-
-A pull request from a fork does not get a CI build on its own when it comes
-from an outside contributor; that is deliberate, because building it means
-running the fork's Gradle build with the project's runners. A maintainer
-builds it when reviewing. Once it is merged into `beta`, a signed build goes
-to the beta testers.
-
-5. **Update Documentation**
-   - Update `GEMINI.md` if you change architecture or add major features
-   - Update README.md if you add user-facing features
-   - Add inline code documentation for complex logic
-
-6. **Test Your Changes**
-   - Ensure the app builds without errors
-   - Test on multiple screen sizes if UI changes
-   - Verify no regressions in existing functionality
-
-7. **Keep PRs Focused**
-   - One feature or bugfix per PR
-   - Avoid mixing refactoring with feature additions
-   - Keep changes as small as reasonably possible
-
-8. **PR Description**
-   - Clearly describe what the PR does
-   - Reference any related issues
-   - Include screenshots for UI changes
-   - List any breaking changes
-
-### Code Review
-
-All submissions require review. We use GitHub pull requests for this purpose. Reviewers will check for:
-- Code quality and adherence to guidelines
-- Architecture consistency
-- Test coverage
-- Documentation updates
-- Performance implications
-
-## What to Contribute
-
-### Good First Issues
-- UI polish and refinements
-- Error message improvements
-- Documentation updates
-- Test coverage additions
-
-### Feature Requests
-Before implementing a new feature:
-1. Open an issue to discuss the feature
-2. Wait for maintainer feedback
-3. Ensure it aligns with project goals
-4. Follow the agreed-upon approach
-
-### Bug Reports
-When reporting bugs, include:
-- Android version and device model
-- Steps to reproduce
-- Expected vs actual behavior
-- Relevant logs or screenshots
-- TMDB API response if network-related
-
-### Areas for Contribution
-
-**Sources (no Kotlin needed):**
-- Add, fix or retire streaming sources in the extension catalog. See
-  [extensions/README.md](extensions/README.md).
-
-**App:**
-- Reliable dubs: dub routes return links locked to the provider's server, so playback on devices
-  is unreliable
-- Paging for long search results and catalogs
-- Accessibility audits (TalkBack, font scaling, contrast)
-- Tablet and foldable layouts
-- Localization
-
-## Dependency Management
-
-- All versions are managed in `libs.versions.toml`
-- Research dependencies before adding new ones
-- Verify artifact IDs and versions
-- Prefer stable releases over alpha/beta when possible
-- Document why a dependency is needed
-
-## Testing Guidelines
-
-### Unit Tests
-- Test ViewModels and business logic
-- Mock dependencies using appropriate frameworks
-- Aim for meaningful test coverage, not just high percentages
-
-### UI Tests
-- Test critical user flows
-- Use Compose testing APIs
-- Keep tests maintainable and readable
-
-## Documentation
-
-### Code Documentation
-- Document complex algorithms or business logic
-- Explain "why" not "what" in comments
-- Keep documentation up-to-date with code changes
-
-### Architecture Documentation
-- Update `GEMINI.md` for architectural changes
-- Document design decisions in commit messages
-- Add diagrams for complex flows if helpful
-
-## Questions?
-
-If you have questions about contributing:
-- Check existing issues and discussions
-- Review `GEMINI.md` for codebase context
-- Open a discussion for general questions
-- Open an issue for specific problems
-
-## Recognition
-
-Contributors will be recognized in release notes and the project README. Significant contributions may result in collaborator status.
-
----
-
-Thank you for contributing to OpenStream!
+Each bullet should stand alone and start with `Added`, `Fixed`, or `Improved`. Omit `Changelog:` for
+docs, CI, and internal refactors.

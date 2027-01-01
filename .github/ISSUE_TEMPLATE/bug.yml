@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a crash, playback issue, or unexpected behavior in Haze
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Use [GitHub Security Advisories](https://github.com/iambhvsh/haze/security/advisories/new).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android (Phone / Tablet)
+        - Android TV
+        - macOS
+        - iOS
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and device/OS
+      placeholder: "e.g. 3.0 on Pixel 8 (Android 16)"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Attach relevant logs or screenshots. Remove any personal tokens or keys.

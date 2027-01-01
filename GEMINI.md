@@ -41,7 +41,7 @@ the code disagree, trust the code and update the doc.
 ./gradlew :app:compileDebugKotlin          # compile check
 ./gradlew :app:testDebugUnitTest           # JVM unit tests
 ./gradlew :app:connectedDebugAndroidTest   # instrumented / E2E tests (device or emulator, only when asked)
-./gradlew installDebug                     # build and install com.ivor.openstream.debug, only when asked
+./gradlew installDebug                     # build and install in.iambhvsh.haze.debug, only when asked
 ```
 
 - Every feature or behavior change needs unit tests, plus end-to-end tests where applicable.
@@ -61,7 +61,7 @@ the code disagree, trust the code and update the doc.
 
 ## Gotchas
 
-- `com.ivor.openstream`, `AnimeDto`, `AnimeRepository`, and `animeId` are legacy names. Keep them.
+- `in.iambhvsh.haze`, `AnimeDto`, `AnimeRepository`, and `animeId` are legacy names. Keep them.
 - Versions live only in `gradle/libs.versions.toml`. AGP 9.5 has built-in Kotlin: no
   `org.jetbrains.kotlin.android` in `:app`, no `kotlinOptions`.
 - Kotlin stays at `2.4.21`: Hilt `2.61` cannot read Kotlin 2.5 metadata.

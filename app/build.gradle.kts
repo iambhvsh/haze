@@ -20,13 +20,13 @@ val hasReleaseSigning = listOf(
 ).all { !it.isNullOrBlank() }
 
 android {
-    namespace = "com.ivor.openstream"
+    namespace = "in.iambhvsh.haze"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.ivor.openstream"
+        applicationId = "in.iambhvsh.haze"
         minSdk = 26
         targetSdk = 36
         versionCode = 9

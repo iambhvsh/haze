@@ -1,6 +1,6 @@
 # Contributing sources
 
-OpenStream finds streams through **extensions**: entries in a JSON catalog that tell the app which
+Haze finds streams through **extensions**: entries in a JSON catalog that tell the app which
 built-in engine to use and where to point it. Extensions are data, not code, so adding a source never
 runs anything new on a user's phone, and most additions need no Kotlin at all.
 
@@ -139,7 +139,7 @@ Use a title like `extensions: add Sage (web player)` and include:
 - Hosts that need credentials, API keys or payment.
 - Adult content in the official catalog.
 - Entries that ask for a new engine type. Open an issue to discuss the engine first; engines are
-  Kotlin code in `app/src/main/java/com/ivor/openstream/data/streaming/`.
+  Kotlin code in `app/src/main/java/in/iambhvsh/haze/data/streaming/`.
 
 ## Good to know
 
