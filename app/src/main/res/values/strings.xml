@@ -1117,8 +1117,6 @@
     <!-- Volume Boost & External Media Tools -->
     <string name="sheet_volume_boost">Louder sound</string>
     <string name="sheet_volume_boost_desc">Makes quiet videos louder and keeps loud parts from crackling. It stays on until you set it back to Normal.</string>
-    <string name="sheet_external_player">Another player</string>
-    <string name="action_open_external_player">Open in another player</string>
     <string name="st_stream_cap">Quality limit</string>
     <string name="st_stream_cap_hint">Highest quality a stream may use. Default 1080p.</string>
     <string name="st_stream_cap_none">No limit</string>
@@ -1430,7 +1428,6 @@
     <string name="search_field_hint">What do you feel like watching?</string>
     <string name="search_mood">Pick a mood</string>
     <string name="search_everyone_watching">Everyone\'s watching</string>
-    <string name="search_top_result">Best match</string>
     <string name="search_error_title">search is having a moment</string>
     <string name="search_error_body">check your internet, then give it another go</string>
     <string name="search_none_title">never heard of “%1$s”</string>

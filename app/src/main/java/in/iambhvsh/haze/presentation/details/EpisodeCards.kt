@@ -369,7 +369,7 @@ private fun EpisodeWords(episode: EpisodeDto, progress: WatchProgress?, released
     val started = progress != null && !progress.completed && progress.fraction > 0f
     val facts = when {
         !released -> episode.airDate?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.coming_date, formatDate(it, "d MMMM")) } ?: stringResource(R.string.coming_soon)
-        started && progress != null -> stringResource(R.string.details_minutes_left, ((progress.durationMs - progress.positionMs) / 60_000L).coerceAtLeast(1L))
+        started -> stringResource(R.string.details_minutes_left, ((progress.durationMs - progress.positionMs) / 60_000L).coerceAtLeast(1L))
         else -> listOfNotNull(
             episode.runtime?.takeIf { it > 0 }?.let { formatRuntime(it) },
             episode.airDate?.takeIf { it.isNotBlank() }?.let { formatDate(it, "d MMM yyyy") }

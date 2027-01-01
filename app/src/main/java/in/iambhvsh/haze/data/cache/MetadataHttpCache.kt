@@ -1,5 +1,6 @@
 package `in`.iambhvsh.haze.data.cache
 
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import okhttp3.CacheControl
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeUnit
  */
 object MetadataCachePolicy {
     const val TMDB_HOST = "api.themoviedb.org"
+    const val CLOUD_HOST = HazeCloud.HOST
 
     /** How old a cached answer may be and still be shown when TMDB can't be reached. */
     val MAX_STALE_SECONDS: Long = TimeUnit.DAYS.toSeconds(30)
@@ -25,12 +27,13 @@ object MetadataCachePolicy {
     private val HOUR = TimeUnit.HOURS.toSeconds(1)
     private val DAY = TimeUnit.DAYS.toSeconds(1)
 
-    fun isTmdb(url: HttpUrl): Boolean = url.host == TMDB_HOST
+    fun isTmdb(url: HttpUrl): Boolean =
+        url.host == TMDB_HOST || (url.host == CLOUD_HOST && url.encodedPath.startsWith("/tmdb/"))
 
     /** Seconds an answer for [url] stays fresh. */
     fun freshSeconds(url: HttpUrl): Long {
-        // "/3/movie/550/release_dates" -> ["movie", "550", "release_dates"]
-        val segments = url.pathSegments.dropWhile { it == "3" }.filter { it.isNotEmpty() }
+        // "/3/movie/550/release_dates" or "/tmdb/movie/550/release_dates" -> ["movie", "550", "release_dates"]
+        val segments = url.pathSegments.dropWhile { it == "3" || it == "tmdb" }.filter { it.isNotEmpty() }
         val first = segments.firstOrNull() ?: return HOUR
         return when {
             segments.lastOrNull() in SLOW_CHANGING -> 7 * DAY

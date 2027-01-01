@@ -83,6 +83,7 @@ import androidx.media3.common.util.UnstableApi
 import coil3.compose.AsyncImage
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.remote.model.SubtitleDto
+import `in`.iambhvsh.haze.data.subtitles.isStoryboardSubtitleTrack
 import `in`.iambhvsh.haze.data.settings.PipAction
 import `in`.iambhvsh.haze.domain.model.forDuration
 import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
@@ -149,8 +150,6 @@ fun PlayerScreen(
     val mediaDetails by viewModel.mediaDetails.collectAsState()
     val currentEpisode by viewModel.currentEpisode.collectAsState()
     val captionSettings by viewModel.captionSettings.collectAsState()
-    val videoShaders by viewModel.videoShaders.collectAsState()
-    val videoShaderHidden by viewModel.videoShaderHidden.collectAsState()
     val connection by viewModel.connection.collectAsState()
     val nativeHdr by viewModel.nativeHdr.collectAsState()
     val playerGeneration by viewModel.playerGeneration.collectAsState()
@@ -211,7 +210,9 @@ fun PlayerScreen(
         }
     }
     val allSubtitles = remember(remoteSubtitles, providerSubtitles) {
-        (providerSubtitles + remoteSubtitles).distinctBy { it.url }
+        (providerSubtitles + remoteSubtitles)
+            .filterNot { isStoryboardSubtitleTrack(it.url, it.display, it.id) }
+            .distinctBy { it.url }
     }
     // The TV gets the same subtitles, starting with the remembered language.
     LaunchedEffect(allSubtitles, preferredSubtitleLanguage) {
@@ -710,11 +711,6 @@ fun PlayerScreen(
                             keepPlayingInBackground = appSettings.keepPlayingInBackground,
                             volumeBoostPercent = appSettings.volumeBoostPercent,
                             onVolumeBoostChange = viewModel::setVolumeBoostPercent,
-                            videoShaders = videoShaders,
-                            onPreviewVideoShaders = viewModel::previewVideoShaders,
-                            onVideoShadersChange = viewModel::setVideoShaders,
-                            videoShaderHidden = videoShaderHidden,
-                            onVideoShaderHiddenChange = viewModel::setVideoShaderHidden,
                             videoGestures = appSettings.videoGestures,
                             resumedFromMs = resumedFromMs,
                             onPlayFromStart = {
@@ -724,11 +720,6 @@ fun PlayerScreen(
                                 viewModel.player.play()
                             },
                             // Downloads and local files have no stream another app could open.
-                            onOpenExternalPlayer = if (activeServer != null) {
-                                { viewModel.openInExternalPlayer(context) }
-                            } else {
-                                null
-                            },
                             dpadControls = tvControls,
                             artworkUri = (currentEpisode?.stillPath ?: mediaDetails?.backdropPath)
                                 ?.let { "https://image.tmdb.org/t/p/w1280$it" },

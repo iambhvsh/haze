@@ -5,6 +5,12 @@ import android.os.Build
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Launch
 import androidx.compose.material.icons.automirrored.filled.Sort
@@ -140,7 +146,6 @@ fun SettingsScreen(
     onBackClick: () -> Unit,
     onOpenSources: (SourcesPage) -> Unit,
     onOpenProfiles: () -> Unit = {},
-    onOpenVideoShaders: () -> Unit = {},
     onOpenUpdates: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
@@ -288,6 +293,48 @@ fun SettingsScreen(
         )
     }
 
+    var pickingAccentColor by remember { mutableStateOf(false) }
+    if (pickingAccentColor) {
+        AlertDialog(
+            onDismissRequest = { pickingAccentColor = false },
+            title = { Text("Accent color") },
+            text = {
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)
+                ) {
+                    `in`.iambhvsh.haze.data.settings.AccentColor.entries.forEach { preset ->
+                        val isSelected = preset == appSettings.accentColor
+                        androidx.compose.foundation.layout.Box(
+                            contentAlignment = androidx.compose.ui.Alignment.Center,
+                            modifier = androidx.compose.ui.Modifier
+                                .size(48.dp)
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(androidx.compose.ui.graphics.Color(preset.argb))
+                                .clickable {
+                                    viewModel.setAccentColor(preset)
+                                    pickingAccentColor = false
+                                }
+                        ) {
+                            if (isSelected) {
+                                Icon(
+                                    Icons.Default.Check,
+                                    contentDescription = preset.label,
+                                    tint = androidx.compose.ui.graphics.Color.White
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { pickingAccentColor = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
     val entry = EntryFactory(on = stringResource(R.string.misc_on), off = stringResource(R.string.misc_off))
     val gestures = appSettings.videoGestures
     // AMOLED only changes dark surfaces, so the option hides when Light is forced. Only phones show
@@ -314,10 +361,22 @@ fun SettingsScreen(
                                 icon = Icons.Default.DarkMode,
                                 title = title,
                                 summary = null,
-                                value = themeName(appSettings.themeMode),
-                                terms = ThemeMode.entries.map { stringResource(it.labelRes) }
+                                value = if (appSettings.themeMode == ThemeMode.DARK && appSettings.amoledBlack) "OLED" else themeName(appSettings.themeMode),
+                                terms = ThemeMode.entries.map { stringResource(it.labelRes) } + "OLED"
                             ) { index, count, modifier, highlight ->
-                                ThemeRow(index, count, Icons.Default.DarkMode, title, appSettings.themeMode, viewModel::setThemeMode, modifier, highlight)
+                                ThemeRow(
+                                    index = index,
+                                    count = count,
+                                    icon = Icons.Default.DarkMode,
+                                    title = title,
+                                    selected = appSettings.themeMode,
+                                    amoled = appSettings.amoledBlack,
+                                    onSelect = { mode, isOled ->
+                                        viewModel.setTheme(mode, isOled)
+                                    },
+                                    modifier = modifier,
+                                    highlight = highlight
+                                )
                             }
                         },
                         if (dynamicAvailable) {
@@ -325,22 +384,31 @@ fun SettingsScreen(
                                 key = "dynamic-color",
                                 icon = Icons.Default.Wallpaper,
                                 title = stringResource(R.string.st_dynamic_color),
-                                summary = stringResource(R.string.st_dynamic_hint),
+                                summary = if (appSettings.dynamicColor) "Match wallpaper colors" else "Use custom accent color",
                                 checked = appSettings.dynamicColor,
                                 onCheckedChange = viewModel::setDynamicColor
                             )
                         } else {
                             null
                         },
-                        if (amoledAvailable) {
-                            entry.switch(
-                                key = "amoled",
-                                icon = Icons.Default.Contrast,
-                                title = stringResource(R.string.st_amoled_black),
-                                summary = stringResource(R.string.st_amoled_black_hint),
-                                checked = appSettings.amoledBlack,
-                                onCheckedChange = viewModel::setAmoledBlack
-                            )
+                        if (!dynamicAvailable || !appSettings.dynamicColor) {
+                            SettingEntry(
+                                key = "accent-color",
+                                icon = Icons.Default.Palette,
+                                title = "Accent color",
+                                summary = appSettings.accentColor.label,
+                                value = appSettings.accentColor.label,
+                                terms = `in`.iambhvsh.haze.data.settings.AccentColor.entries.map { it.label }
+                            ) { index, count, modifier, highlight ->
+                                AccentColorRow(
+                                    index = index,
+                                    count = count,
+                                    accentColor = appSettings.accentColor,
+                                    onClick = { pickingAccentColor = true },
+                                    modifier = modifier,
+                                    highlight = highlight
+                                )
+                            }
                         } else {
                             null
                         }
@@ -377,15 +445,7 @@ fun SettingsScreen(
                             )
                         } else {
                             null
-                        },
-                        entry.switch(
-                            key = "ignore-safe-areas",
-                            icon = Icons.Default.Fullscreen,
-                            title = stringResource(R.string.st_ignore_safe_areas),
-                            summary = stringResource(R.string.st_ignore_safe_areas_hint),
-                            checked = appSettings.ignoreSafeAreas,
-                            onCheckedChange = viewModel::setIgnoreSafeAreas
-                        )
+                        }
                     )
                 )
             )
@@ -616,19 +676,6 @@ fun SettingsScreen(
                 SettingsGroupSpec(
                     key = "look",
                     entries = listOf(
-                        entry.navigation(
-                            key = "video-shaders",
-                            icon = Icons.Default.Palette,
-                            title = stringResource(R.string.sp_video_shaders),
-                            summary = stringResource(
-                                if (appSettings.videoShaders.masterEnabled) {
-                                    R.string.sp_video_shaders_sub_on
-                                } else {
-                                    R.string.sp_video_shaders_sub_off
-                                }
-                            ),
-                            onClick = onOpenVideoShaders
-                        ),
                         entry.choice(
                             key = "controls-hide",
                             icon = Icons.Default.Visibility,

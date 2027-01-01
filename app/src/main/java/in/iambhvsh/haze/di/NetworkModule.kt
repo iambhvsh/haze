@@ -6,6 +6,7 @@ import `in`.iambhvsh.haze.data.cache.CacheBudget
 import `in`.iambhvsh.haze.data.cache.ForceRefreshInterceptor
 import `in`.iambhvsh.haze.data.cache.MetadataCacheHeadersInterceptor
 import `in`.iambhvsh.haze.data.cache.StaleIfErrorInterceptor
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import `in`.iambhvsh.haze.data.remote.TmdbApi
 import `in`.iambhvsh.haze.data.remote.GithubApi
 import `in`.iambhvsh.haze.data.settings.AppDns
@@ -43,22 +44,8 @@ object NetworkModule {
     @Singleton
     fun provideAuthInterceptor(): Interceptor = Interceptor { chain ->
         val original = chain.request()
-        val originalHttpUrl = original.url
-        // The key is TMDB's alone: a redirect or an absolute URL to another host on this client
-        // must not carry it there.
-        if (originalHttpUrl.host != "api.themoviedb.org") return@Interceptor chain.proceed(original)
-        val url = originalHttpUrl.newBuilder()
-            .addQueryParameter("api_key", BuildConfig.TMDB_API_KEY)
-            .apply {
-                // No adult titles anywhere in the app, for every profile.
-                if (originalHttpUrl.queryParameter("include_adult") == null) addQueryParameter("include_adult", "false")
-            }
-            .build()
-
-        val request = original.newBuilder()
-            .url(url)
-            .build()
-        chain.proceed(request)
+        // haze-cloud injects TMDB_API_KEY and enforces include_adult=false server-side.
+        chain.proceed(original)
     }
 
     /** TMDB answers on disk, sized by the Cache size setting (read once, at start). */
@@ -82,7 +69,7 @@ object NetworkModule {
             .cache(cache)
             .addInterceptor(authInterceptor)
             .addInterceptor(StaleIfErrorInterceptor())
-            .addInterceptor(createLoggingInterceptor(detailed = BuildConfig.DEBUG))
+            .addInterceptor(createLoggingInterceptor(detailed = false))
             .addNetworkInterceptor(MetadataCacheHeadersInterceptor())
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -110,7 +97,7 @@ object NetworkModule {
     fun provideTmdbRetrofit(okHttpClient: OkHttpClient, json: Json): Retrofit {
         val contentType = "application/json".toMediaType()
         return Retrofit.Builder()
-            .baseUrl("https://api.themoviedb.org/3/")
+            .baseUrl(HazeCloud.TMDB_BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(json.asConverterFactory(contentType))
             .build()

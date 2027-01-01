@@ -14,9 +14,6 @@ import `in`.iambhvsh.haze.data.repository.LocalMediaRepository
 
 import android.content.Context
 import android.net.Uri
-import `in`.iambhvsh.haze.data.playback.ExternalPlayer
-import `in`.iambhvsh.haze.data.playback.ExternalPlayerRequest
-import `in`.iambhvsh.haze.data.playback.ExternalSubtitle
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.local.entity.CustomListItemEntity
 import `in`.iambhvsh.haze.data.local.dao.CustomListSummary
@@ -77,7 +74,6 @@ import `in`.iambhvsh.haze.data.settings.AppSettings
 import `in`.iambhvsh.haze.domain.model.SkipSegment
 import `in`.iambhvsh.haze.data.repository.SkipTimesRepository
 import `in`.iambhvsh.haze.data.settings.AppSettingsStore
-import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization
 import `in`.iambhvsh.haze.data.subtitles.SavedSubtitleRepository
 import `in`.iambhvsh.haze.data.subtitles.SubtitleFetcher
 import `in`.iambhvsh.haze.presentation.player.session.SleepTimer
@@ -180,62 +176,6 @@ class PlayerViewModel @Inject constructor(
     fun setSmoothMotionEnabled(enabled: Boolean) = appSettingsStore.setSmoothMotionEnabled(enabled)
     fun setSmoothMotionMaxFps(maxFps: Int) = appSettingsStore.setSmoothMotionMaxFps(maxFps)
     fun setVolumeBoostPercent(percent: Int) = appSettingsStore.setVolumeBoostPercent(percent)
-
-    /** The look the video picture is drawn in, as the player's effect graph is reading it. */
-    val videoShaders: StateFlow<VideoShaderCustomization> = playbackSession.videoShaders
-
-    /** A slider mid-drag: on the picture at once, stored when the finger lifts. */
-    fun previewVideoShaders(settings: VideoShaderCustomization) =
-        playbackSession.previewVideoShaders(settings)
-
-    /**
-     * Stores a look chosen in the player and puts it on the picture now. A player built while
-     * shaders were off has no shader stage, so it is swapped for one that has, at the same spot.
-     */
-    fun setVideoShaders(settings: VideoShaderCustomization) {
-        playbackSession.setVideoShaders(settings)
-        // Not for "no look": swapping the player would reload the stream to show nothing new.
-        if (settings.isEffectActive) playbackSession.addShaderStageNow()
-    }
-
-    /** True while the controls' quick toggle has the look off the picture, for comparison. */
-    val videoShaderHidden: StateFlow<Boolean> = playbackSession.videoShaderHidden
-
-    fun setVideoShaderHidden(hidden: Boolean) = playbackSession.setVideoShaderHidden(hidden)
-
-    /**
-     * Pauses playback and hands the playing stream to another player app (VLC, mpv, MX Player,
-     * Just Player, Nova) through the system chooser. Only for streams: a download lives in this
-     * app's cache, which other apps can't read. Returns false when nothing could be handed over.
-     */
-    fun openInExternalPlayer(context: Context): Boolean {
-        val server = activeServer.value ?: return false
-        val details = _mediaDetails.value
-        val episode = _currentEpisode.value
-        val title = when {
-            details != null && episode != null && _mediaType.value != "movie" ->
-                "${details.name} S${episode.seasonNumber}E${episode.episodeNumber}"
-            else -> details?.name?.takeIf { it.isNotBlank() } ?: server.name
-        }
-        // The stream's own subtitles first; other apps can only open plain files on the web.
-        val candidates = server.subtitles.map { it.url to it.label } +
-            remoteSubtitles.value.map { it.url to (it.display ?: it.language ?: "Subtitle") }
-        val subtitles = candidates
-            .distinctBy { it.first }
-            .filter { (url, _) -> ExternalPlayer.canOpenSubtitle(url) }
-            .map { (url, name) -> ExternalSubtitle(uri = Uri.parse(url), name = name) }
-        val request = ExternalPlayerRequest(
-            mediaUri = Uri.parse(server.url),
-            mimeType = if (server.isHls) "application/x-mpegURL" else "video/*",
-            title = title,
-            positionMs = player.currentPosition.coerceAtLeast(0L),
-            headers = server.headers,
-            subtitles = subtitles
-        )
-        val launched = ExternalPlayer.launch(context, request, context.getString(R.string.sheet_external_player))
-        if (launched) player.pause()
-        return launched
-    }
 
     fun applyRequestHeaders(headers: Map<String, String>, streamUrl: String) =
         playbackSession.setRequestHeaders(headers, streamUrl)

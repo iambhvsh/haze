@@ -17,6 +17,19 @@ enum class ThemeMode(val label: String, @StringRes val labelRes: Int) {
     DARK("Dark", R.string.st_theme_dark)
 }
 
+/** Accent color presets matching shelf's Appearance picker. */
+enum class AccentColor(val label: String, val argb: Long) {
+    PERIWINKLE("Periwinkle", 0xFF6E69FD),
+    RED("Red", 0xFFF44336),
+    ORANGE("Orange", 0xFFFF9800),
+    YELLOW("Yellow", 0xFFFFEB3B),
+    GREEN("Green", 0xFF4CAF50),
+    TEAL("Teal", 0xFF009688),
+    BLUE("Blue", 0xFF2196F3),
+    PURPLE("Purple", 0xFF9C27B0),
+    PINK("Pink", 0xFFE91E63)
+}
+
 /**
  * Where the app resolves host names. Some ISPs (several in India) poison DNS answers for TMDB, so
  * the default asks a DNS-over-HTTPS resolver instead of the network's DNS. AdGuard's unfiltered
@@ -90,6 +103,7 @@ private const val MB = 1024L * 1024L
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
+    val accentColor: AccentColor = AccentColor.PERIWINKLE,
     /** Dark theme with true-black surfaces, so OLED pixels can switch off. */
     val amoledBlack: Boolean = false,
     /**
@@ -145,7 +159,6 @@ data class AppSettings(
     /** Load artwork for rows not on screen yet, only on unmetered networks. */
     val preloadArtwork: Boolean = true,
     /** The look the video picture is drawn in, and the sliders that tune it. */
-    val videoShaders: VideoShaderCustomization = VideoShaderCustomization(),
     /** Which of the player's optional gestures are on. */
     val videoGestures: VideoGestureCustomization = VideoGestureCustomization(),
     /** Touch feedback (ticks and taps) across the app; off makes every haptic call do nothing. */
@@ -208,6 +221,7 @@ class AppSettingsStore @Inject constructor(
         prefs.edit()
             .putString(KEY_THEME, updated.themeMode.name)
             .putBoolean(KEY_DYNAMIC_COLOR, updated.dynamicColor)
+            .putString(KEY_ACCENT_COLOR, updated.accentColor.name)
             .putBoolean(KEY_AMOLED_BLACK, updated.amoledBlack)
             .putBoolean(KEY_IGNORE_SAFE_AREAS, updated.ignoreSafeAreas)
             .putString(KEY_NAV_BAR_STYLE, updated.navBarStyle.name)
@@ -236,7 +250,6 @@ class AppSettingsStore @Inject constructor(
             .putInt(KEY_VOLUME_BOOST, updated.volumeBoostPercent)
             .putString(KEY_CACHE_SIZE, updated.cacheSize.name)
             .putBoolean(KEY_PRELOAD_ARTWORK, updated.preloadArtwork)
-            .putString(KEY_VIDEO_SHADERS, json.encodeToString(updated.videoShaders))
             .putString(KEY_VIDEO_GESTURES, json.encodeToString(updated.videoGestures))
             .putBoolean(KEY_HAPTICS, updated.hapticsEnabled)
             .putBoolean(KEY_PAUSE_HISTORY, updated.pauseWatchHistory)
@@ -253,6 +266,7 @@ class AppSettingsStore @Inject constructor(
         return AppSettings(
             themeMode = enumOrDefault(prefs.getString(KEY_THEME, null), defaults.themeMode),
             dynamicColor = prefs.getBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
+            accentColor = enumOrDefault(prefs.getString(KEY_ACCENT_COLOR, null), defaults.accentColor),
             amoledBlack = prefs.getBoolean(KEY_AMOLED_BLACK, defaults.amoledBlack),
             ignoreSafeAreas = prefs.getBoolean(KEY_IGNORE_SAFE_AREAS, defaults.ignoreSafeAreas),
             navBarStyle = enumOrDefault(prefs.getString(KEY_NAV_BAR_STYLE, null), defaults.navBarStyle),
@@ -291,10 +305,6 @@ class AppSettingsStore @Inject constructor(
                 .coerceIn(VolumeBooster.MIN_PERCENT, VolumeBooster.MAX_PERCENT),
             cacheSize = enumOrDefault(prefs.getString(KEY_CACHE_SIZE, null), defaults.cacheSize),
             preloadArtwork = prefs.getBoolean(KEY_PRELOAD_ARTWORK, defaults.preloadArtwork),
-            videoShaders = jsonOrDefault(
-                prefs.getString(KEY_VIDEO_SHADERS, null),
-                defaults.videoShaders
-            ),
             videoGestures = jsonOrDefault(
                 prefs.getString(KEY_VIDEO_GESTURES, null),
                 defaults.videoGestures
@@ -346,7 +356,6 @@ class AppSettingsStore @Inject constructor(
     fun setVolumeBoostPercent(percent: Int) =
         update { it.copy(volumeBoostPercent = percent.coerceIn(VolumeBooster.MIN_PERCENT, VolumeBooster.MAX_PERCENT)) }
 
-    fun setVideoShaders(settings: VideoShaderCustomization) = update { it.copy(videoShaders = settings) }
 
     fun setVideoGestures(settings: VideoGestureCustomization) = update { it.copy(videoGestures = settings) }
 
@@ -441,11 +450,11 @@ class AppSettingsStore @Inject constructor(
         const val KEY_VOLUME_BOOST = "app_volume_boost_percent"
         const val KEY_CACHE_SIZE = "app_cache_size"
         const val KEY_PRELOAD_ARTWORK = "app_preload_artwork"
-        const val KEY_VIDEO_SHADERS = "app_video_shaders"
         const val KEY_VIDEO_GESTURES = "app_video_gestures"
         const val KEY_THEME = "app_theme_mode"
         const val KEY_DYNAMIC_COLOR = "app_dynamic_color"
         const val KEY_AMOLED_BLACK = "app_amoled_black"
+        const val KEY_ACCENT_COLOR = "app_accent_color"
         const val KEY_IGNORE_SAFE_AREAS = "app_ignore_safe_areas"
         const val KEY_NAV_BAR_STYLE = "app_nav_bar_style"
         const val KEY_DNS = "app_dns_provider"

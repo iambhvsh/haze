@@ -65,9 +65,7 @@ import `in`.iambhvsh.haze.data.images.TmdbImages
 import `in`.iambhvsh.haze.domain.model.WatchProgress
 import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
 import `in`.iambhvsh.haze.presentation.components.byWidth
-import `in`.iambhvsh.haze.presentation.components.glossy
 import `in`.iambhvsh.haze.presentation.components.isCompactWidth
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import `in`.iambhvsh.haze.presentation.components.squish
 import java.time.LocalTime
 
@@ -93,7 +91,6 @@ fun ContinueWatchingRail(
         return
     }
     val pager = rememberPagerState { items.size }
-    val tilt = rememberTilt()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // Room at the end for the edges of the next cards.
@@ -104,7 +101,7 @@ fun ContinueWatchingRail(
             key = { items.getOrNull(it)?.let { item -> "${item.mediaType}:${item.tmdbId}" } ?: it },
             pageSize = PageSize.Fixed(cardWidth),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp + peek),
-            beyondViewportPageCount = 2,
+            beyondViewportPageCount = 1,
             modifier = Modifier.fillMaxWidth()
         ) { page ->
             val item = items.getOrNull(page) ?: return@HorizontalPager
@@ -131,8 +128,6 @@ fun ContinueWatchingRail(
                             alpha = (3f - depth).coerceIn(0f, 1f)
                         }
                     }
-                    // Only the card on top catches the light.
-                    .glossy(tilt.takeIf { page == pager.currentPage }, RoundedCornerShape(36.dp))
             )
         }
     }
@@ -187,9 +182,14 @@ private fun ContinueCard(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
-                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to MaterialTheme.colorScheme.scrim.copy(alpha = 0.45f))))
+                    val scrimColor = MaterialTheme.colorScheme.scrim
+                    val cardScrim = remember(scrimColor) {
+                        Brush.verticalGradient(0.5f to Color.Transparent, 1f to scrimColor.copy(alpha = 0.45f))
+                    }
+                    val playBadgeShape = MaterialShapes.Cookie9Sided.toShape()
+                    Box(Modifier.fillMaxSize().background(cardScrim))
                     Surface(
-                        shape = MaterialShapes.Cookie9Sided.toShape(),
+                        shape = playBadgeShape,
                         color = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.align(Alignment.Center).size(72.dp)

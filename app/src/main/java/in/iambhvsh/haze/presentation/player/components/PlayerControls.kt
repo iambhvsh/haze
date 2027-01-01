@@ -101,9 +101,7 @@ fun PlayerControls(
     /** "What did they say?": the last few seconds again with captions; null hides the button. */
     onReplayWithCaptions: (() -> Unit)? = null,
     /** Takes the shader look off the picture and back, to compare; null hides the button. */
-    onShaderLookToggle: (() -> Unit)? = null,
     /** Whether the shader look is on the picture, which is the toggle's selected state. */
-    shaderLookShown: Boolean = true,
     currentTime: Long,
     totalTime: Long,
     /** The chosen playback speed, so "Ends at" accounts for it. */
@@ -204,7 +202,6 @@ fun PlayerControls(
                 qualityLabel = qualityLabel,
                 hasSubtitles = hasSubtitles,
                 subtitlesEnabled = subtitlesEnabled,
-                shaderLookShown = shaderLookShown,
                 isRotationLocked = isRotationLocked,
                 videoScale = videoScale,
                 overflowOpen = overflowOpen,
@@ -228,7 +225,6 @@ fun PlayerControls(
                 onVideoScaleClick = onVideoScaleClick,
                 onFullscreenToggle = onFullscreenToggle,
                 onReplayWithCaptions = onReplayWithCaptions,
-                onShaderLookToggle = onShaderLookToggle,
                 onEpisodesClick = onEpisodesClick,
                 onNextClick = onNextClick,
                 onCastClick = onCastClick,

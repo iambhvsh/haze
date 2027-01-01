@@ -22,15 +22,12 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,9 +64,7 @@ import `in`.iambhvsh.haze.presentation.components.MeltingArtwork
 import `in`.iambhvsh.haze.presentation.components.TitleLogo
 import `in`.iambhvsh.haze.presentation.components.TitlePreview
 import `in`.iambhvsh.haze.presentation.components.TitlePreviews
-import `in`.iambhvsh.haze.presentation.components.floating
 import `in`.iambhvsh.haze.presentation.components.onArtwork
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import `in`.iambhvsh.haze.presentation.components.overSharedArtwork
 import `in`.iambhvsh.haze.presentation.components.rememberSharedArtwork
 import `in`.iambhvsh.haze.presentation.components.sharedArtwork
@@ -139,7 +134,6 @@ private fun HeroPage(
     onPlay: (WatchProgress?) -> Unit
 ) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val tilt = rememberTilt()
     val artwork = rememberSharedArtwork("hero/${item.titleKey}")
     // Posters carry the title already, so a clean one is used under the logo as soon as it is known.
     val picture = if (wide) item.backdropPath ?: item.posterPath else art?.cleanPosterPath ?: item.posterPath
@@ -169,7 +163,6 @@ private fun HeroPage(
                         translationX = drift() * size.width * 0.22f * if (rtl) -1f else 1f
                         translationY = scrolled() * 0.35f
                     }
-                    .floating(tilt)
             )
         }
         Column(
@@ -276,11 +269,10 @@ private fun PageMarks(pager: PagerState, count: Int, modifier: Modifier = Modifi
     )
 }
 
-/** The app's name and the way to Settings and other profiles, floating over the artwork. */
+/** The app's name and the way to other profiles, floating over the artwork. */
 @Composable
 internal fun HomeTopBar(
     profile: Profile?,
-    onSettingsClick: () -> Unit,
     onSwitchProfile: () -> Unit,
     onKidsTap: () -> Unit,
     modifier: Modifier = Modifier
@@ -299,16 +291,6 @@ internal fun HomeTopBar(
             color = Color.White,
             modifier = Modifier.weight(1f)
         )
-        // A kids profile keeps Settings out of reach; leaving takes a hold on the avatar.
-        if (profile?.isKids != true) {
-            IconButton(
-                onClick = onSettingsClick,
-                colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White),
-                modifier = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.22f))
-            ) {
-                Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.cd_settings))
-            }
-        }
         ProfileSwitchButton(profile = profile, onSwitch = onSwitchProfile, onKidsTap = onKidsTap)
     }
 }

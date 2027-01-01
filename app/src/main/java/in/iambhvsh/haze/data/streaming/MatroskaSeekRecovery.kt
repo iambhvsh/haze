@@ -40,6 +40,7 @@ class MatroskaSeekExtractorsFactory(
     ): Array<Extractor> = wrap(upstream.createExtractors(uri, responseHeaders), uri)
 
     @Deprecated("Deprecated in Media3 ExtractorsFactory")
+    @Suppress("DEPRECATION")
     override fun experimentalSetTextTrackTranscodingEnabled(
         textTrackTranscodingEnabled: Boolean
     ): ExtractorsFactory {

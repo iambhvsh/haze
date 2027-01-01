@@ -149,7 +149,7 @@ fun AddToListSheet(
                 }
                 item(key = "new") {
                     ListItem(
-                        headlineContent = { Text(stringResource(R.string.li_new_list), fontWeight = FontWeight.SemiBold) },
+                        content = { Text(stringResource(R.string.li_new_list), fontWeight = FontWeight.SemiBold) },
                         leadingContent = { Icon(Icons.Default.Add, contentDescription = null) },
                         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                         modifier = Modifier.clickable(role = Role.Button) { creating = true }
@@ -180,7 +180,7 @@ private fun ListRow(
     onToggle: () -> Unit
 ) {
     ListItem(
-        headlineContent = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        content = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         supportingContent = detail?.let { { Text(it) } },
         leadingContent = icon,
         trailingContent = {

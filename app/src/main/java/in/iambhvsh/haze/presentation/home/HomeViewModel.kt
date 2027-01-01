@@ -179,6 +179,7 @@ class HomeViewModel @Inject constructor(
         )
 
     /** Watch Later plus every custom list, as title-key sets for the match engine. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     private val listKeySets: StateFlow<List<Set<Pair<String, Int>>>> =
         listRepository.summaries().flatMapLatest { summaries ->
             if (summaries.isEmpty()) flowOf(emptyList())

@@ -69,10 +69,8 @@ import `in`.iambhvsh.haze.presentation.components.SkeletonBox
 import `in`.iambhvsh.haze.presentation.components.TitlePreview
 import `in`.iambhvsh.haze.presentation.components.TitlePreviews
 import `in`.iambhvsh.haze.presentation.components.byWidth
-import `in`.iambhvsh.haze.presentation.components.floating
 import `in`.iambhvsh.haze.presentation.components.isCompactWidth
 import `in`.iambhvsh.haze.presentation.components.onArtwork
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import `in`.iambhvsh.haze.presentation.components.squish
 import `in`.iambhvsh.haze.ui.theme.ArtworkBehindStatusBar
 
@@ -116,7 +114,6 @@ internal fun GenreCover(
     val compact = isCompactWidth
     val screen = config.screenHeightDp.dp
     val height = if (compact) minOf(screen * 0.56f, config.screenWidthDp.dp * 1.12f) else (screen * 0.56f).coerceIn(300.dp, 480.dp)
-    val tilt = rememberTilt()
     ArtworkBehindStatusBar(true)
     SeedTheme(genre.seed) {
         Box(Modifier.edgeToEdge().fillMaxWidth().height(height)) {
@@ -127,7 +124,7 @@ internal fun GenreCover(
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = Alignment.TopCenter,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { translationY = scrolled() * 0.4f }.floating(tilt)
+                    modifier = Modifier.fillMaxSize().graphicsLayer { translationY = scrolled() * 0.4f }
                 )
             }
             ExpressiveBackButton(

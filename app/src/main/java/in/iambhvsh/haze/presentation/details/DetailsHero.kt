@@ -59,9 +59,7 @@ import `in`.iambhvsh.haze.domain.model.BrowseGenre
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.MeltingArtwork
 import `in`.iambhvsh.haze.presentation.components.TitleLogo
-import `in`.iambhvsh.haze.presentation.components.floating
 import `in`.iambhvsh.haze.presentation.components.onArtwork
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import `in`.iambhvsh.haze.presentation.components.overSharedArtwork
 import `in`.iambhvsh.haze.presentation.components.SharedArtwork
 import `in`.iambhvsh.haze.presentation.components.rememberTravellingShape
@@ -94,14 +92,13 @@ internal fun DetailsHero(
     wide: Boolean,
     scrolled: () -> Float
 ) {
-    val tilt = rememberTilt()
     val travelling = if (toCard) rememberTravellingShape(artwork) else RectangleShape
     Box(Modifier.fillMaxWidth().height(detailsHeroHeight)) {
         MeltingArtwork(
             modifier = Modifier.fillMaxSize().sharedArtwork(artwork, travelling),
             meltFrom = if (wide) 0.3f else 0.46f
         ) {
-            val drift = Modifier.fillMaxSize().graphicsLayer { translationY = scrolled() * 0.4f }.floating(tilt)
+            val drift = Modifier.fillMaxSize().graphicsLayer { translationY = scrolled() * 0.4f }
             // The picture from the card is already in memory; the large one fades in over it.
             AsyncImage(
                 model = TmdbImages.url("w342", posterPath ?: backdropPath),

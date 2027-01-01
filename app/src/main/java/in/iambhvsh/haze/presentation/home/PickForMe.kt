@@ -97,9 +97,7 @@ import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
 import `in`.iambhvsh.haze.presentation.components.ConnectedChoiceGroup
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.ShareTint
-import `in`.iambhvsh.haze.presentation.components.glossy
 import `in`.iambhvsh.haze.presentation.components.isCompactWidth
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import `in`.iambhvsh.haze.presentation.components.rememberBackPeek
 import `in`.iambhvsh.haze.presentation.components.squish
 import kotlinx.coroutines.async
@@ -358,7 +356,6 @@ private fun KindChoice(kind: PickKind, onSelect: (PickKind) -> Unit, modifier: M
 @Composable
 private fun Deck(pile: List<DeckCard>, settled: Boolean, dealt: () -> Float, pop: () -> Float, modifier: Modifier) {
     val fan by animateFloatAsState(if (settled) 1f else 0f, ExpressiveMotion.spatialSpec(), label = "Fan")
-    val tilt = rememberTilt()
     val shape = RoundedCornerShape(32.dp)
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val width = minOf(maxWidth * 0.82f, maxHeight * 0.68f, 360.dp)
@@ -395,7 +392,6 @@ private fun Deck(pile: List<DeckCard>, settled: Boolean, dealt: () -> Float, pop
                                 alpha = (PILE - depth).coerceIn(0f, 1f)
                             }
                         }
-                        .then(if (place == 0 && settled) Modifier.glossy(tilt, shape) else Modifier)
                         .clip(shape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 )

@@ -188,6 +188,7 @@ fun CastDeviceSheet(
             override fun onRouteAdded(router: MediaRouter, route: MediaRouter.RouteInfo) = refresh()
             override fun onRouteRemoved(router: MediaRouter, route: MediaRouter.RouteInfo) = refresh()
             override fun onRouteChanged(router: MediaRouter, route: MediaRouter.RouteInfo) = refresh()
+            @Suppress("OVERRIDE_DEPRECATION")
             override fun onRouteSelected(router: MediaRouter, route: MediaRouter.RouteInfo) = refresh()
         }
         router.addCallback(selector, callback, MediaRouter.CALLBACK_FLAG_PERFORM_ACTIVE_SCAN)

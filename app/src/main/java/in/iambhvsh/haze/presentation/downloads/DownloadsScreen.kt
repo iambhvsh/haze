@@ -72,7 +72,6 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveBackButton
 import `in`.iambhvsh.haze.presentation.components.LibraryEmptyState
 import `in`.iambhvsh.haze.presentation.components.SkeletonBox
 import `in`.iambhvsh.haze.presentation.components.bottomContentPadding
-import `in`.iambhvsh.haze.presentation.player.components.icon
 import `in`.iambhvsh.haze.presentation.profiles.colors
 import kotlin.coroutines.resume
 import kotlin.math.min

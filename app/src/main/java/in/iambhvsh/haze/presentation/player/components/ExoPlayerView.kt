@@ -147,9 +147,10 @@ import `in`.iambhvsh.haze.data.repository.SubSourceRepository
 import `in`.iambhvsh.haze.data.settings.CaptionPlacement
 import `in`.iambhvsh.haze.data.settings.CaptionStyleSettings
 import `in`.iambhvsh.haze.data.settings.VideoGestureCustomization
-import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization
 import `in`.iambhvsh.haze.data.subtitles.SavedSubtitleRepository
 import `in`.iambhvsh.haze.data.subtitles.SubtitleCue
+import `in`.iambhvsh.haze.data.subtitles.isStoryboardCue
+import `in`.iambhvsh.haze.data.subtitles.isStoryboardSubtitleTrack
 import `in`.iambhvsh.haze.data.subtitles.isSubtitleAd
 import `in`.iambhvsh.haze.data.subtitles.parseSubtitles
 import `in`.iambhvsh.haze.domain.model.SkipSegment
@@ -260,15 +261,6 @@ fun ExoPlayerView(
     dpadControls: Boolean = false,
     volumeBoostPercent: Int = 100,
     onVolumeBoostChange: (Int) -> Unit = {},
-    onOpenExternalPlayer: (() -> Unit)? = null,
-    /** The look the picture is drawn in; the master switch lives in Settings. */
-    videoShaders: VideoShaderCustomization = VideoShaderCustomization(),
-    /** A shader slider mid-drag: on the picture now, stored when the finger lifts. */
-    onPreviewVideoShaders: (VideoShaderCustomization) -> Unit = {},
-    onVideoShadersChange: (VideoShaderCustomization) -> Unit = {},
-    /** The controls' quick toggle has the look off the picture; nothing chosen is changed. */
-    videoShaderHidden: Boolean = false,
-    onVideoShaderHiddenChange: (Boolean) -> Unit = {},
     /** Which of the player's optional gestures are on, and how long the controls stay up. */
     videoGestures: VideoGestureCustomization = VideoGestureCustomization(),
     /**
@@ -749,7 +741,9 @@ fun ExoPlayerView(
             subtitleLoadingState = SubtitleLoadingState.LOADING
             try {
                 val raw = loadSubtitleText(urlStr, subtitle.headers.ifEmpty { requestHeaders }, subtitle.language)
-                manualCues = withContext(Dispatchers.Default) { parseSubtitles(raw).filterNot { it.text.isSubtitleAd() } }
+                manualCues = withContext(Dispatchers.Default) {
+                    parseSubtitles(raw).filterNot { it.text.isSubtitleAd() || it.text.isStoryboardCue() }
+                }
                 subtitleLoadingState = if (manualCues.isNotEmpty()) SubtitleLoadingState.SUCCESS else SubtitleLoadingState.ERROR
                 Log.i("PlayerSubtitles", "Parsed ${manualCues.size} cues for manual sync")
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -848,6 +842,9 @@ fun ExoPlayerView(
                         val remoteMatch = remoteSubtitles.find { 
                             it.id == trackId || trackId.endsWith(":${it.id}") 
                         }
+                        if (isStoryboardSubtitleTrack(remoteMatch?.url, format.label ?: remoteMatch?.display, format.id)) {
+                            continue
+                        }
                         
                         val label = when {
                             remoteMatch != null -> remoteMatch.display ?: remoteMatch.language?.uppercase() ?: displayLanguageOrNull("en").orEmpty()
@@ -881,6 +878,7 @@ fun ExoPlayerView(
 
         // 3. Merge in any remote subtitles that weren't matched to a track
         for (remote in remoteSubtitles) {
+            if (isStoryboardSubtitleTrack(remote.url, remote.display, remote.id)) continue
             if (subtitles.none { it.url == remote.url }) {
                 subtitles.add(
                     SubtitleOption(
@@ -1040,11 +1038,20 @@ fun ExoPlayerView(
         applySubtitle(match)
     }
 
-        // Notification and lock-screen metadata: what the notification shows comes from the media item.
+        // Notification and lock-screen metadata: Android's media card reads `artist` for the
+        // second line under the title, not `subtitle`.
         val mediaMetadata = remember(title, subtitle, artworkUri) {
+            val cleanSubtitle = subtitle.takeIf { it.isNotBlank() }
             MediaMetadata.Builder()
                 .setTitle(title)
-                .setSubtitle(subtitle.takeIf { it.isNotEmpty() })
+                .setDisplayTitle(title)
+                .setArtist(cleanSubtitle ?: "Haze")
+                .setSubtitle(cleanSubtitle)
+                .setAlbumTitle("Haze")
+                .setMediaType(
+                    if (cleanSubtitle != null) MediaMetadata.MEDIA_TYPE_TV_SHOW
+                    else MediaMetadata.MEDIA_TYPE_MOVIE
+                )
                 .setArtworkUri(artworkUri?.let(android.net.Uri::parse))
                 .build()
         }
@@ -1062,10 +1069,14 @@ fun ExoPlayerView(
         val newUri = android.net.Uri.parse(videoUrl)
         
         // Gzipped community subtitles can't be read by the player itself; they load on demand instead.
-        val embeddable = remoteSubtitles.filterNot { it.isSideloadOnly() }
+        val embeddable = remoteSubtitles.filterNot {
+            it.isSideloadOnly() || isStoryboardSubtitleTrack(it.url, it.display, it.id)
+        }
 
         fun buildSubtitleConfigs(subs: List<SubtitleDto>): List<MediaItem.SubtitleConfiguration> {
-            return subs.filterNot { it.isSideloadOnly() }.map { sub ->
+            return subs.filterNot {
+                it.isSideloadOnly() || isStoryboardSubtitleTrack(it.url, it.display, it.id)
+            }.map { sub ->
                 // More robust MIME type detection
                 val isSrt = sub.url.lowercase().contains("srt") || sub.url.lowercase().contains("subrip")
                 val format = if (isSrt) "application/x-subrip" else "text/vtt"
@@ -1958,14 +1969,6 @@ fun ExoPlayerView(
             hasSubtitles = subtitleOptions.isNotEmpty(),
             subtitlesEnabled = selectedSubtitle?.isDisabled == false,
             onReplayWithCaptions = replayOption?.let { option -> { replayWithCaptions(option) } },
-            // Only while a look is on the picture, or taken off it by this toggle.
-            onShaderLookToggle = if (videoShaders.isEffectActive) {
-                {
-                    onVideoShaderHiddenChange(!videoShaderHidden)
-                    areControlsVisible = true
-                }
-            } else null,
-            shaderLookShown = !videoShaderHidden,
             currentTime = currentTime,
             totalTime = totalTime,
             playbackSpeed = playbackSpeed,
@@ -2449,7 +2452,6 @@ fun ExoPlayerView(
                 episodeProgress = episodeProgress,
                 smoothMotion = smoothMotion,
                 volumeBoostPercent = volumeBoostPercent,
-                videoShaders = videoShaders,
                 zoomToFill = zoomToFill,
                 zoomToFillAvailable = canZoomToFill(),
                 artwork = artworkUri
@@ -2497,9 +2499,6 @@ fun ExoPlayerView(
                 onEpisodeSelected = onEpisodeSelected,
                 onSmoothMotionToggle = { enabled -> smoothMotion?.enabled = enabled },
                 onVolumeBoostChange = onVolumeBoostChange,
-                onOpenExternalPlayer = onOpenExternalPlayer,
-                onPreviewVideoShaders = onPreviewVideoShaders,
-                onVideoShadersChange = onVideoShadersChange,
                 onZoomToFillChange = { zoomToFill = it },
                 onAudioSelected = { option ->
                     findAudioTrack(exoPlayer.currentTracks, option)?.let { (trackGroup, trackIndex) ->

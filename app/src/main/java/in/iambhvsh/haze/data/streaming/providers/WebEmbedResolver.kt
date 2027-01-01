@@ -41,6 +41,7 @@ import java.io.ByteArrayInputStream
 import javax.inject.Inject
 import javax.inject.Named
 import `in`.iambhvsh.haze.data.streaming.hosters.HosterExtractors
+import `in`.iambhvsh.haze.data.subtitles.isStoryboardSubtitleTrack
 import `in`.iambhvsh.haze.domain.model.HLS_MIME_TYPE
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -278,7 +279,7 @@ class WebEmbedResolver @Inject constructor(
                     }
 
                     fun addSubtitle(url: String, label: String? = null) {
-                        if (finished || !url.isSubtitle() || !url.isRemoteMediaUrl()) return
+                        if (finished || !url.isSubtitle() || !url.isRemoteMediaUrl() || isStoryboardSubtitleTrack(url, label)) return
                         subtitles[url] = StreamSubtitle(
                             url = url,
                             label = label ?: "Detected subtitle ${subtitles.size + 1}",
@@ -493,6 +494,7 @@ class WebEmbedResolver @Inject constructor(
 
     private fun String.isSubtitle(): Boolean {
         val normalized = lowercase().substringBefore('?')
+        if (isStoryboardSubtitleTrack(normalized)) return false
         return normalized.endsWith(".vtt") || normalized.endsWith(".srt") || "subtitle" in normalized
     }
 

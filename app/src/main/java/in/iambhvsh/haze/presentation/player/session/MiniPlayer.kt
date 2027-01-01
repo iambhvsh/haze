@@ -181,6 +181,8 @@ fun MiniPlayer(
     }
     DisposableEffect(item.key) { onDispose { latestLift(0f) } }
 
+    var lastOpenTapMs by remember(item.key) { mutableStateOf(0L) }
+
     fun settle(target: Offset, velocity: Offset = Offset.Zero, dismiss: Boolean = false) {
         settleJob?.cancel()
         val initialPosition = dragPosition ?: position.value
@@ -194,8 +196,9 @@ fun MiniPlayer(
     }
 
     fun openPlayer() {
-        if (transitionStarted) return
-        transitionStarted = true
+        val now = android.os.SystemClock.uptimeMillis()
+        if (transitionStarted || now - lastOpenTapMs < 400L) return
+        lastOpenTapMs = now
         latestExpand(item)
     }
 
@@ -263,7 +266,7 @@ fun MiniPlayer(
                                 start.x,
                                 (start.y + total.y * 0.55f).coerceIn(-size.height * 0.65f, 0f)
                             )
-                            null -> start
+                            else -> start
                         }
                     }
                 }

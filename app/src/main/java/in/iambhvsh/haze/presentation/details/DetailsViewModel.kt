@@ -97,6 +97,7 @@ class DetailsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Whether the active profile has a reminder set for this title. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     val reminderSet: StateFlow<Boolean> = settings.activeProfileId
         .flatMapLatest { id -> reminderRepository.isReminder(id, mediaType, animeId) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)

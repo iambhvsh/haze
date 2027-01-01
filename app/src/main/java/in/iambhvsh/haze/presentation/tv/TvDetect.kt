@@ -13,7 +13,6 @@ object TvDetect {
     fun isTv(context: Context): Boolean {
         val pm = context.packageManager
         if (pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)) return true
-        if (pm.hasSystemFeature(PackageManager.FEATURE_TELEVISION)) return true
         val uiMode = (context.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager)
             ?.currentModeType ?: Configuration.UI_MODE_TYPE_UNDEFINED
         return uiMode == Configuration.UI_MODE_TYPE_TELEVISION

@@ -1,6 +1,7 @@
 package `in`.iambhvsh.haze.data.streaming.anime
 
 import `in`.iambhvsh.haze.data.remote.TmdbApi
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import `in`.iambhvsh.haze.data.streaming.BROWSER_USER_AGENT
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
 import kotlinx.coroutines.CancellationException
@@ -23,6 +24,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
+import java.time.LocalDate
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Named
@@ -93,27 +95,34 @@ class AnimeEpisodeMapper @Inject constructor(
             cursor = next
         }
 
-        chain.forEach { entry ->
-            entry.episodes.firstOrNull { it.season == identity.season && it.number == identity.episode }
-                ?.let { return entry.ref(it.anilistEpisode) }
-        }
-
+        // TMDB seasons diverge from TVDB seasons on long-running anime (e.g. Bleach S2E20 is
+        // TYBW ep 20 on TMDB, not TVDB's 2004 Bleach S2E20). Match air date and cumulative cour
+        // offset before falling back to TVDB season/episode numbers.
         val airDate = runCatching {
             tmdbApi.getSeasonDetails(identity.tmdbId, identity.season)
                 .episodes.firstOrNull { it.episodeNumber == identity.episode }?.airDate
         }.getOrNull()?.takeIf { it.length >= 10 }?.take(10)
-        if (airDate != null) {
-            chain.forEach { entry ->
-                entry.episodes.firstOrNull { it.airDate == airDate }
-                    ?.let { return entry.ref(it.anilistEpisode) }
-            }
+
+        val absoluteEpisode = if (identity.season > 1) {
+            runCatching {
+                val seasons = tmdbApi.getAnimeDetails(identity.tmdbId, appendToResponse = null)
+                    .seasons.orEmpty()
+                val priorEpisodes = seasons
+                    .filter { it.seasonNumber in 1 until identity.season }
+                    .sumOf { it.episodeCount }
+                if (priorEpisodes > 0) priorEpisodes + identity.episode else null
+            }.getOrNull()
+        } else {
+            identity.episode
         }
 
-        // Single-entry shows TMDB numbers the same way AniList does.
-        if (identity.season == 1 && (root.episodeCount == null || identity.episode <= root.episodeCount)) {
-            return root.ref(identity.episode)
-        }
-        return null
+        return resolveChainEpisode(
+            chain = chain,
+            season = identity.season,
+            episode = identity.episode,
+            airDate = airDate,
+            absoluteEpisode = absoluteEpisode
+        )
     }
 
     private fun rootAnilistId(tmdbId: Int, isMovie: Boolean): Int? {
@@ -191,6 +200,7 @@ class AnimeEpisodeMapper @Inject constructor(
                 anilistEpisode = number,
                 season = episode["seasonNumber"]?.jsonPrimitive?.intOrNull,
                 number = episode["episodeNumber"]?.jsonPrimitive?.intOrNull,
+                absoluteEpisode = episode["absoluteEpisodeNumber"]?.jsonPrimitive?.intOrNull,
                 airDate = (episode["airDate"] ?: episode["airdate"])?.jsonPrimitive?.contentOrNull?.take(10)
             )
         }
@@ -209,14 +219,15 @@ class AnimeEpisodeMapper @Inject constructor(
 
     private data class Optional(val ref: AnimeEpisodeRef?)
 
-    private data class EpisodeMapping(
+    internal data class EpisodeMapping(
         val anilistEpisode: Int,
         val season: Int?,
         val number: Int?,
-        val airDate: String?
+        val absoluteEpisode: Int? = null,
+        val airDate: String? = null
     )
 
-    private data class Entry(
+    internal data class Entry(
         val anilistId: Int,
         val malId: Int?,
         val titles: List<String>,
@@ -227,13 +238,71 @@ class AnimeEpisodeMapper @Inject constructor(
         fun ref(episode: Int) = AnimeEpisodeRef(anilistId, malId, episode, titles)
     }
 
-    private companion object {
-        const val ANIZIP = "https://api.ani.zip"
+    internal companion object {
+        const val ANIZIP = HazeCloud.ANIZIP_URL
         const val ANILIST = "https://graphql.anilist.co"
         const val MAX_CHAIN = 12
         val SERIES_FORMATS = setOf("TV", "TV_SHORT", "ONA")
         const val MEDIA_QUERY =
             "query(\$id:Int){Media(id:\$id,type:ANIME){id idMal episodes format " +
                 "title{romaji english} relations{edges{relationType node{id type format}}}}}"
+
+        /**
+         * Resolves a TMDB (season, episode) against an AniList sequel chain in priority order:
+         * 1. Exact air date match, then +/-1 day (JST vs UTC timezone drift).
+         * 2. Absolute episode number match in ani.zip or cumulative cour episode-count offset.
+         * 3. TVDB season/episode match (only when air date and offset didn't resolve).
+         * 4. Single-entry season 1 fallback.
+         */
+        fun resolveChainEpisode(
+            chain: List<Entry>,
+            season: Int,
+            episode: Int,
+            airDate: String?,
+            absoluteEpisode: Int?
+        ): AnimeEpisodeRef? {
+            if (chain.isEmpty()) return null
+
+            if (airDate != null) {
+                chain.forEach { entry ->
+                    entry.episodes.firstOrNull { it.airDate == airDate }
+                        ?.let { return entry.ref(it.anilistEpisode) }
+                }
+                val targetDate = runCatching { LocalDate.parse(airDate) }.getOrNull()
+                if (targetDate != null) {
+                    chain.forEach { entry ->
+                        entry.episodes.firstOrNull { mapping ->
+                            val epDate = mapping.airDate?.let { d -> runCatching { LocalDate.parse(d) }.getOrNull() }
+                            epDate != null && kotlin.math.abs(java.time.temporal.ChronoUnit.DAYS.between(epDate, targetDate)) <= 1L
+                        }?.let { return entry.ref(it.anilistEpisode) }
+                    }
+                }
+            }
+
+            if (absoluteEpisode != null && absoluteEpisode > 0) {
+                chain.forEach { entry ->
+                    entry.episodes.firstOrNull { it.absoluteEpisode == absoluteEpisode }
+                        ?.let { return entry.ref(it.anilistEpisode) }
+                }
+                var remaining = absoluteEpisode
+                for (entry in chain) {
+                    val count = entry.episodeCount ?: break
+                    if (count <= 0) break
+                    if (remaining <= count) return entry.ref(remaining)
+                    remaining -= count
+                }
+            }
+
+            chain.forEach { entry ->
+                entry.episodes.firstOrNull { it.season == season && it.number == episode }
+                    ?.let { return entry.ref(it.anilistEpisode) }
+            }
+
+            val root = chain.first()
+            if (season == 1 && (root.episodeCount == null || episode <= root.episodeCount)) {
+                return root.ref(episode)
+            }
+            return null
+        }
     }
 }

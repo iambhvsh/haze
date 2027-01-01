@@ -1,6 +1,7 @@
 package `in`.iambhvsh.haze.data.repository
 
 import android.util.Log
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import `in`.iambhvsh.haze.data.remote.model.SubtitleDto
 import `in`.iambhvsh.haze.data.streaming.IdMappingService
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
@@ -43,7 +44,12 @@ class OpenSubtitlesRepository @Inject constructor(
             val all = async { query(base) }
             english.await() + all.await()
         }
-        results.toDtos(MAX_PER_LANGUAGE)
+        val isTv = identity.tmdbType != "movie"
+        results.toDtos(
+            maxPerLanguage = MAX_PER_LANGUAGE,
+            season = identity.season.takeIf { isTv },
+            episode = identity.episode.takeIf { isTv }
+        )
     }
 
     /**
@@ -53,7 +59,12 @@ class OpenSubtitlesRepository @Inject constructor(
     override suspend fun searchLanguage(identity: MediaIdentity, language: String): List<SubtitleDto> =
         withContext(Dispatchers.IO) {
             val base = basePath(identity) ?: return@withContext emptyList()
-            query("$base/sublanguageid-${languageId(language)}").toDtos(MAX_PER_LANGUAGE_ASKED)
+            val isTv = identity.tmdbType != "movie"
+            query("$base/sublanguageid-${languageId(language)}").toDtos(
+                maxPerLanguage = MAX_PER_LANGUAGE_ASKED,
+                season = identity.season.takeIf { isTv },
+                episode = identity.episode.takeIf { isTv }
+            )
         }
 
     private suspend fun basePath(identity: MediaIdentity): String? {
@@ -69,15 +80,12 @@ class OpenSubtitlesRepository @Inject constructor(
         }
     }
 
-    private fun List<OpenSubtitle>.toDtos(maxPerLanguage: Int): List<SubtitleDto> =
-        this
-            .filter { it.format in SUPPORTED_FORMATS && it.url.isNotBlank() }
-            .distinctBy { it.fileId }
-            .sortedWith(
-                compareByDescending<OpenSubtitle> { it.languageCode == "en" }
-                    .thenBy { it.languageName }
-                    .thenByDescending { it.downloads }
-            )
+    private fun List<OpenSubtitle>.toDtos(
+        maxPerLanguage: Int,
+        season: Int?,
+        episode: Int?
+    ): List<SubtitleDto> =
+        rankSubtitles(this, season, episode)
             .groupBy { it.languageName }
             .flatMap { (_, sameLanguage) -> sameLanguage.take(maxPerLanguage) }
             .map { subtitle ->
@@ -100,9 +108,7 @@ class OpenSubtitlesRepository @Inject constructor(
 
     private fun query(path: String): List<OpenSubtitle> = runCatching {
         val request = Request.Builder()
-            .url("$BASE_URL/search/$path")
-            .header("User-Agent", USER_AGENT)
-            .header("X-User-Agent", USER_AGENT)
+            .url("$BASE_URL/$path")
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return@runCatching emptyList()
@@ -126,7 +132,7 @@ class OpenSubtitlesRepository @Inject constructor(
 
     private fun JsonObject.text(key: String): String? = (get(key) as? JsonPrimitive)?.contentOrNull
 
-    private data class OpenSubtitle(
+    internal data class OpenSubtitle(
         val fileId: String,
         val url: String,
         val format: String,
@@ -141,7 +147,7 @@ class OpenSubtitlesRepository @Inject constructor(
         const val SOURCE_NAME = "OpenSubtitles"
         const val USER_AGENT = "TemporaryUserAgent"
         private const val TAG = "OpenSubtitles"
-        private const val BASE_URL = "https://rest.opensubtitles.org"
+        private const val BASE_URL = HazeCloud.OPENSUBTITLES_URL
         private const val MAX_PER_LANGUAGE = 3
         private const val MAX_PER_LANGUAGE_ASKED = 12
         private val BIBLIOGRAPHIC_CODES = mapOf(
@@ -151,5 +157,32 @@ class OpenSubtitlesRepository @Inject constructor(
             "cy" to "wel", "bo" to "tib"
         )
         private val SUPPORTED_FORMATS = setOf("srt", "vtt")
+
+        internal fun matchesSeasonEpisode(release: String?, season: Int, episode: Int): Boolean {
+            if (release.isNullOrBlank()) return false
+            val pattern = Regex(
+                """(?i)(?:^|[^a-z0-9])(?:s0?$season[.\s_-]*e0?$episode|0?$season[x]0?$episode|season[.\s_-]*0?$season[.\s_-]*episode[.\s_-]*0?$episode)(?:$|[^0-9])"""
+            )
+            return pattern.containsMatchIn(release)
+        }
+
+        internal fun rankSubtitles(
+            subtitles: List<OpenSubtitle>,
+            season: Int?,
+            episode: Int?
+        ): List<OpenSubtitle> {
+            val boostExact = season != null && season > 1 && episode != null
+            return subtitles
+                .filter { it.format in SUPPORTED_FORMATS && it.url.isNotBlank() }
+                .distinctBy { it.fileId }
+                .sortedWith(
+                    compareByDescending<OpenSubtitle> { it.languageCode == "en" }
+                        .thenBy { it.languageName }
+                        .thenByDescending {
+                            boostExact && matchesSeasonEpisode(it.release, season, episode)
+                        }
+                        .thenByDescending { it.downloads }
+                )
+        }
     }
 }

@@ -105,8 +105,6 @@ import `in`.iambhvsh.haze.data.settings.CaptionFont
 import `in`.iambhvsh.haze.data.settings.CaptionPlacement
 import `in`.iambhvsh.haze.data.settings.CaptionStyleSettings
 import `in`.iambhvsh.haze.data.settings.CaptionTextColor
-import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization
-import `in`.iambhvsh.haze.data.settings.VideoShaderPreset
 import `in`.iambhvsh.haze.domain.model.VideoServer
 import `in`.iambhvsh.haze.domain.model.WatchProgress
 import `in`.iambhvsh.haze.presentation.player.ServersState
@@ -192,7 +190,6 @@ enum class PlayerSettingsPage(val title: String, @StringRes val titleRes: Int) {
     AUDIO("Audio", R.string.sheet_audio),
     VOLUME_BOOST("Volume boost", R.string.sheet_volume_boost),
     QUALITY("Quality", R.string.sheet_quality),
-    SHADERS("Shaders", R.string.vpc_shaders),
     SPEED("Speed", R.string.sheet_speed),
     SUBTITLES("Subtitles", R.string.sheet_subtitles),
     CAPTIONS("Caption style", R.string.sheet_caption_style),
@@ -228,7 +225,6 @@ class PlayerSettingsModel(
     val smoothMotion: SmoothMotion? = null,
     val volumeBoostPercent: Int = 100,
     /** The look the picture is drawn in; the master switch lives in Settings. */
-    val videoShaders: VideoShaderCustomization = VideoShaderCustomization(),
     /** Whether the picture fills the screen, cropping the small band that does not fit. */
     val zoomToFill: Boolean = false,
     /** False when a fill would crop more of the picture than is worth losing, which hides the row. */
@@ -249,10 +245,7 @@ class PlayerSettingsActions(
     val onEpisodeSelected: (EpisodeDto) -> Unit = {},
     val onSmoothMotionToggle: ((Boolean) -> Unit)? = null,
     val onVolumeBoostChange: (Int) -> Unit = {},
-    val onOpenExternalPlayer: (() -> Unit)? = null,
     /** A shader slider mid-drag: on the picture now, stored on release. */
-    val onPreviewVideoShaders: (VideoShaderCustomization) -> Unit = {},
-    val onVideoShadersChange: (VideoShaderCustomization) -> Unit = {},
     val onZoomToFillChange: (Boolean) -> Unit = {}
 )
 
@@ -359,7 +352,6 @@ private fun ColumnScope.SettingsContent(
                     onOpenSources = { page = PlayerSettingsPage.SOURCES }
                 )
                 PlayerSettingsPage.SPEED -> speedPage(model, actions)
-                PlayerSettingsPage.SHADERS -> shadersPage(model, actions)
                 PlayerSettingsPage.SUBTITLES -> subtitlesPage(model, actions, onDone = goHome)
                 PlayerSettingsPage.CAPTIONS -> captionsPage(model, actions)
                 PlayerSettingsPage.SLEEP -> sleepPage(model, actions, onDone = goHome)
@@ -475,25 +467,6 @@ private fun LazyListScope.mainPage(
                 )
             )
         }
-        add(
-            MainRow(
-                icon = Icons.Default.Palette,
-                key = "shaders",
-                group = MainGroup.PICTURE,
-                title = { stringResource(R.string.vpc_shaders) },
-                value = {
-                    val shaders = model.videoShaders
-                    when {
-                        !shaders.masterEnabled -> stringResource(R.string.cz_video_shaders_off)
-                        shaders.activePreset != VideoShaderPreset.NONE ->
-                            stringResource(shaders.activePreset.titleRes)
-                        !shaders.isPictureNeutral -> stringResource(R.string.vpc_shaders_adjusted)
-                        else -> stringResource(R.string.cz_video_shaders_off)
-                    }
-                },
-                onClick = { onNavigate(PlayerSettingsPage.SHADERS) }
-            )
-        )
         if (model.zoomToFillAvailable) {
             add(
                 MainRow(
@@ -563,19 +536,6 @@ private fun LazyListScope.mainPage(
                 onClick = { onNavigate(PlayerSettingsPage.SLEEP) }
             )
         )
-        if (actions.onOpenExternalPlayer != null) {
-            add(
-                MainRow(
-                    icon = Icons.AutoMirrored.Filled.OpenInNew,
-                    key = "external-player",
-                    group = MainGroup.TOOLS,
-                    title = { stringResource(R.string.sheet_external_player) },
-                    value = { stringResource(R.string.action_open_external_player) },
-                    kind = MainRowKind.Action,
-                    onClick = { actions.onOpenExternalPlayer.invoke() }
-                )
-            )
-        }
     }
 
     // Four short groups instead of one long list of thirteen rows: what is playing, what it
@@ -1262,116 +1222,6 @@ private fun <T> CaptionChipRow(
  * Always offered. With shaders switched off it reads as no look and a neutral picture, and choosing
  * a look or moving a slider switches them on (Settings has the switch to turn them off again).
  */
-internal fun LazyListScope.shadersPage(
-    model: PlayerSettingsModel,
-    actions: PlayerSettingsActions
-) {
-    // What is stored while switched off is not on the picture, so it is not shown either.
-    val settings = model.videoShaders.asShown()
-    item(key = "shader-presets") {
-        // Four to a row: the names are one or two words on purpose, so a wider cell would only
-        // stretch them.
-        Column(
-            modifier = Modifier.padding(bottom = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            VideoShaderPreset.entries.chunked(4).forEach { row ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    row.forEach { preset ->
-                        PresetCell(
-                            preset = preset,
-                            selected = settings.activePreset == preset,
-                            onClick = {
-                                actions.onVideoShadersChange(settings.selectPreset(preset))
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    // A last row of one keeps its cell the width of a full row's.
-                    repeat(4 - row.size) { Spacer(modifier = Modifier.weight(1f)) }
-                }
-            }
-        }
-    }
-    item(key = "shader-picture") {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) {
-            ShaderPictureSliders(
-                settings = settings,
-                onPreview = actions.onPreviewVideoShaders,
-                onChange = actions.onVideoShadersChange
-            )
-        }
-    }
-    if (!settings.isPictureNeutral) {
-        item(key = "shader-reset") {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { actions.onVideoShadersChange(settings.withNeutralPicture()) }) {
-                    Icon(
-                        imageVector = Icons.Default.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.vs_reset_picture))
-                }
-            }
-        }
-    }
-}
-
-/**
- * A preset in the panel's grid: its icon over its name, filled with the accent while it is the one
- * on the picture. Rounded off, the cell is a chip; chosen, it squares up - the same pair of shapes
- * the sheet's own list items use.
- */
-@Composable
-private fun PresetCell(
-    preset: VideoShaderPreset,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        selected = selected,
-        onClick = onClick,
-        shape = RoundedCornerShape(if (selected) 18.dp else 26.dp),
-        color = if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.surfaceContainer
-        },
-        contentColor = if (selected) {
-            MaterialTheme.colorScheme.onPrimary
-        } else {
-            MaterialTheme.colorScheme.onSurface
-        },
-        modifier = modifier
-    ) {
-        Column(
-            modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Icon(
-                imageVector = preset.icon,
-                contentDescription = null,
-                modifier = Modifier.size(22.dp)
-            )
-            Text(
-                text = stringResource(preset.titleRes),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
 // endregion
 
 @Composable

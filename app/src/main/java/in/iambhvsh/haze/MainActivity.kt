@@ -67,16 +67,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Mirror the saved theme into AppCompat's night mode so the cold-start window
-        // (DayNight theme) matches the Compose theme even with forced light/dark.
-        // Runtime switches stay recompose-only; this is re-applied on every creation.
-        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
-            when (appSettings.current.themeMode) {
-                ThemeMode.LIGHT -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-                ThemeMode.DARK -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-                ThemeMode.SYSTEM -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            }
-        )
+        // Keep night mode controlled purely by Compose (matches shelf's ThemeSystemBarSync)
+        // so switching Light/Dark/OLED never destroys/recreates the Activity or flashes.
 
         // AMOLED's page is true black, so the window behind Compose must be black too; otherwise
         // the charcoal DayNight surface shows through during the first frame and in transient
@@ -148,6 +140,7 @@ class MainActivity : ComponentActivity() {
             HazeTheme(
                 darkTheme = darkTheme,
                 dynamicColor = if (tvMode) false else settings.dynamicColor,
+                accentColor = settings.accentColor,
                 amoled = amoled,
                 television = tvMode
             ) {

@@ -61,6 +61,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -181,7 +183,6 @@ fun DetailsScreen(
         }
     }
     val overArtwork by remember { derivedStateOf { barShown() < 0.5f } }
-    val pullToClose = rememberPullToClose(onClose = onBackClick)
     val context = LocalContext.current
     val share: () -> Unit = {
         (uiState as? DetailsUiState.Success)?.details?.let { details ->
@@ -220,16 +221,6 @@ fun DetailsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .nestedScroll(pullToClose.connection)
-                .graphicsLayer {
-                    // The page follows a pull past the top, shrinking a little, before it closes.
-                    translationY = pullToClose.distance
-                    val scale = 1f - (pullToClose.distance / 2400f).coerceIn(0f, 0.08f)
-                    scaleX = scale
-                    scaleY = scale
-                    shape = RoundedCornerShape((pullToClose.distance / 6f).coerceAtMost(40f).dp)
-                    clip = pullToClose.distance > 0f
-                }
                 .background(background)
                 .drawBehind(wash)
         ) {
@@ -634,42 +625,51 @@ private fun Modifier.seasonSwipe(onPrevious: () -> Unit, onNext: () -> Unit): Mo
     }
 }
 
-/** Pulling the page down past its top closes it, the way a sheet would. */
+/** Pulling the page down past its top closes it back into the card it opened from. */
 private class PullToClose(
     private val thresholdPx: Float,
+    private val scope: kotlinx.coroutines.CoroutineScope,
     private val onClose: () -> Unit
 ) {
-    var distance by mutableFloatStateOf(0f)
-        private set
+    private val offset = androidx.compose.animation.core.Animatable(0f)
+    val distance: Float get() = offset.value
     private var closing = false
 
     val connection = object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-            // Scrolling back up first takes back the pull.
-            if (available.y < 0f && distance > 0f) {
-                val used = maxOf(available.y, -distance)
-                distance += used
+            if (available.y < 0f && offset.value > 0f && !closing) {
+                val used = maxOf(available.y, -offset.value)
+                scope.launch { offset.snapTo(offset.value + used) }
                 return Offset(0f, used)
             }
             return Offset.Zero
         }
 
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            // Whatever the list couldn't scroll (it's at the top) becomes the pull, with resistance.
             if (source == NestedScrollSource.UserInput && available.y > 0f && !closing) {
-                distance += available.y * 0.5f
+                val next = (offset.value + available.y * 0.45f).coerceAtMost(thresholdPx * 1.6f)
+                scope.launch { offset.snapTo(next) }
                 return Offset(0f, available.y)
             }
             return Offset.Zero
         }
 
         override suspend fun onPreFling(available: Velocity): Velocity {
-            if (distance <= 0f) return Velocity.Zero
-            if (distance > thresholdPx || (available.y > 2_000f && distance > thresholdPx / 3f)) {
+            if (offset.value <= 0f) return Velocity.Zero
+            if (offset.value > thresholdPx || (available.y > 2_000f && offset.value > thresholdPx / 3f)) {
                 closing = true
+                // Pop immediately so the shared-element poster flies back to its source card
+                // from the finger's release point instead of jumping off the bottom edge first.
                 onClose()
             } else {
-                animate(distance, 0f) { value, _ -> distance = value }
+                offset.animateTo(
+                    targetValue = 0f,
+                    initialVelocity = available.y.coerceAtMost(0f) * 0.25f,
+                    animationSpec = androidx.compose.animation.core.spring(
+                        dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+                    )
+                )
             }
             return available
         }
@@ -679,8 +679,9 @@ private class PullToClose(
 @Composable
 private fun rememberPullToClose(onClose: () -> Unit): PullToClose {
     val latestClose by rememberUpdatedState(onClose)
-    val thresholdPx = with(LocalDensity.current) { 140.dp.toPx() }
-    return remember(thresholdPx) { PullToClose(thresholdPx) { latestClose() } }
+    val scope = rememberCoroutineScope()
+    val thresholdPx = with(LocalDensity.current) { 120.dp.toPx() }
+    return remember(thresholdPx, scope) { PullToClose(thresholdPx, scope) { latestClose() } }
 }
 
 // endregion

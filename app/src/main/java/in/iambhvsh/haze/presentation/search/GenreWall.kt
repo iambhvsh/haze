@@ -101,15 +101,18 @@ private fun GenreTile(
                             .align(Alignment.CenterEnd)
                             .fillMaxHeight()
                             .fillMaxWidth(0.82f)
-                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                            .drawWithContent {
-                                drawContent()
-                                val fade = arrayOf(0f to Color.Transparent, 0.75f to Color.Black)
-                                drawRect(
-                                    if (rtl) Brush.horizontalGradient(*fade, startX = size.width, endX = 0f) else Brush.horizontalGradient(*fade),
-                                    blendMode = BlendMode.DstIn
-                                )
-                            }
+                    )
+                    // Direct gradient scrim instead of an offscreen BlendMode.DstIn pass per card.
+                    val edgeFade = arrayOf(0f to container, 0.72f to Color.Transparent)
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .fillMaxHeight()
+                            .fillMaxWidth(0.82f)
+                            .background(
+                                if (rtl) Brush.horizontalGradient(*edgeFade, startX = Float.POSITIVE_INFINITY, endX = 0f)
+                                else Brush.horizontalGradient(*edgeFade)
+                            )
                     )
                     // The name sits on this corner; it stays readable over any picture.
                     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to container.copy(alpha = 0.88f))))

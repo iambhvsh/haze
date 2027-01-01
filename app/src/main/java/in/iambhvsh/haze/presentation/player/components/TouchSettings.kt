@@ -109,7 +109,6 @@ import `in`.iambhvsh.haze.data.settings.CaptionFont
 import `in`.iambhvsh.haze.data.settings.CaptionPlacement
 import `in`.iambhvsh.haze.data.settings.CaptionStyleSettings
 import `in`.iambhvsh.haze.data.settings.CaptionTextColor
-import `in`.iambhvsh.haze.data.settings.VideoShaderPreset
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.squish
 import `in`.iambhvsh.haze.presentation.player.ServersState
@@ -174,7 +173,6 @@ internal fun TouchSettings(
             PlayerSettingsPage.VOLUME_BOOST -> VolumePage(model, actions)
             PlayerSettingsPage.QUALITY -> QualityPage(model, actions, onDone = goHome, onOpenSources = { page = PlayerSettingsPage.SOURCES })
             PlayerSettingsPage.SPEED -> SpeedPage(model, actions)
-            PlayerSettingsPage.SHADERS -> LooksPage(model, actions)
             PlayerSettingsPage.SUBTITLES -> SubtitlesPage(model, actions, onOpenLook = { page = PlayerSettingsPage.CAPTIONS })
             PlayerSettingsPage.CAPTIONS -> SubtitleLookPage(model.captionSettings, actions.onCaptionSettingsChange)
             PlayerSettingsPage.SLEEP -> SleepPage(model, actions)
@@ -362,17 +360,6 @@ private fun boardTiles(model: PlayerSettingsModel, actions: PlayerSettingsAction
             lit = timer != null
         ) { onOpen(PlayerSettingsPage.SLEEP) }
     )
-    val looks = model.videoShaders
-    val look = looks.activePreset.takeIf { looks.masterEnabled && it != VideoShaderPreset.NONE }
-    val adjusted = looks.masterEnabled && !looks.isPictureNeutral
-    add(
-        Tile(
-            Icons.Default.Palette,
-            stringResource(R.string.vpc_shaders),
-            look?.let { stringResource(it.titleRes) } ?: if (adjusted) stringResource(R.string.vpc_shaders_adjusted) else off,
-            lit = look != null || adjusted
-        ) { onOpen(PlayerSettingsPage.SHADERS) }
-    )
     // Only where the GPU can run it: elsewhere the switch would read "on" and do nothing.
     model.smoothMotion?.takeIf { it.isSupported }?.let { smooth ->
         add(
@@ -394,9 +381,6 @@ private fun boardTiles(model: PlayerSettingsModel, actions: PlayerSettingsAction
             switch = model.zoomToFill
         ) { actions.onZoomToFillChange(!model.zoomToFill) }
     )
-    actions.onOpenExternalPlayer?.let { open ->
-        add(Tile(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.sheet_external_player), stringResource(R.string.action_open_external_player), wide = true, onClick = open))
-    }
 }
 
 /** @param flat alone in its row: laid out sideways, to stay short. */

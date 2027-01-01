@@ -9,6 +9,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -34,9 +35,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -80,11 +83,12 @@ import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 
-/** The three places the app is made of. */
+/** The main destinations in the app dock. */
 enum class DockTab(val route: String, @StringRes val label: Int, val icon: ImageVector, val selectedIcon: ImageVector) {
     HOME("home", R.string.nav_home, Icons.Outlined.Home, Icons.Filled.Home),
     SEARCH("search", R.string.nav_search, Icons.Outlined.Search, Icons.Filled.Search),
-    LIBRARY("library", R.string.nav_your_stuff, Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary);
+    LIBRARY("library", R.string.nav_your_stuff, Icons.Outlined.VideoLibrary, Icons.Filled.VideoLibrary),
+    SETTINGS("settings", R.string.st_title, Icons.Outlined.Settings, Icons.Filled.Settings);
 
     companion object {
         /** The tab a screen belongs to; Saved, Downloads and History all live in Your stuff. */
@@ -111,9 +115,9 @@ class DockState(private val foldAfterPx: Float, private val unfoldAfterPx: Float
     /** Watches lists scroll without taking any of it. Small corrections of the thumb don't count. */
     val connection = object : NestedScrollConnection {
         override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            if (!canFold || consumed.y == 0f) {
+            if (!canFold || source != NestedScrollSource.UserInput || kotlin.math.abs(consumed.y) < 2f) {
                 // Pushing against the top of a list always brings the dock back.
-                if (available.y > 0f) unfold()
+                if (source == NestedScrollSource.UserInput && available.y > 0f) unfold()
                 return Offset.Zero
             }
             if ((consumed.y > 0f) != (travel > 0f)) travel = 0f
@@ -145,6 +149,7 @@ fun rememberDockState(): DockState {
 fun AppDock(
     state: DockState,
     showTabs: Boolean,
+    showSettings: Boolean = true,
     selected: DockTab?,
     onTab: (DockTab) -> Unit,
     playingArtwork: String?,
@@ -154,23 +159,16 @@ fun AppDock(
 ) {
     ArtworkTheme(path = playingArtwork.takeIf { showPlayer }) {
         val colors = MaterialTheme.colorScheme
-        val container by animateColorAsState(
-            if (showPlayer) colors.primaryContainer else colors.surfaceContainerHighest,
-            ExpressiveMotion.effectsSpec(),
-            label = "Dock colour"
-        )
-        val content by animateColorAsState(
-            if (showPlayer) colors.onPrimaryContainer else colors.onSurface,
-            ExpressiveMotion.effectsSpec(),
-            label = "Dock content"
-        )
+        val container = if (showPlayer) colors.primaryContainer else colors.surfaceContainerHighest
+        val content = if (showPlayer) colors.onPrimaryContainer else colors.onSurface
+        val tabs = remember(showSettings) { DockTab.entries.filter { showSettings || it != DockTab.SETTINGS } }
         val compact = state.folded && !showPlayer
-        val openTab = if (compact) FOLDED_TAB else openTabWidth()
+        val openTab = if (compact) FOLDED_TAB else openTabWidth(tabs)
         val closedTab = if (compact) FOLDED_TAB else CLOSED_TAB
         BoxWithConstraints(modifier.graphicsLayer { translationY = state.lift }, contentAlignment = Alignment.BottomCenter) {
             val playerWidth = minOf(maxWidth, 560.dp)
             // Under a video the tabs are as wide as the video is; on their own they sit close together.
-            val tabsWidth = if (showPlayer) playerWidth - DOCK_PADDING * 2 else closedTab * (DockTab.entries.size - 1) + openTab
+            val tabsWidth = if (showPlayer) playerWidth - DOCK_PADDING * 2 else closedTab * (tabs.size - 1) + openTab
             val openWeight = if (showPlayer) OPEN_TAB_SHARE else openTab / closedTab
             val width by animateDpAsState(
                 if (showPlayer) playerWidth else tabsWidth + DOCK_PADDING * 2,
@@ -185,7 +183,7 @@ fun AppDock(
                 shape = RoundedCornerShape(32.dp),
                 color = container,
                 contentColor = content,
-                shadowElevation = 8.dp,
+                shadowElevation = 0.dp,
                 modifier = Modifier
                     .widthIn(max = width.coerceAtLeast(0.dp))
                     .fillMaxWidth()
@@ -204,7 +202,7 @@ fun AppDock(
                         enter = expandVertically(expand, expandFrom = Alignment.Bottom) + fadeIn(fade),
                         exit = shrinkVertically(expand, shrinkTowards = Alignment.Bottom) + fadeOut(fade)
                     ) {
-                        DockTabs(selected = selected, compact = compact, width = tabsWidth, openWeight = openWeight, filled = showPlayer, onTab = onTab)
+                        DockTabs(tabs = tabs, selected = selected, compact = compact, width = tabsWidth, openWeight = openWeight, filled = showPlayer, onTab = onTab)
                     }
                 }
             }
@@ -222,10 +220,10 @@ private val FILLED_GAP = 6.dp
 
 /** Just enough for the longest tab name in this language, so the dock keeps one width on every tab. */
 @Composable
-private fun openTabWidth(): Dp {
+private fun openTabWidth(tabs: List<DockTab>): Dp {
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-    val names = DockTab.entries.map { stringResource(it.label) }
+    val names = tabs.map { stringResource(it.label) }
     val density = LocalDensity.current
     val longest = remember(names, style, density) {
         with(density) { names.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }.toDp() }
@@ -235,9 +233,8 @@ private fun openTabWidth(): Dp {
 }
 
 @Composable
-private fun DockTabs(selected: DockTab?, compact: Boolean, width: Dp, openWeight: Float, filled: Boolean, onTab: (DockTab) -> Unit) {
+private fun DockTabs(tabs: List<DockTab>, selected: DockTab?, compact: Boolean, width: Dp, openWeight: Float, filled: Boolean, onTab: (DockTab) -> Unit) {
     val haptics = LocalHapticFeedback.current
-    val tabs = DockTab.entries
     val latestSelected by rememberUpdatedState(selected)
     val latestTab by rememberUpdatedState(onTab)
     // Dragging along the bar previews each tab and opens the one the finger lifts from.
@@ -262,7 +259,6 @@ private fun DockTabs(selected: DockTab?, compact: Boolean, width: Dp, openWeight
     val inset by animateDpAsState(if (filled) FILLED_GAP / 2 else 0.dp, ExpressiveMotion.effectsSpec(), label = "Tab gap")
     val button by animateFloatAsState(if (filled) 0.12f else 0f, ExpressiveMotion.effectsSpec(), label = "Tab button")
     val content = LocalContentColor.current
-    val across by animateDpAsState(width, ExpressiveMotion.spatialSpec(), label = "Tabs width")
     val height by animateDpAsState(if (compact) 44.dp else 52.dp, ExpressiveMotion.spatialSpec(), label = "Dock height")
 
     Row(
@@ -270,7 +266,7 @@ private fun DockTabs(selected: DockTab?, compact: Boolean, width: Dp, openWeight
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .padding(DOCK_PADDING)
-            .width(across.coerceAtLeast(0.dp))
+            .width(width.coerceAtLeast(0.dp))
             .height(height.coerceAtLeast(40.dp))
             .drawBehind {
                 if (index < 0) return@drawBehind
@@ -283,7 +279,7 @@ private fun DockTabs(selected: DockTab?, compact: Boolean, width: Dp, openWeight
                     cornerRadius = CornerRadius(size.height / 2f)
                 )
             }
-            .pointerInput(Unit) {
+            .pointerInput(tabs) {
                 fun at(x: Float): DockTab {
                     val share = (if (rtl) size.width - x else x) / size.width
                     return tabs[(share * tabs.size).toInt().coerceIn(0, tabs.lastIndex)]
@@ -310,9 +306,9 @@ private fun DockTabs(selected: DockTab?, compact: Boolean, width: Dp, openWeight
             val open = tab == shown
             val weight by animateFloatAsState(if (open) openWeight else 1f, quick, label = "Tab width")
             val tint by animateColorAsState(
-                if (open) MaterialTheme.colorScheme.onPrimary else LocalContentColor.current.copy(alpha = 0.8f),
-                ExpressiveMotion.effectsSpec(),
-                label = "Tab colour"
+                targetValue = if (open) MaterialTheme.colorScheme.onPrimary else LocalContentColor.current.copy(alpha = 0.8f),
+                animationSpec = tween(durationMillis = 120),
+                label = "Tab tint"
             )
             val fill by animateFloatAsState(if (open) 0f else button, ExpressiveMotion.effectsSpec(), label = "Tab fill")
             val name = stringResource(tab.label)

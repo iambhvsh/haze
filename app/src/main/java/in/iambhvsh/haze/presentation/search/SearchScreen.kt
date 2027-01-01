@@ -381,12 +381,7 @@ fun SearchScreen(
             }
 
             else -> {
-                val showTopResult = state.genre == null && results.firstOrNull()?.backdropPath != null
-                if (showTopResult) {
-                    item(key = "top-result", span = FullWidth) { TopResultCard(results.first(), onClick = { openFound(results.first()) }) }
-                }
-                val grid = if (showTopResult) results.drop(1) else results
-                itemsIndexed(grid, key = { _, item -> "result:${item.mediaType}:${item.id}" }) { _, item ->
+                itemsIndexed(results, key = { _, item -> "result:${item.mediaType}:${item.id}" }) { _, item ->
                     ResultCard(item, onClick = { openFound(item) }, modifier = Modifier.animateItem())
                 }
                 if (state.isLoadingMore) {
@@ -780,81 +775,6 @@ private fun SortMenu(selected: SortOption, onSelect: (SortOption) -> Unit) {
                         onSelect(option)
                     }
                 )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TopResultCard(item: AnimeDto, onClick: () -> Unit) {
-    val compact = isCompactWidth
-    val interaction = remember { MutableInteractionSource() }
-    Surface(
-        onClick = {
-            TitlePreviews.remember(if (item.isMovie) "movie" else "tv", item.id, TitlePreview(item.name, item.posterPath, item.backdropPath))
-            onClick()
-        },
-        interactionSource = interaction,
-        shape = RoundedCornerShape(36.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .squish(interaction, 0.98f)
-            // At 16:9 a tablet-wide card would fill the screen and push the results below it.
-            .then(if (compact) Modifier.aspectRatio(16f / 9f) else Modifier.height(280.dp))
-    ) {
-        Box {
-            AsyncImage(
-                model = "https://image.tmdb.org/t/p/${if (compact) "w780" else "w1280"}${item.backdropPath}",
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        if (compact) {
-                            Brush.verticalGradient(0.35f to Color.Transparent, 1f to MaterialTheme.colorScheme.scrim.copy(alpha = 0.85f))
-                        } else {
-                            // The text sits on the left of a wide banner, so the scrim runs sideways.
-                            Brush.horizontalGradient(0f to MaterialTheme.colorScheme.scrim.copy(alpha = 0.85f), 0.6f to Color.Transparent)
-                        }
-                    )
-            )
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(if (compact) 18.dp else 28.dp)
-                    .widthIn(max = 520.dp)
-            ) {
-                Surface(shape = ExpressiveShapes.small, color = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary) {
-                    Text(
-                        stringResource(R.string.search_top_result),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Black,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
-                }
-                Text(
-                    text = item.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Black,
-                    color = MaterialTheme.colorScheme.onScrim,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-                Text(metaLine(item), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onScrim.copy(alpha = 0.85f))
-                if (!compact && !item.overview.isNullOrBlank()) {
-                    Text(
-                        text = item.overview,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onScrim.copy(alpha = 0.8f),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                }
             }
         }
     }

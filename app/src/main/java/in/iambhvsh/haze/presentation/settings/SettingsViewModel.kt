@@ -34,7 +34,6 @@ import `in`.iambhvsh.haze.data.settings.NavBarStyle
 import `in`.iambhvsh.haze.data.settings.PipAction
 import `in`.iambhvsh.haze.data.settings.ThemeMode
 import `in`.iambhvsh.haze.data.settings.VideoGestureCustomization
-import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization
 import `in`.iambhvsh.haze.di.downloadRequirements
 import `in`.iambhvsh.haze.domain.repository.ExtensionRepository
 import `in`.iambhvsh.haze.domain.repository.WatchProgressRepository
@@ -298,6 +297,10 @@ class SettingsViewModel @Inject constructor(
 
     fun setThemeMode(mode: ThemeMode) = appSettingsStore.update { it.copy(themeMode = mode) }
 
+    fun setTheme(mode: ThemeMode, amoled: Boolean) = appSettingsStore.update {
+        it.copy(themeMode = mode, amoledBlack = amoled)
+    }
+
     fun setAppLanguage(tag: String?) = appSettingsStore.setAppLanguage(tag)
 
     fun setEpisodeNotifications(enabled: Boolean) {
@@ -310,6 +313,9 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setDynamicColor(enabled: Boolean) = appSettingsStore.update { it.copy(dynamicColor = enabled) }
+
+    fun setAccentColor(color: `in`.iambhvsh.haze.data.settings.AccentColor) =
+        appSettingsStore.update { it.copy(accentColor = color) }
 
     fun setAmoledBlack(enabled: Boolean) = appSettingsStore.update { it.copy(amoledBlack = enabled) }
 
@@ -363,7 +369,6 @@ class SettingsViewModel @Inject constructor(
     val isSmoothMotionSupported: Boolean = SmoothMotion.isSupported(context)
     fun setSmoothMotionEnabled(enabled: Boolean) = appSettingsStore.setSmoothMotionEnabled(enabled)
     fun setSmoothMotionMaxFps(fps: Int) = appSettingsStore.setSmoothMotionMaxFps(fps)
-    fun setVideoShaders(shaders: VideoShaderCustomization) = appSettingsStore.setVideoShaders(shaders)
 
     /** A picture from whatever was watched last, to show the looks on. */
     suspend fun pictureForLooks(): String? =
@@ -406,7 +411,4 @@ class SettingsViewModel @Inject constructor(
     private fun refreshCacheSize() {
         viewModelScope.launch { _cacheBytes.value = appCaches.sizeBytes() }
     }
-
-    /** False when the player in use has no shader stage; a look then needs a restart. */
-    val shadersApplyNow: Boolean get() = playbackSession.shadersApplyNow
 }

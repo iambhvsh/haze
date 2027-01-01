@@ -55,9 +55,6 @@ import `in`.iambhvsh.haze.data.cast.HlsRenditionSelector
 import `in`.iambhvsh.haze.data.cast.HlsSelection
 import `in`.iambhvsh.haze.data.playback.DeviceDecoders
 import `in`.iambhvsh.haze.data.playback.StreamDataGuard
-import `in`.iambhvsh.haze.data.playback.VideoShaderControl
-import `in`.iambhvsh.haze.data.playback.VideoShaderEffect
-import `in`.iambhvsh.haze.data.settings.VideoShaderCustomization
 import `in`.iambhvsh.haze.data.local.entity.LOCAL_MEDIA_TYPE
 import `in`.iambhvsh.haze.data.playback.VolumeBooster
 import `in`.iambhvsh.haze.data.remote.model.SubtitleDto
@@ -227,23 +224,10 @@ class PlaybackSession @Inject constructor(
     /** The phone's player once built; read it through [player]. */
     private var localPlayer: ExoPlayer? = null
     private var localPlayerCreated = false
-    private var shaderStageInstalled = true
+    private var shaderStageInstalled = false
     private val supportsInterpolation by lazy { SmoothMotion.isSupported(context) }
     private val _nativeHdr = MutableStateFlow(false)
     val nativeHdr = _nativeHdr.asStateFlow()
-
-    /**
-     * Set when shaders were turned on while the player in use has no shader stage. The player is
-     * rebuilt with one as soon as nothing is loaded in it ([addShaderStageWhenIdle]), or at once
-     * when the change came from the player screen ([addShaderStageNow]).
-     */
-    private var shaderStageRebuildPending = false
-
-    /**
-     * False while the player in use was built without the shader stage: a look turned on outside
-     * the player screen then waits until the current playback ends.
-     */
-    val shadersApplyNow: Boolean get() = !localPlayerCreated || shaderStageInstalled
 
     private val _playerGeneration = MutableStateFlow(0)
 
@@ -255,31 +239,6 @@ class PlaybackSession @Inject constructor(
 
     var smoothMotion: SmoothMotion? = null
         private set
-
-    /**
-     * The live look on the video picture. The stage in the effect graph reads it once per frame, so
-     * a change is on screen immediately; the panel's sliders write here while a finger is down and
-     * only the release is stored.
-     */
-    val videoShaderControl = VideoShaderControl().apply {
-        settings = appSettingsStore.current.videoShaders
-    }
-
-    private val _videoShaders = MutableStateFlow(appSettingsStore.current.videoShaders)
-
-    /** What the shader stage is drawing from: the switch, the preset and the picture sliders. */
-    val videoShaders: StateFlow<VideoShaderCustomization> = _videoShaders.asStateFlow()
-
-    private val _videoShaderHidden = MutableStateFlow(false)
-
-    /**
-     * Whether the player's quick toggle has taken the look off the picture to compare it with the
-     * original. Nothing is stored: the chosen look and its sliders stay as they are, and the look
-     * comes back with the next change to it or the next title.
-     */
-    val videoShaderHidden: StateFlow<Boolean> = _videoShaderHidden.asStateFlow()
-
-    private var shaderRedrawJob: Job? = null
 
     private val volumeBooster = VolumeBooster()
 
@@ -293,7 +252,6 @@ class PlaybackSession @Inject constructor(
                 smoothMotion?.enabled = settings.smoothMotionEnabled
                 smoothMotion?.maxFps = settings.smoothMotionMaxFps
                 volumeBooster.setBoostPercentage(settings.volumeBoostPercent)
-                applyVideoShaders(settings.videoShaders)
             }
         }
         // Saves progress every few seconds, and remembers where the TV is (its state is gone once
@@ -315,86 +273,8 @@ class PlaybackSession @Inject constructor(
         }
     }
 
-    /**
-     * Puts [settings] on the picture without storing them: a slider mid-drag, which is judged by
-     * watching and stored once, when the finger lifts.
-     */
-    fun previewVideoShaders(settings: VideoShaderCustomization) = applyVideoShaders(settings)
-
-    fun setVideoShaders(settings: VideoShaderCustomization) {
-        applyVideoShaders(settings)
-        appSettingsStore.setVideoShaders(settings)
-    }
-
-    /** Takes the look off the picture, or puts it back, without changing what is chosen. */
-    fun setVideoShaderHidden(hidden: Boolean) {
-        if (hidden == _videoShaderHidden.value) return
-        _videoShaderHidden.value = hidden
-        drawVideoShaders()
-    }
-
-    private fun applyVideoShaders(settings: VideoShaderCustomization) {
-        if (settings == _videoShaders.value) return
-        _videoShaders.value = settings
-        // A change to the look is made to be seen.
-        _videoShaderHidden.value = false
-        drawVideoShaders()
-        addShaderStageWhenIdle()
-    }
-
-    /**
-     * Gives a player built without the shader stage one, once shaders are switched on.
-     *
-     * Media3 settles whether video goes through the effect graph on the renderer's first enable and
-     * never revisits it, so adding the stage means a new player. Built here only while nothing is
-     * loaded (no title, not casting, an empty playlist): every screen that shows video reads
-     * [player] afresh when it opens, and the media session is moved to the new one. With something
-     * loaded the rebuild waits for [stop], which ends the session, unless the player screen asks
-     * for it at once ([addShaderStageNow]).
-     */
-    private fun addShaderStageWhenIdle() {
-        val current = localPlayer
-        if (current == null || _nativeHdr.value || shaderStageInstalled || !_videoShaders.value.masterEnabled) {
-            shaderStageRebuildPending = false
-            return
-        }
-        if (_nowPlaying.value != null || castConnected || current.mediaItemCount > 0) {
-            shaderStageRebuildPending = true
-            return
-        }
-        shaderStageRebuildPending = false
-        shaderRedrawJob?.cancel()
-        cancelReconnect()
-        // One SmoothMotion per player, released before its player.
-        smoothMotion?.release()
-        smoothMotion = null
-        localPlayer = null
-        localPlayerCreated = false
-        player // builds the new one and hands it to the media session
-        current.release()
-        _playerGeneration.value++
-    }
-
-    /**
-     * Gives the player the shader stage while a title plays, for a look chosen in the player.
-     *
-     * Only the player screen calls this: it keys its video view on [playerGeneration] and attaches
-     * to the new player as it does after a source switch. The new player takes the old one's items,
-     * position, play state, track choices and speed, and is prepared before the screen sees it, so
-     * the screen finds its stream already loaded and does not reset it. The old player is paused
-     * rather than released at once: the screen's video view still holds it and reads its position
-     * as it goes, so it and its SmoothMotion are released a moment later. Not while casting, where
-     * the phone's player is idle anyway and is rebuilt when the session ends.
-     */
-    fun addShaderStageNow() {
-        if (_nativeHdr.value || shaderStageInstalled || !_videoShaders.value.masterEnabled || castConnected) return
-        replacePlayer()
-    }
-
     private fun replacePlayer() {
         val old = localPlayer ?: return
-        shaderStageRebuildPending = false
-        shaderRedrawJob?.cancel()
         cancelReconnect()
 
         val items = (0 until old.mediaItemCount).map(old::getMediaItemAt)
@@ -434,42 +314,6 @@ class PlaybackSession @Inject constructor(
             // One SmoothMotion per player, released before its player.
             oldSmoothMotion?.release()
             old.release()
-        }
-    }
-
-    private fun drawVideoShaders() {
-        val settings = _videoShaders.value
-        videoShaderControl.settings = if (_videoShaderHidden.value) settings.copy(masterEnabled = false) else settings
-        // A paused player draws nothing new, so a look changed while it is paused would wait for Play.
-        redrawPausedFrame()
-    }
-
-    /**
-     * Asks a paused player for a fresh frame through the effect graph.
-     *
-     * With a graph installed Media3 stops drawing once playback pauses, and a new look is not one of
-     * the events that makes it draw again: without this, choosing a preset over a paused video shows
-     * nothing until Play, and entering fullscreen while paused leaves the frame at the size the last
-     * surface had. Media3's own redraw needs a replayable frame cache that playback never builds
-     * [verified September 2026 against the 1.11.0 bytecode], so an exact seek to where playback
-     * already is renders the frame afresh without moving it. Settled first, because a surface
-     * hand-off reports sizes in a burst.
-     */
-    private fun redrawPausedFrame() {
-        if (!localPlayerCreated) return
-        shaderRedrawJob?.cancel()
-        shaderRedrawJob = scope.launch {
-            delay(GRAPH_REDRAW_SETTLE_MS)
-            val current = player
-            if (current.isPlaying || current.playbackState != Player.STATE_READY ||
-                current.isCurrentMediaItemLive
-            ) {
-                return@launch
-            }
-            val previousSeekParameters = current.seekParameters
-            current.setSeekParameters(SeekParameters.EXACT)
-            current.seekTo(current.currentPosition)
-            current.setSeekParameters(previousSeekParameters)
         }
     }
 
@@ -710,7 +554,14 @@ class PlaybackSession @Inject constructor(
             .setMediaMetadata(
                 androidx.media3.common.MediaMetadata.Builder()
                     .setTitle(item.title)
-                    .setSubtitle(item.subtitle.takeIf { it.isNotEmpty() })
+                    .setDisplayTitle(item.title)
+                    .setArtist(item.subtitle.takeIf { it.isNotBlank() } ?: "Haze")
+                    .setSubtitle(item.subtitle.takeIf { it.isNotBlank() })
+                    .setAlbumTitle("Haze")
+                    .setMediaType(
+                        if (item.isMovie) androidx.media3.common.MediaMetadata.MEDIA_TYPE_MOVIE
+                        else androidx.media3.common.MediaMetadata.MEDIA_TYPE_TV_SHOW
+                    )
                     .setArtworkUri(artwork?.let(Uri::parse))
                     .build()
             )
@@ -730,7 +581,6 @@ class PlaybackSession @Inject constructor(
             lastSavedPositionMs = -1L
             completionRecordedFor = null
             endedBySleepTimer = false
-            setVideoShaderHidden(false)
         }
         _nowPlaying.value = nowPlaying
         refreshSessionActivity()
@@ -796,9 +646,8 @@ class PlaybackSession @Inject constructor(
         requestHeaders = StreamRequestHeaders.NONE
         if (_nativeHdr.value) {
             _nativeHdr.value = false
-            if (supportsInterpolation || _videoShaders.value.masterEnabled) replacePlayer()
+            if (supportsInterpolation && appSettingsStore.current.smoothMotionEnabled) replacePlayer()
         }
-        if (shaderStageRebuildPending) addShaderStageWhenIdle()
     }
 
     // region Casting
@@ -1157,8 +1006,14 @@ class PlaybackSession @Inject constructor(
             ?.let { Uri.parse("https://image.tmdb.org/t/p/w1280$it") }
         val metadata = MediaMetadata.Builder()
             .setTitle(item.title)
-            .setSubtitle(item.subtitle.takeIf { it.isNotEmpty() })
-            .setAlbumTitle(item.title.takeUnless { item.isMovie })
+            .setDisplayTitle(item.title)
+            .setArtist(item.subtitle.takeIf { it.isNotBlank() } ?: "Haze")
+            .setSubtitle(item.subtitle.takeIf { it.isNotBlank() })
+            .setAlbumTitle(item.title.takeUnless { item.isMovie } ?: "Haze")
+            .setMediaType(
+                if (item.isMovie) MediaMetadata.MEDIA_TYPE_MOVIE
+                else MediaMetadata.MEDIA_TYPE_TV_SHOW
+            )
             .setArtworkUri(artwork)
             .setExtras(extras)
             .build()
@@ -1295,7 +1150,7 @@ class PlaybackSession @Inject constructor(
                 return@launch
             }
             _nativeHdr.value = hdr
-            val needsEffects = !hdr && (supportsInterpolation || _videoShaders.value.masterEnabled)
+            val needsEffects = !hdr && supportsInterpolation && appSettingsStore.current.smoothMotionEnabled
             if (shaderStageInstalled != needsEffects) replacePlayer()
         }
     }
@@ -1358,25 +1213,15 @@ class PlaybackSession @Inject constructor(
             )
             .setTrackSelector(trackSelector)
             .build()
-        // Media3 picks the effect pipeline once, on the first prepare. Where Smooth motion runs the
-        // pipeline exists anyway and the shader stage costs one copy pass; elsewhere the pipeline
-        // alone makes every video slow to start and stutter, so it is only added while shaders are
-        // switched on. That is the switch, not whether a look is chosen: with the switch on the
-        // player panel's looks must apply on the spot, including the first one after a restart.
-        shaderStageInstalled = !_nativeHdr.value && (supportsInterpolation || _videoShaders.value.masterEnabled)
+        // Only install Smooth Motion when enabled; otherwise keep direct hardware surface rendering.
+        shaderStageInstalled = !_nativeHdr.value && supportsInterpolation && appSettingsStore.current.smoothMotionEnabled
         smoothMotion = if (!shaderStageInstalled) null else SmoothMotion.install(
             basePlayer,
             context,
             SmoothMotionConfig(
                 enabled = appSettingsStore.current.smoothMotionEnabled,
                 maxFps = appSettingsStore.current.smoothMotionMaxFps
-            ),
-            // The shader stage runs before interpolation, so a look is drawn from the frames the
-            // source sent and Smooth motion interpolates the result. It stays in the graph when the
-            // switch is off and copies each frame, as Smooth motion itself does, which is what lets
-            // the switch in Settings and the panel act on a player that is already open - this
-            // app's player is built once and kept for the life of the process.
-            otherEffects = listOf(VideoShaderEffect(videoShaderControl))
+            )
         )
         volumeBooster.setBoostPercentage(appSettingsStore.current.volumeBoostPercent)
         volumeBooster.attachSession(basePlayer.audioSessionId)

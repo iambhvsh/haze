@@ -5,6 +5,7 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.unit.IntOffset
@@ -18,55 +19,53 @@ import androidx.compose.animation.slideInVertically
 import androidx.navigation.NavBackStackEntry
 
 /**
- * Screen-level motion. Switching tabs is a lateral move between peers, so it uses a quick fade
- * through; opening a screen goes deeper, so it slides in from the end and back out on return. A
- * title page only fades, because its poster travels there from the card that was tapped.
- *
- * Durations track md.sys.motion.duration tokens (slide = medium3 350ms, fades = short4 200ms /
- * short2 100ms) with the emphasized easing. Pass animated = false when the user enabled
- * "Remove animations" (see ExpressiveMotion.reducedMotion): every transition becomes None.
- *
- * The player behaves like a sheet over the app: opened from the mini player it rises from the
- * bottom edge over a screen that stays put (emphasized decelerate, long1 450ms). Leaving it is
- * drawn by the page itself: its video flies into the dock (VideoFlight), so here the page is only
- * kept until that is over.
- *
- * A held back gesture scrubs through its own pair, [predictivePopEnter] and [predictivePopExit].
- * They have to be set: Navigation's default shrinks every page to 70%, without its poster or video.
+ * Screen-level motion inspired by shelf's directional spring slides:
+ * - Switching tabs slides in the direction of the tab order (Home -> Search -> Library -> Settings)
+ *   with a soft low-bounce spring on entry and a no-bounce 1/3 parallax slide on exit.
+ * - Deep screens slide in from the end and back out on return with 1/3 parallax underneath.
+ * - Title pages only fade around the flying shared-element poster.
+ * - Player rises like a sheet from the mini player and hands off via VideoFlight on exit.
+ * - Predictive back keeps the top card opaque while scaling it down cleanly over the page below.
  */
 internal object NavTransitions {
     private val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-    private const val SLIDE_MS = 350 // md.sys.motion.duration.medium3
-    private const val FADE_IN_MS = 200 // md.sys.motion.duration.short4
-    private const val FADE_OUT_MS = 100 // md.sys.motion.duration.short2
+    private const val TAB_MS = 200
+    private const val SLIDE_MS = 240
+    private const val DETAILS_FADE_MS = 200
+    private const val FADE_IN_MS = 140
+    private const val FADE_OUT_MS = 80
     private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-    private const val SHEET_IN_MS = 450 // md.sys.motion.duration.long1
+    private const val SHEET_IN_MS = 320
 
-    const val PEEK_MS = 300 // md.sys.motion.duration.medium2
-    private const val PEEK_FADE_AT_MS = 200
+    const val PEEK_MS = 240
 
-    private val tabRoutes = setOf(Screen.Home.route, Screen.Search.route, Screen.Library.route)
+    /**
+     * Unified non-tab page motion matching SettingsLayout's exact sub-page spec:
+     * md.sys.motion.spring.default.spatial (stiffness 700, damping 0.9) and
+     * md.sys.motion.spring.default.effects (stiffness 1600, damping 1), sliding +/- it/3.
+     */
+    private val pageSlideSpec = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 700f)
+    private val pageFadeSpec = spring<Float>(dampingRatio = 1f, stiffness = 1600f)
+    private val tabEnterSpec = tween<Float>(durationMillis = 160, easing = EmphasizedDecelerate)
+    private val tabExitSpec = tween<Float>(durationMillis = 120, easing = LinearEasing)
 
-    /** Pages slide on a spring, so a page that is caught half way and sent back never stutters. */
-    private val pageSpring = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 500f)
+    private val tabOrder = listOf(
+        Screen.Home.route,
+        Screen.Search.route,
+        Screen.Library.route,
+        Screen.Settings.route
+    )
 
-    /** To or from a title page. Its poster makes the journey, so the pages only fade around it. */
-    private fun AnimatedContentTransitionScope<NavBackStackEntry>.titlePage(): Boolean =
-        targetState.destination.route == Screen.Details.route || initialState.destination.route == Screen.Details.route
+    private fun tabIndex(route: String?): Int = tabOrder.indexOf(route)
+
+    private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs(): Boolean =
+        tabIndex(initialState.destination.route) != -1 && tabIndex(targetState.destination.route) != -1
 
     private fun AnimatedContentTransitionScope<NavBackStackEntry>.openingPlayer(): Boolean =
         targetState.destination.route == Screen.Player.route && initialState.destination.route != Screen.Player.route
 
     private fun AnimatedContentTransitionScope<NavBackStackEntry>.closingPlayer(): Boolean =
         initialState.destination.route == Screen.Player.route && targetState.destination.route != Screen.Player.route
-
-    private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs(): Boolean =
-        initialState.destination.route in tabRoutes && targetState.destination.route in tabRoutes
-
-    private val fadeThroughIn: EnterTransition =
-        fadeIn(tween(FADE_IN_MS, delayMillis = FADE_OUT_MS)) +
-            scaleIn(tween(FADE_IN_MS, delayMillis = FADE_OUT_MS), initialScale = 0.96f)
-    private val fadeThroughOut: ExitTransition = fadeOut(tween(FADE_OUT_MS))
 
     fun AnimatedContentTransitionScope<NavBackStackEntry>.enter(
         animated: Boolean,
@@ -77,13 +76,12 @@ internal object NavTransitions {
             return slideInVertically(tween(SHEET_IN_MS, easing = EmphasizedDecelerate)) { it }
         }
         if (targetState.destination.route == Screen.Player.route) {
-            return fadeIn(tween(FADE_IN_MS)) + scaleIn(tween(FADE_IN_MS, easing = Emphasized), initialScale = 0.98f)
+            return fadeIn(tween(FADE_IN_MS, easing = EmphasizedDecelerate)) +
+                scaleIn(tween(FADE_IN_MS, easing = Emphasized), initialScale = 0.98f)
         }
-        return when {
-            titlePage() -> fadeIn(tween(SLIDE_MS))
-            betweenTabs() -> fadeThroughIn
-            else -> slideInHorizontally(pageSpring) { it / 4 } + fadeIn(tween(FADE_IN_MS))
-        }
+        // Peer tabs crossfade cleanly so rapid switching never leaves one tab stuck sideways over another.
+        if (betweenTabs()) return fadeIn(tabEnterSpec)
+        return slideInHorizontally(pageSlideSpec) { it / 3 } + fadeIn(pageFadeSpec)
     }
 
     fun AnimatedContentTransitionScope<NavBackStackEntry>.exit(
@@ -96,47 +94,40 @@ internal object NavTransitions {
         if (targetState.destination.route == Screen.Player.route) {
             return fadeOut(tween(FADE_OUT_MS))
         }
-        return when {
-            titlePage() -> fadeOut(tween(SLIDE_MS))
-            betweenTabs() -> fadeThroughOut
-            else -> slideOutHorizontally(pageSpring) { -it / 10 } + fadeOut(tween(FADE_IN_MS))
-        }
+        if (betweenTabs()) return fadeOut(tabExitSpec)
+        return slideOutHorizontally(pageSlideSpec) { -it / 3 } + fadeOut(pageFadeSpec)
     }
 
     fun AnimatedContentTransitionScope<NavBackStackEntry>.popEnter(animated: Boolean): EnterTransition {
         if (!animated) return EnterTransition.None
         // Already in place under the player as it clears.
         if (closingPlayer()) return EnterTransition.None
-        return when {
-            titlePage() -> fadeIn(tween(SLIDE_MS))
-            betweenTabs() -> fadeThroughIn
-            else -> slideInHorizontally(pageSpring) { -it / 10 } + fadeIn(tween(FADE_IN_MS))
-        }
+        if (betweenTabs()) return fadeIn(tabEnterSpec)
+        return slideInHorizontally(pageSlideSpec) { -it / 3 } + fadeIn(pageFadeSpec)
     }
 
     fun AnimatedContentTransitionScope<NavBackStackEntry>.popExit(animated: Boolean): ExitTransition {
         if (!animated) return ExitTransition.None
         if (closingPlayer()) return ExitTransition.KeepUntilTransitionsFinished
-        return when {
-            titlePage() -> fadeOut(tween(SLIDE_MS))
-            betweenTabs() -> fadeThroughOut
-            else -> slideOutHorizontally(pageSpring) { it / 4 } + fadeOut(tween(FADE_IN_MS))
-        }
+        if (betweenTabs()) return fadeOut(tabExitSpec)
+        return slideOutHorizontally(pageSlideSpec) { it / 3 } + fadeOut(pageFadeSpec)
     }
 
-    /** The page below is simply there, and shows as the one above it lifts or clears. */
-    fun predictivePopEnter(): EnterTransition = EnterTransition.None
+    /** Unified predictive back across every non-tab page matching SettingsLayout (+/- it/3 + fade). */
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.predictivePopEnter(): EnterTransition {
+        if (closingPlayer()) return EnterTransition.None
+        if (betweenTabs()) return fadeIn(tween(PEEK_MS, easing = LinearEasing))
+        return slideInHorizontally(tween(PEEK_MS, easing = LinearEasing)) { -it / 3 } +
+            fadeIn(tween(PEEK_MS, easing = LinearEasing))
+    }
 
-    /** Even all the way, so the page keeps up with the finger. */
+    /** Unified predictive back exit matching popExit on every non-tab page. */
     fun AnimatedContentTransitionScope<NavBackStackEntry>.predictivePopExit(animated: Boolean): ExitTransition {
         if (!animated) return ExitTransition.None
         if (closingPlayer()) return ExitTransition.KeepUntilTransitionsFinished
-        // Clears early, so the poster flies home over the page below and not over a hole in its own.
-        if (initialState.destination.route == Screen.Details.route) {
-            return fadeOut(tween(FADE_IN_MS, easing = LinearEasing))
-        }
-        return scaleOut(tween(PEEK_MS, easing = LinearEasing), targetScale = 0.9f) +
-            fadeOut(tween(PEEK_MS - PEEK_FADE_AT_MS, delayMillis = PEEK_FADE_AT_MS, easing = LinearEasing))
+        if (betweenTabs()) return fadeOut(tween(PEEK_MS, easing = LinearEasing))
+        return slideOutHorizontally(tween(PEEK_MS, easing = LinearEasing)) { it / 3 } +
+            fadeOut(tween(PEEK_MS, easing = LinearEasing))
     }
 
     /** Pages that lift off as a card, which the poster and the video do for the other two. */

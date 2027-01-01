@@ -28,7 +28,7 @@ fun parseSubtitles(content: String): List<SubtitleCue> {
                                        .replace("\\n", "\n")
                                        .replace("\\h", " ")
                                        .trim()
-                        if (text.isNotEmpty()) {
+                        if (text.isNotEmpty() && !text.isStoryboardCue()) {
                             cues.add(SubtitleCue(start, end, text))
                         }
                     }
@@ -56,7 +56,7 @@ fun parseSubtitles(content: String): List<SubtitleCue> {
                 
                 if (textRaw.isNotEmpty()) {
                     val cleanedText = textRaw.replace(Regex("<[^>]*>"), "").trim()
-                    if (cleanedText.isNotEmpty()) {
+                    if (cleanedText.isNotEmpty() && !cleanedText.isStoryboardCue()) {
                         cues.add(SubtitleCue(start, end, cleanedText))
                     }
                 }
@@ -115,6 +115,21 @@ private val SUBTITLE_AD = Regex("""(?i)(www\.|https?://|\.(link|lt|com|net|org)\
 
 /** Community subtitle files often open with a promo line (a site address); true for such a cue. */
 fun String.isSubtitleAd(): Boolean = SUBTITLE_AD.containsMatchIn(this)
+
+private val STORYBOARD_MARKER = Regex("""(?i)(?:^|[^a-z])(sprites?|thumbs?|thumbnails?|storyboards?)(?:[^a-z]|$)""")
+private val STORYBOARD_CUE = Regex("""(?i)#xywh=\d+,\d+,\d+,\d+""")
+
+/** True when a track's URL, label, or ID marks it as a seekbar storyboard/thumbnail preview VTT. */
+fun isStoryboardSubtitleTrack(url: String?, label: String? = null, id: String? = null): Boolean {
+    val path = url?.substringBefore('?')?.substringBefore('#')
+    if (path != null && STORYBOARD_MARKER.containsMatchIn(path)) return true
+    if (label != null && STORYBOARD_MARKER.containsMatchIn(label)) return true
+    if (id != null && STORYBOARD_MARKER.containsMatchIn(id)) return true
+    return false
+}
+
+/** True when a cue points to a sprite-sheet image tile (`thumbs/sprite-001.jpg#xywh=480,540,160,90`). */
+fun String.isStoryboardCue(): Boolean = STORYBOARD_CUE.containsMatchIn(this)
 
 /** Cues as a WebVTT file, the caption format Cast receivers read. */
 fun List<SubtitleCue>.toWebVtt(): String = buildString {

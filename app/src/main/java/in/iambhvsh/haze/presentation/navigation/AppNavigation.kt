@@ -79,6 +79,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -134,7 +135,6 @@ import `in`.iambhvsh.haze.presentation.profiles.ProfilesViewModel
 import `in`.iambhvsh.haze.presentation.profiles.WhoIsWatchingScreen
 import `in`.iambhvsh.haze.presentation.search.SearchScreen
 import `in`.iambhvsh.haze.presentation.settings.SettingsScreen
-import `in`.iambhvsh.haze.presentation.settings.VideoShaderSettingsScreen
 import `in`.iambhvsh.haze.presentation.shortcuts.AppShortcut
 import `in`.iambhvsh.haze.presentation.shortcuts.ShortcutRequest
 import `in`.iambhvsh.haze.presentation.stats.StatsScreen
@@ -164,7 +164,6 @@ sealed class Screen(
     data object History : Screen("history", "History", R.string.nav_history, Icons.Default.History)
     data object Update : Screen("update")
     data object Settings : Screen("settings")
-    data object VideoShaders : Screen("video_shaders")
     data object Marketplace : Screen("marketplace?page={page}") {
         fun createRoute(page: SourcesPage?) = if (page == null) "marketplace" else "marketplace?page=$page"
     }
@@ -390,7 +389,7 @@ fun AppNavigation(
                 ),
                 arrangement = Arrangement.Center
             ) {
-                DockTab.entries.forEach { tab ->
+                DockTab.entries.filter { activeProfile?.isKids != true || it != DockTab.SETTINGS }.forEach { tab ->
                     val selected = tab == lastTab
                     WideNavigationRailItem(
                         selected = selected,
@@ -415,8 +414,7 @@ fun AppNavigation(
                     else Modifier
                 )
         ) {
-            SharedTransitionLayout {
-            CompositionLocalProvider(LocalSharedTransition provides this, LocalNavController provides navController) {
+            CompositionLocalProvider(LocalSharedTransition provides null, LocalNavController provides navController) {
             NavHost(
                 navController = navController,
                 startDestination = startRoute,
@@ -425,7 +423,7 @@ fun AppNavigation(
                 exitTransition = { with(NavTransitions) { exit(animatedNav, playerFromMini) } },
                 popEnterTransition = { with(NavTransitions) { popEnter(animatedNav) } },
                 popExitTransition = { with(NavTransitions) { popExit(animatedNav) } },
-                predictivePopEnterTransition = { NavTransitions.predictivePopEnter() },
+                predictivePopEnterTransition = { with(NavTransitions) { predictivePopEnter() } },
                 predictivePopExitTransition = { with(NavTransitions) { predictivePopExit(animatedNav) } }
             ) {
                 screen(Screen.Home.route) { backStackEntry ->
@@ -454,7 +452,6 @@ fun AppNavigation(
                         onOpenDetails = { mediaType, id ->
                             navController.navigate(Screen.Details.createRoute(mediaType, id))
                         },
-                        onSettingsClick = { navController.navigate(Screen.Settings.route) },
                         profile = activeProfile,
                         onSwitchProfile = { showProfilePicker = true }
                     )
@@ -621,14 +618,7 @@ fun AppNavigation(
                         onBackClick = { navController.popBackStack() },
                         onOpenSources = { navController.navigate(Screen.Marketplace.createRoute(it)) },
                         onOpenProfiles = { navController.navigate(Screen.Profiles.route) },
-                        onOpenVideoShaders = { navController.navigate(Screen.VideoShaders.route) },
                         onOpenUpdates = { navController.navigate(Screen.Update.route) }
-                    )
-                }
-
-                screen(Screen.VideoShaders.route) {
-                    VideoShaderSettingsScreen(
-                        onBackClick = { navController.popBackStack() }
                     )
                 }
 
@@ -754,7 +744,6 @@ fun AppNavigation(
                 }
             }
             }
-            }
 
             val onDownloads = currentDestination?.route == Screen.Downloads.route
             androidx.compose.animation.AnimatedVisibility(
@@ -795,17 +784,16 @@ fun AppNavigation(
                 animationSpec = if (flight.active) snap() else ExpressiveMotion.spatialSpec(),
                 label = "Dock clearance"
             )
-            val dockFade = ExpressiveMotion.finiteEffectsSpec()
-            val dockSlide = ExpressiveMotion.finiteSpatialSpec()
+            val dockFade = tween<Float>(durationMillis = 120)
             // Held while the dock leaves, so it does not fall back to the app's own colours on the way out.
             val playingItem = nowPlaying ?: pendingPlayback?.item
             var playingArtwork by remember { mutableStateOf<String?>(null) }
             LaunchedEffect(playingItem) { playingItem?.let { playingArtwork = it.posterPath ?: it.backdropPath } }
             androidx.compose.animation.AnimatedVisibility(
                 visible = (!isOnPlayer || flight.active) && (dockTabs || showPlayer),
-                // With a flight, RisingDock moves it.
-                enter = if (flight.active) EnterTransition.None else slideInVertically(dockSlide) { it } + fadeIn(dockFade),
-                exit = if (flight.liftsDock) ExitTransition.None else slideOutVertically(dockSlide) { it } + fadeOut(dockFade),
+                // Crisp fade avoids fighting horizontal page slides with a separate vertical slide.
+                enter = if (flight.active) EnterTransition.None else fadeIn(dockFade),
+                exit = if (flight.liftsDock) ExitTransition.None else fadeOut(tween(100)),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .windowInsetsPadding(dockInsets.only(WindowInsetsSides.Horizontal))
@@ -816,7 +804,9 @@ fun AppNavigation(
                 AppDock(
                     state = dockState,
                     showTabs = dockTabs,
-                    selected = dockTab,
+                    showSettings = activeProfile?.isKids != true,
+                    // Hold the last tab during exit fade so the pill never disappears or turns text white.
+                    selected = dockTab ?: lastTab,
                     onTab = ::onTab,
                     playingArtwork = playingArtwork,
                     showPlayer = showPlayer
@@ -854,7 +844,7 @@ fun AppNavigation(
                 ShortNavigationBar(
                     modifier = Modifier.onSizeChanged { dockedBarHeightPx = it.height }
                 ) {
-                    DockTab.entries.forEach { tab ->
+                    DockTab.entries.filter { activeProfile?.isKids != true || it != DockTab.SETTINGS }.forEach { tab ->
                         val selected = tab == (dockTab ?: lastTab)
                         ShortNavigationBarItem(
                             selected = selected,
@@ -914,11 +904,29 @@ private fun NavGraphBuilder.screen(
     arguments: List<NamedNavArgument> = emptyList(),
     content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
 ) = composable(route = route, arguments = arguments) { entry ->
+    val navController = LocalNavController.current
     CompositionLocalProvider(LocalScreenTransition provides this) {
-        if (NavTransitions.peeks(route)) {
-            Box(roundedWhileHeld(entry)) { content(entry) }
-        } else {
+        if (route == Screen.Player.route) {
             content(entry)
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surface)
+                    .pointerInput(entry, navController) {
+                        if (navController == null) return@pointerInput
+                        awaitPointerEventScope {
+                            while (true) {
+                                val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                if (navController.currentBackStackEntry?.id != entry.id) {
+                                    event.changes.forEach { it.consume() }
+                                }
+                            }
+                        }
+                    }
+            ) {
+                content(entry)
+            }
         }
     }
 }

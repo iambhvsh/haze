@@ -28,7 +28,11 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material3.Button
@@ -127,7 +131,7 @@ internal fun CategoryTile(category: SettingsCategory, flat: Boolean, onClick: ()
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         interactionSource = interaction,
         modifier = modifier.squish(interaction, 0.97f)
     ) {
@@ -167,7 +171,7 @@ private fun RowTitle(icon: ImageVector, title: String, detail: String?, modifier
     }
 }
 
-/** Light, dark or the phone's own, as pictures of the app in its present colours. */
+/** Shelf-style Appearance Theme card: bare icon + segmented System/Light/Dark/OLED buttons with spring corners. */
 @Composable
 internal fun ThemeRow(
     index: Int,
@@ -175,13 +179,129 @@ internal fun ThemeRow(
     icon: ImageVector,
     title: String,
     selected: ThemeMode,
-    onSelect: (ThemeMode) -> Unit,
+    amoled: Boolean,
+    onSelect: (ThemeMode, Boolean) -> Unit,
     modifier: Modifier,
     highlight: Float
 ) = CardRow(index, count, highlight, modifier) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
-        RowTitle(icon, title, detail = null, Modifier.fillMaxWidth())
-        ThemeLooks(selected, MaterialTheme.colorScheme.primary, maxWidth = 400.dp, onSelect)
+    val activeLabel = if (selected == ThemeMode.DARK && amoled) "OLED" else selected.label
+    val options = listOf(
+        Triple("System", ThemeMode.SYSTEM, false),
+        Triple("Light", ThemeMode.LIGHT, false),
+        Triple("Dark", ThemeMode.DARK, false),
+        Triple("OLED", ThemeMode.DARK, true)
+    )
+    Column(
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.padding(16.dp).fillMaxWidth()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            RowIcon(icon)
+            Column {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    activeLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            val cornerSpec = ExpressiveMotion.spatialSpec<androidx.compose.ui.unit.Dp>()
+            options.forEachIndexed { optIndex, (label, mode, isOled) ->
+                val active = selected == mode && (mode != ThemeMode.DARK || amoled == isOled)
+                val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                val pressed by interaction.collectIsPressedAsState()
+                val first = optIndex == 0
+                val last = optIndex == options.lastIndex
+                val targetOuter = if (active || pressed) 21.dp else 21.dp
+                val targetInner = if (active) 21.dp else if (pressed) 16.dp else 6.dp
+                val startCorner by animateDpAsState(if (first) targetOuter else targetInner, cornerSpec, label = "segStart")
+                val endCorner by animateDpAsState(if (last) targetOuter else targetInner, cornerSpec, label = "segEnd")
+                val shape = RoundedCornerShape(
+                    topStart = startCorner.coerceAtLeast(0.dp),
+                    bottomStart = startCorner.coerceAtLeast(0.dp),
+                    topEnd = endCorner.coerceAtLeast(0.dp),
+                    bottomEnd = endCorner.coerceAtLeast(0.dp)
+                )
+                Surface(
+                    onClick = { onSelect(mode, isOled) },
+                    interactionSource = interaction,
+                    shape = shape,
+                    color = if (active) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerHigh
+                    },
+                    contentColor = if (active) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                    modifier = Modifier.weight(1f).height(42.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Shelf-style Accent color row with bare icon and live swatch circle. */
+@Composable
+internal fun AccentColorRow(
+    index: Int,
+    count: Int,
+    accentColor: `in`.iambhvsh.haze.data.settings.AccentColor,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    highlight: Float
+) = CardRow(index, count, highlight, modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    ) {
+        RowIcon(androidx.compose.material.icons.Icons.Default.Palette)
+        Column(Modifier.weight(1f)) {
+            Text(
+                "Accent color",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                accentColor.label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .background(Color(accentColor.argb), CircleShape)
+        )
     }
 }
 

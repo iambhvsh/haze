@@ -114,7 +114,7 @@ internal fun BigPlayButton(isMovie: Boolean, resume: WatchProgress?, onPlay: () 
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (started) {
                 LinearWavyProgressIndicator(
-                    progress = { resume?.fraction ?: 0f },
+                    progress = { resume.fraction },
                     color = LocalContentColor.current,
                     trackColor = LocalContentColor.current.copy(alpha = 0.28f),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp)

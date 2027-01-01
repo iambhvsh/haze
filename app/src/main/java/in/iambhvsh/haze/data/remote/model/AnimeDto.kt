@@ -14,6 +14,7 @@ data class AnimeDto(
     @SerialName("first_air_date") val firstAirDate: String? = null,
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("vote_average") val voteAverage: Double? = null,
+    @SerialName("vote_count") val voteCount: Int? = null,
     @SerialName("genre_ids") val genreIds: List<Int>? = null,
         @SerialName("media_type") val mediaType: String? = "tv",
     @SerialName("original_language") val originalLanguage: String? = null,

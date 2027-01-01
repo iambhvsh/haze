@@ -1,6 +1,7 @@
 package `in`.iambhvsh.haze.data.repository
 
 import android.util.Log
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import `in`.iambhvsh.haze.data.streaming.BROWSER_USER_AGENT
 import `in`.iambhvsh.haze.data.streaming.anime.AnimeEpisodeMapper
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
@@ -104,7 +105,7 @@ class SkipTimesRepository @Inject constructor(
     }
 
     private fun skipTimes(malId: Int, episode: Int): List<SkipSegment> {
-        val url = "https://api.aniskip.com/v2/skip-times/$malId/$episode" +
+        val url = "${HazeCloud.ANISKIP_URL}/skip-times/$malId/$episode" +
             "?types=op&types=ed&types=recap&types=mixed-op&types=mixed-ed&episodeLength=0"
         val request = Request.Builder().url(url).header("User-Agent", BROWSER_USER_AGENT).build()
         val text = client.newCall(request).execute().use { response ->

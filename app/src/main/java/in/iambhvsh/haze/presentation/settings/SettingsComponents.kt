@@ -11,7 +11,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -107,9 +112,9 @@ internal fun SettingsGroup(
 @Composable
 internal fun rowContainerColor(highlight: Float): Color =
     if (highlight > 0f) {
-        lerp(MaterialTheme.colorScheme.surfaceBright, MaterialTheme.colorScheme.primaryContainer, highlight)
+        lerp(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.primaryContainer, highlight)
     } else {
-        MaterialTheme.colorScheme.surfaceBright
+        MaterialTheme.colorScheme.surfaceContainer
     }
 
 /**
@@ -131,17 +136,38 @@ internal val LocalRowTint = compositionLocalOf<RowTint?> { null }
 /** @param active it is on: the icon fills with the accent and squares up a little. */
 @Composable
 internal fun RowIcon(icon: ImageVector, active: Boolean = false) {
-    val scheme = MaterialTheme.colorScheme
-    val tint = LocalRowTint.current ?: RowTint(scheme.secondaryContainer, scheme.onSecondaryContainer)
-    val container by animateColorAsState(if (active) scheme.primary else tint.container, ExpressiveMotion.effectsSpec(), label = "Icon")
-    val corner by animateDpAsState(if (active) 13.dp else 20.dp, ExpressiveMotion.spatialSpec(), label = "Icon corner")
-    Surface(
-        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
-        color = container,
-        contentColor = if (active) scheme.onPrimary else tint.content
-    ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.padding(9.dp).size(22.dp))
-    }
+    val tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.88f)
+    Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = tint,
+        modifier = Modifier.size(24.dp)
+    )
+}
+
+/**
+ * Fixed shelf-style segmented card corners (28.dp outer / 4.dp inner). Toggles and radios keep
+ * these exact corners when checked/selected instead of morphing into pills.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun fixedSegmentedShapes(index: Int, count: Int): androidx.compose.material3.ListItemShapes {
+    val outer = 28.dp
+    val inner = 4.dp
+    val shape = RoundedCornerShape(
+        topStart = if (index == 0) outer else inner,
+        topEnd = if (index == 0) outer else inner,
+        bottomStart = if (index == count - 1) outer else inner,
+        bottomEnd = if (index == count - 1) outer else inner
+    )
+    return ListItemDefaults.segmentedShapes(index = index, count = count).copy(
+        shape = shape,
+        selectedShape = shape,
+        pressedShape = shape,
+        focusedShape = shape,
+        hoveredShape = shape,
+        draggedShape = shape
+    )
 }
 
 /** A row that opens something: another screen, a picker, or an action. */
@@ -159,15 +185,28 @@ internal fun NavigationRow(
     badge: String? = null,
     highlight: Float = 0f
 ) {
-    SegmentedListItem(
+    Surface(
         onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
         enabled = enabled,
-        colors = settingsRowColors(highlight),
-        modifier = modifier,
-        leadingContent = { RowIcon(icon) },
-        supportingContent = { Text(supporting) },
-        trailingContent = {
+        shape = fixedSegmentedShapes(index = index, count = count).shape,
+        color = rowContainerColor(highlight),
+        contentColor = MaterialTheme.colorScheme.onSurface.let { if (enabled) it else it.copy(alpha = 0.38f) },
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            RowIcon(icon)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(
+                    supporting,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.let { if (enabled) it else it.copy(alpha = 0.38f) }
+                )
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 badge?.let { Badge { Text(it) } }
                 Icon(
@@ -177,8 +216,6 @@ internal fun NavigationRow(
                 )
             }
         }
-    ) {
-        Text(title, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -196,17 +233,25 @@ internal fun SwitchRow(
     modifier: Modifier = Modifier,
     highlight: Float = 0f
 ) {
-    SegmentedListItem(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        colors = settingsRowColors(highlight),
-        modifier = modifier,
-        leadingContent = { RowIcon(icon, active = checked) },
-        supportingContent = { Text(supporting) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null) }
+    Surface(
+        onClick = { onCheckedChange(!checked) },
+        shape = fixedSegmentedShapes(index = index, count = count).shape,
+        color = rowContainerColor(highlight),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.fillMaxWidth()
     ) {
-        Text(title, fontWeight = FontWeight.SemiBold)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            RowIcon(icon, active = checked)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(supporting, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = checked, onCheckedChange = null)
+        }
     }
 }
 
@@ -224,17 +269,27 @@ internal fun RadioRow(
     modifier: Modifier = Modifier,
     highlight: Float = 0f
 ) {
-    SegmentedListItem(
-        selected = selected,
+    Surface(
         onClick = onClick,
-        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
-        colors = settingsRowColors(highlight),
-        modifier = modifier,
-        leadingContent = { RowIcon(icon, active = selected) },
-        supportingContent = supporting?.takeIf { it.isNotEmpty() }?.let { { Text(it) } },
-        trailingContent = { RadioButton(selected = selected, onClick = null) }
+        shape = fixedSegmentedShapes(index = index, count = count).shape,
+        color = rowContainerColor(highlight),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.fillMaxWidth()
     ) {
-        Text(title, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            RowIcon(icon, active = selected)
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold)
+                supporting?.takeIf { it.isNotEmpty() }?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            RadioButton(selected = selected, onClick = null)
+        }
     }
 }
 
@@ -258,7 +313,7 @@ internal fun <T> ChoiceRow(
     highlight: Float = 0f
 ) {
     Surface(
-        shape = ListItemDefaults.segmentedShapes(index = index, count = count).shape,
+        shape = fixedSegmentedShapes(index = index, count = count).shape,
         color = rowContainerColor(highlight),
         contentColor = MaterialTheme.colorScheme.onSurface,
         modifier = modifier.fillMaxWidth()
@@ -295,7 +350,6 @@ internal fun <T> ChoiceRow(
  * A connected button group while every choice fits its share of the width. With large text or many
  * choices the buttons wrap onto more lines instead, so no label is cut short.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun <T> AdaptiveChoices(
     options: List<T>,
@@ -304,36 +358,77 @@ private fun <T> AdaptiveChoices(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val fontScale = LocalDensity.current.fontScale
-    BoxWithConstraints(modifier = modifier) {
-        val share = maxWidth / options.size.coerceAtLeast(1)
-        val longest = options.maxOfOrNull { label(it).length } ?: 0
-        // About 8dp of width per character of a label at the default text size, plus padding.
-        val needed = (longest * 8 + 24).dp * fontScale
-        if (share >= needed) {
-            ConnectedChoiceGroup(options = options, selected = selected, label = label, onSelect = onSelect)
-        } else {
-            FlowRow(
-                modifier = Modifier.selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+    val rows = if (options.size <= 4) listOf(options) else options.chunked((options.size + 1) / 2)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier.fillMaxWidth().selectableGroup()
+    ) {
+        rows.forEach { rowOptions ->
+            SegmentedChoiceRow(
+                options = rowOptions,
+                selected = selected,
+                label = label,
+                onSelect = onSelect
+            )
+        }
+    }
+}
+
+@Composable
+internal fun <T> SegmentedChoiceRow(
+    options: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val cornerSpec = ExpressiveMotion.spatialSpec<androidx.compose.ui.unit.Dp>()
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        options.forEachIndexed { optIndex, option ->
+            val active = option == selected
+            val interaction = remember { MutableInteractionSource() }
+            val pressed by interaction.collectIsPressedAsState()
+            val first = optIndex == 0
+            val last = optIndex == options.lastIndex
+            val targetOuter = 21.dp
+            val targetInner = if (active) 21.dp else if (pressed) 16.dp else 6.dp
+            val startCorner by animateDpAsState(if (first) targetOuter else targetInner, cornerSpec, label = "choiceStart")
+            val endCorner by animateDpAsState(if (last) targetOuter else targetInner, cornerSpec, label = "choiceEnd")
+            val shape = RoundedCornerShape(
+                topStart = startCorner.coerceAtLeast(0.dp),
+                bottomStart = startCorner.coerceAtLeast(0.dp),
+                topEnd = endCorner.coerceAtLeast(0.dp),
+                bottomEnd = endCorner.coerceAtLeast(0.dp)
+            )
+            Surface(
+                onClick = { onSelect(option) },
+                interactionSource = interaction,
+                shape = shape,
+                color = if (active) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                contentColor = if (active) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(42.dp)
+                    .semantics { role = Role.RadioButton }
             ) {
-                options.forEach { option ->
-                    val checked = option == selected
-                    ToggleButton(
-                        checked = checked,
-                        onCheckedChange = { onSelect(option) },
-                        modifier = Modifier.semantics { role = Role.RadioButton }
-                    ) {
-                        if (checked) {
-                            Icon(
-                                Icons.Default.Check,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 6.dp).size(18.dp)
-                            )
-                        }
-                        Text(label(option), style = MaterialTheme.typography.labelLarge)
-                    }
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        label(option),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1
+                    )
                 }
             }
         }

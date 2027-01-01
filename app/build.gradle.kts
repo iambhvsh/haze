@@ -39,29 +39,11 @@ android {
         if (localPropertiesFile.exists()) {
             localProperties.load(localPropertiesFile.inputStream())
         }
-        val tmdbApiKey = listOfNotNull(
-            localProperties.getProperty("TMDB_API_KEY"),
-            providers.environmentVariable("TMDB_API_KEY").orNull
-        )
-            .firstOrNull { it.isNotBlank() }
-            .orEmpty()
-            .ifBlank { "DEMO_KEY" }
-            .replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-        // A signed release is what testers and users install; with TMDB's shared demo key it
-        // would hit the demo key's rate limit for everyone. Unsigned local release builds (a
-        // contributor checking R8) still fall back to the demo key.
-        if (tmdbApiKey == "DEMO_KEY" && hasReleaseSigning &&
-            gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
-        ) {
-            throw GradleException("TMDB_API_KEY is missing; refusing to sign a release with the demo key")
-        }
         val vidkingApiBaseUrl = localProperties
             .getProperty("VIDKING_API_BASE_URL", "https://api.speedracelight.com")
             .replace("\\", "\\\\")
             .replace("\"", "\\\"")
 
-        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbApiKey\"")
         buildConfigField("String", "VIDKING_API_BASE_URL", "\"$vidkingApiBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -106,6 +88,16 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
+    }
+    sourceSets {
+        getByName("preview").kotlin.directories.add("src/release/java")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -152,6 +144,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3.windowsizeclass)
     implementation(libs.material)
+    implementation("com.materialkolor:material-kolor:5.0.0")
 
     // Navigation
     implementation(libs.androidx.navigation.compose)

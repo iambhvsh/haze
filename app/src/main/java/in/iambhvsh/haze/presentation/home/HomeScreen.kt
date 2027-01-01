@@ -129,7 +129,6 @@ fun HomeScreen(
     onPlay: (mediaType: String, id: Int) -> Unit,
     onOpenDetails: (mediaType: String, id: Int) -> Unit,
     onOpenDownloads: () -> Unit,
-    onSettingsClick: () -> Unit,
     profile: Profile? = null,
     onSwitchProfile: () -> Unit = {},
     /** Told when the picker takes over the whole screen, and when it lets go. */
@@ -232,7 +231,7 @@ fun HomeScreen(
                                         onPlay = { item, progress -> if (progress != null) onResume(progress) else onPlay(item.kind, item.id) }
                                     )
                                 }
-                                HomeTopBar(profile, onSettingsClick, onSwitchProfile, onKidsTap)
+                                HomeTopBar(profile, onSwitchProfile, onKidsTap)
                             }
                         }
 
@@ -378,13 +377,18 @@ private val CarouselItemScope.focus: Float
 
 @Composable
 private fun RankedRail(row: String, items: List<AnimeDto>, onOpen: (AnimeDto) -> Unit, onHide: (AnimeDto) -> Unit) {
+    val distinctItems = remember(items) { items.distinctTitles() }
     val posterWidth = byWidth(compact = 138.dp, medium = 160.dp, expanded = 176.dp)
     val posterHeight = posterWidth / 0.68f
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        itemsIndexed(items.distinctTitles(), key = { _, anime -> anime.listKey() }) { index, anime ->
+        itemsIndexed(
+            distinctItems,
+            key = { _, anime -> anime.listKey() },
+            contentType = { _, _ -> "ranked" }
+        ) { index, anime ->
             var menuOpen by remember { mutableStateOf(false) }
             val artwork = rememberSharedArtwork(artworkOrigin(row, anime.kind, anime.id))
             val numeral = rememberNumeral(index + 1, posterHeight * 0.46f)
@@ -486,12 +490,17 @@ private fun CarouselItemScope.LandscapeCard(anime: AnimeDto, onOpen: (AnimeDto) 
 
 @Composable
 private fun PosterRail(row: String, items: List<AnimeDto>, onOpen: (AnimeDto) -> Unit, onHide: (AnimeDto) -> Unit) {
+    val distinctItems = remember(items) { items.distinctTitles() }
     val posterWidth = byWidth(compact = 132.dp, medium = 152.dp, expanded = 164.dp)
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(items.distinctTitles(), key = { it.listKey() }) { anime ->
+        items(
+            distinctItems,
+            key = { it.listKey() },
+            contentType = { "poster" }
+        ) { anime ->
             var menuOpen by remember { mutableStateOf(false) }
             Box(Modifier.animateItem()) {
                 PosterCard(

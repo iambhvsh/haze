@@ -150,7 +150,6 @@ internal fun AnimatedVisibilityScope.TouchControls(
     qualityLabel: String,
     hasSubtitles: Boolean,
     subtitlesEnabled: Boolean,
-    shaderLookShown: Boolean,
     isRotationLocked: Boolean,
     videoScale: VideoScale,
     overflowOpen: Boolean,
@@ -174,7 +173,6 @@ internal fun AnimatedVisibilityScope.TouchControls(
     onVideoScaleClick: () -> Unit,
     onFullscreenToggle: () -> Unit,
     onReplayWithCaptions: (() -> Unit)?,
-    onShaderLookToggle: (() -> Unit)?,
     onEpisodesClick: (() -> Unit)?,
     onNextClick: (() -> Unit)?,
     onCastClick: (() -> Unit)?,
@@ -277,14 +275,6 @@ internal fun AnimatedVisibilityScope.TouchControls(
                         close,
                         onRotationLockToggle
                     )
-                    onShaderLookToggle?.let {
-                        PlayerMenuItem(
-                            if (shaderLookShown) Icons.Rounded.InvertColors else Icons.Rounded.InvertColorsOff,
-                            stringResource(if (shaderLookShown) R.string.player_hide_shader_look else R.string.player_show_shader_look),
-                            close,
-                            it
-                        )
-                    }
                 }
             }
         }

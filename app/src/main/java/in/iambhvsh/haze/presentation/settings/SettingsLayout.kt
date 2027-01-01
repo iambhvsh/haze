@@ -6,7 +6,15 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ripple
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -30,7 +38,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -89,6 +103,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -405,72 +420,114 @@ private fun CategoryListPane(
     edges: WindowInsetsSides,
     modifier: Modifier = Modifier
 ) {
-    val scrollBehavior = settingsScrollBehavior(short)
     val focusManager = LocalFocusManager.current
     val title = stringResource(R.string.st_title)
     Scaffold(
         modifier = modifier
-            .nestedScroll(scrollBehavior.nestedScrollConnection)
             .semantics { paneTitle = title },
         containerColor = groupedPageColor(),
         contentWindowInsets = paneInsets(edges),
-        snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
-        topBar = {
-            SettingsTopBar(
-                title = title,
-                subtitle = if (showVersion) stringResource(R.string.up_version_format, BuildConfig.VERSION_NAME) else null,
-                short = short,
-                edges = edges,
-                scrollBehavior = scrollBehavior,
-                navigationIcon = {
-                    ExpressiveBackButton(onClick = onBackClick, modifier = Modifier.padding(start = 8.dp))
-                }
-            )
-        }
+        snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } }
     ) { innerPadding ->
         val layoutDirection = LocalLayoutDirection.current
-        Column(
+        val listPadding = PaddingValues(
+            start = innerPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            end = innerPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = innerPadding.calculateBottomPadding() + 112.dp
+        )
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    start = innerPadding.calculateStartPadding(layoutDirection),
-                    end = innerPadding.calculateEndPadding(layoutDirection),
-                    top = innerPadding.calculateTopPadding()
-                ),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(top = innerPadding.calculateTopPadding()),
+            contentAlignment = Alignment.TopCenter
         ) {
-            SettingsSearchField(
-                query = query,
-                onQueryChange = onQueryChange,
-                onSearch = { focusManager.clearFocus() },
+            val clusters = categories.groupBy { it.cluster }.toSortedMap()
+            LazyColumn(
+                state = listState,
                 modifier = Modifier
-                    .widthIn(max = 720.dp)
-                    .padding(top = if (short) 4.dp else 0.dp)
-            )
-            val listPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                top = 12.dp,
-                bottom = innerPadding.calculateBottomPadding() + 32.dp
-            )
-            if (query.isNotBlank()) {
-                SearchResults(
-                    query = query,
-                    categories = categories,
-                    contentPadding = listPadding,
-                    onPick = onPickResult
-                )
-            } else {
-                CategoryList(
-                    categories = categories,
-                    profile = profile,
-                    onOpenProfiles = onOpenProfiles,
-                    tiles = tiles,
-                    selectedKey = selectedKey,
-                    state = listState,
-                    contentPadding = listPadding,
-                    onOpen = onOpen
-                )
+                    .fillMaxSize()
+                    .widthIn(max = 720.dp),
+                contentPadding = listPadding
+            ) {
+                item(key = "header") {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .statusBarsPadding()
+                            .padding(start = 4.dp, end = 4.dp, top = if (short) 8.dp else 24.dp, bottom = 20.dp)
+                    ) {
+                        Text(
+                            text = title,
+                            style = if (short) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayMedium,
+                            fontWeight = FontWeight.Black,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                        if (showVersion) {
+                            Text(
+                                text = "Tune how Haze looks and plays",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
+                    }
+                }
+                item(key = "search") {
+                    SettingsSearchField(
+                        query = query,
+                        onQueryChange = onQueryChange,
+                        onSearch = { focusManager.clearFocus() },
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                }
+                if (query.isNotBlank()) {
+                    item(key = "search-results") {
+                        Box(Modifier.fillMaxWidth().heightIn(min = 320.dp)) {
+                            SearchResults(
+                                query = query,
+                                categories = categories,
+                                contentPadding = PaddingValues(top = 4.dp, bottom = 24.dp),
+                                onPick = onPickResult
+                            )
+                        }
+                    }
+                } else {
+                    if (profile != null) {
+                        item(key = "profile") {
+                            ProfileCard(profile, onOpenProfiles)
+                            Spacer(Modifier.height(12.dp))
+                        }
+                    }
+                    clusters.entries.forEachIndexed { clusterIndex, (number, cluster) ->
+                        if (clusterIndex > 0) {
+                            item(key = "spacer:$number") {
+                                Spacer(Modifier.height(14.dp))
+                            }
+                        }
+                        itemsIndexed(cluster, key = { _, category -> category.key }) { index, category ->
+                            Box(Modifier.padding(top = if (index > 0) 2.dp else 0.dp)) {
+                                ShelfCategoryRow(
+                                    category = category,
+                                    index = index,
+                                    count = cluster.size,
+                                    selected = !tiles && category.key == selectedKey,
+                                    onClick = { onOpen(category.key) }
+                                )
+                            }
+                        }
+                    }
+                    item(key = "version") {
+                        Text(
+                            text = stringResource(R.string.up_version_build, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 24.dp)
+                        )
+                    }
+                }
             }
         }
     }
@@ -497,34 +554,27 @@ private fun CategoryList(
             .widthIn(max = 720.dp),
         contentPadding = contentPadding
     ) {
-        if (profile != null) item(key = "profile") { ProfileCard(profile, onOpenProfiles) }
-        clusters.forEach { (number, cluster) ->
-            item(key = "cluster:$number") {
-                SettingsGroupLabel(stringResource(ClusterTitles[number]), modifier = Modifier.padding(top = 20.dp))
+        if (profile != null) {
+            item(key = "profile") {
+                ProfileCard(profile, onOpenProfiles)
+                Spacer(Modifier.height(12.dp))
             }
-            if (tiles) {
-                items(cluster.chunked(2), key = { row -> row.first().key }) { row ->
-                    // As tall as each other, whatever their words need.
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(bottom = 8.dp).height(IntrinsicSize.Min)
-                    ) {
-                        row.forEach { category ->
-                            CategoryTile(category, flat = row.size == 1, onClick = { onOpen(category.key) }, Modifier.weight(1f).fillMaxHeight())
-                        }
-                    }
+        }
+        clusters.entries.forEachIndexed { clusterIndex, (number, cluster) ->
+            if (clusterIndex > 0) {
+                item(key = "spacer:$number") {
+                    Spacer(Modifier.height(14.dp))
                 }
-            } else {
-                itemsIndexed(cluster, key = { _, category -> category.key }) { index, category ->
-                    Box(Modifier.padding(top = if (index > 0) ListItemDefaults.SegmentedGap else 0.dp)) {
-                        CategoryRow(
-                            category = category,
-                            index = index,
-                            count = cluster.size,
-                            selected = category.key == selectedKey,
-                            onClick = { onOpen(category.key) }
-                        )
-                    }
+            }
+            itemsIndexed(cluster, key = { _, category -> category.key }) { index, category ->
+                Box(Modifier.padding(top = if (index > 0) 2.dp else 0.dp)) {
+                    ShelfCategoryRow(
+                        category = category,
+                        index = index,
+                        count = cluster.size,
+                        selected = !tiles && category.key == selectedKey,
+                        onClick = { onOpen(category.key) }
+                    )
                 }
             }
         }
@@ -537,6 +587,111 @@ private fun CategoryList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 24.dp)
+            )
+        }
+    }
+}
+
+/** Shelf-style segmented rounded category row with animated corner morph on press. */
+@Composable
+private fun ShelfCategoryRow(
+    category: SettingsCategory,
+    index: Int,
+    count: Int,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val containerColor = if (selected) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+
+    val smallRadius = 4.dp
+    val largeRadius = 28.dp
+    val pressedSingleRadius = 10.dp
+    val cornerSpec = spring<androidx.compose.ui.unit.Dp>(
+        dampingRatio = Spring.DampingRatioNoBouncy,
+        stiffness = Spring.StiffnessMediumLow
+    )
+
+    val topRadius by animateDpAsState(
+        targetValue = when {
+            count == 1 -> if (isPressed) pressedSingleRadius else largeRadius
+            isPressed -> largeRadius
+            index == 0 -> largeRadius
+            else -> smallRadius
+        },
+        animationSpec = cornerSpec,
+        label = "settingsTopRadius_${category.key}"
+    )
+
+    val bottomRadius by animateDpAsState(
+        targetValue = when {
+            count == 1 -> if (isPressed) pressedSingleRadius else largeRadius
+            isPressed -> largeRadius
+            index == count - 1 -> largeRadius
+            else -> smallRadius
+        },
+        animationSpec = cornerSpec,
+        label = "settingsBottomRadius_${category.key}"
+    )
+
+    val itemShape = RoundedCornerShape(
+        topStart = topRadius.coerceAtLeast(0.dp),
+        topEnd = topRadius.coerceAtLeast(0.dp),
+        bottomStart = bottomRadius.coerceAtLeast(0.dp),
+        bottomEnd = bottomRadius.coerceAtLeast(0.dp)
+    )
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(itemShape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = ripple(),
+                onClick = onClick
+            ),
+        shape = itemShape,
+        colors = CardDefaults.cardColors(containerColor = containerColor)
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = category.icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.size(16.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = category.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = category.status,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.size(8.dp))
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                modifier = Modifier.size(24.dp)
             )
         }
     }
@@ -610,8 +765,7 @@ private fun SettingsSearchField(
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .fillMaxWidth(),
         placeholder = { Text(stringResource(R.string.st_search_hint)) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         trailingIcon = if (query.isNotEmpty()) {
@@ -797,7 +951,6 @@ private fun CategoryPane(
                     }
                 },
                 actions = {
-                    if (!short) Box(Modifier.padding(end = 16.dp)) { CategoryIcon(category) }
                     if (category.busy) {
                         androidx.compose.material3.LoadingIndicator(
                             modifier = Modifier
@@ -829,7 +982,7 @@ private fun CategoryPane(
                     start = 16.dp,
                     end = 16.dp,
                     top = innerPadding.calculateTopPadding() + 8.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 32.dp
+                    bottom = innerPadding.calculateBottomPadding() + 112.dp
                 )
             ) {
                 items.forEachIndexed { position, item ->

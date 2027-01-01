@@ -62,8 +62,6 @@ import coil3.request.allowHardware
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.images.TmdbImages
 import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
-import `in`.iambhvsh.haze.presentation.components.glossy
-import `in`.iambhvsh.haze.presentation.components.rememberTilt
 import java.io.File
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -83,7 +81,6 @@ internal fun RecapCards(state: StatsUiState, modifier: Modifier = Modifier) {
         add(RecapPage.COUNTS)
     }
     val pager = rememberPagerState { pages.size }
-    val tilt = rememberTilt()
     val layers = RecapPage.entries.associateWith { rememberGraphicsLayer() }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -105,7 +102,6 @@ internal fun RecapCards(state: StatsUiState, modifier: Modifier = Modifier) {
                         scaleX = 1f - 0.06f * away
                         scaleY = 1f - 0.06f * away
                     }
-                    .glossy(tilt.takeIf { index == pager.currentPage }, RoundedCornerShape(48.dp))
                     .fillMaxWidth()
                     .height(420.dp)
                     // Recorded as it is drawn, so sharing sends exactly what is on screen.

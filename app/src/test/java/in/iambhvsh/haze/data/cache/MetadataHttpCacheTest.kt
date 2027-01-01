@@ -1,5 +1,6 @@
 package `in`.iambhvsh.haze.data.cache
 
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import okhttp3.Cache
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
@@ -137,5 +138,13 @@ class MetadataHttpCacheTest {
         assertEquals(7 * 24 * hour, fresh("tv/1399/content_ratings"))
         assertEquals(30 * 24 * hour, fresh("tv/1399/external_ids"))
         assertEquals(24 * hour, fresh("person/287"))
+        assertEquals(
+            6 * hour,
+            MetadataCachePolicy.freshSeconds("${HazeCloud.TMDB_BASE_URL}movie/550".toHttpUrl())
+        )
+        assertEquals(
+            true,
+            MetadataCachePolicy.isTmdb("${HazeCloud.TMDB_BASE_URL}movie/550".toHttpUrl())
+        )
     }
 }

@@ -1,6 +1,7 @@
 package `in`.iambhvsh.haze.data.extensions
 
 import android.content.Context
+import `in`.iambhvsh.haze.data.remote.HazeCloud
 import `in`.iambhvsh.haze.domain.model.ExtensionStatus
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -52,8 +53,7 @@ class BundledExtensionCatalog @Inject constructor(
 
     companion object {
         const val ASSET_PATH = "extensions/official-repo.json"
-        const val OFFICIAL_REPO_URL =
-            "https://raw.githubusercontent.com/Ivorisnoob/Haze/main/extensions/index.json"
+        const val OFFICIAL_REPO_URL = HazeCloud.EXTENSIONS_URL
         val OFFICIAL_REPO_ID: String = RepoUrlNormalizer.repoId(OFFICIAL_REPO_URL)
     }
 }

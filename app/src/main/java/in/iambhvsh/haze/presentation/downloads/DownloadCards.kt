@@ -85,7 +85,6 @@ import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.squish
 import `in`.iambhvsh.haze.presentation.player.components.PageHeading
-import `in`.iambhvsh.haze.presentation.player.components.icon
 import `in`.iambhvsh.haze.presentation.profiles.colors
 import `in`.iambhvsh.haze.presentation.settings.SpaceBar
 import java.util.Locale

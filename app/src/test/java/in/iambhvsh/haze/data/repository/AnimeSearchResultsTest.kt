@@ -48,17 +48,54 @@ class AnimeSearchResultsTest {
         assertTrue(results.all { it.mediaType == "tv" })
     }
 
+    @Test
+    fun `filters items without poster and making-of documentaries`() {
+        val results = AnimeSearchResults.prepare(
+            tvShows = emptyList(),
+            movies = listOf(
+                anime(id = 1, name = "Mulholland Drive", genres = listOf(53, 18), voteCount = 6500),
+                anime(id = 2, name = "No Poster Entry", genres = listOf(18), posterPath = null),
+                anime(id = 3, name = "The Making of Mulholland Drive", genres = listOf(99), voteCount = 30),
+                anime(id = 4, name = "Return to Mulholland Drive", genres = listOf(99), voteCount = 5),
+                anime(id = 5, name = "My Mulholland", genres = listOf(99), voteCount = 2),
+                anime(id = 6, name = "Free Solo", genres = listOf(99), voteCount = 2100)
+            ),
+            sortBy = "relevance",
+            query = "mulholland"
+        )
+
+        assertEquals(listOf("Mulholland Drive", "Free Solo"), results.map(AnimeDto::name))
+    }
+
+    @Test
+    fun `keeps exact documentary match when searched directly`() {
+        val results = AnimeSearchResults.prepare(
+            tvShows = emptyList(),
+            movies = listOf(
+                anime(id = 1, name = "Return to Mulholland Drive", genres = listOf(99), voteCount = 5)
+            ),
+            sortBy = "relevance",
+            query = "return to mulholland drive"
+        )
+
+        assertEquals(listOf("Return to Mulholland Drive"), results.map(AnimeDto::name))
+    }
+
     private fun anime(
         id: Int,
         name: String,
         genres: List<Int> = listOf(16),
         language: String = "ja",
-        popularity: Double = 1.0
+        popularity: Double = 1.0,
+        posterPath: String? = "/poster.jpg",
+        voteCount: Int? = 100
     ) = AnimeDto(
         id = id,
         tvName = name,
         genreIds = genres,
         originalLanguage = language,
-        popularity = popularity
+        popularity = popularity,
+        posterPath = posterPath,
+        voteCount = voteCount
     )
 }
