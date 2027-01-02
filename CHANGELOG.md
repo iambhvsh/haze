@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-02
+
+### Added
+- Automatic release notes extraction from `CHANGELOG.md` in GitHub Actions (`build.yml`).
+- GitHub funding configuration (`.github/FUNDING.yml`) with GitHub Sponsors and Buy Me a Coffee (`iambhvsh`).
+- Star History chart, contributors grid, and live status/download badges in `README.md`.
+
+### Changed
+- Redesigned `README.md` with updated layout, collapsible build/stack sections, and OpenStream credit.
+- Updated `docs/CI.md`, `docs/FEATURES.md`, `CONTRIBUTING.md`, and `GEMINI.md` to match the current codebase and workflows.
+- Added `paths-ignore` for `**.md` and `docs/**` in `codeql.yml` so documentation-only pushes skip builds and code scanning.
+
 ## [1.0.0] - 2027-01-02
 
 ### Added
