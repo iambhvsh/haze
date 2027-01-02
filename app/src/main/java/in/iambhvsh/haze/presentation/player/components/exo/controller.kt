@@ -9,6 +9,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.media3.common.C
+import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
@@ -131,7 +132,24 @@ internal fun PlayerState.unlockScreen() {
 }
 
 internal fun PlayerState.togglePlaybackWithFeedback(exoPlayer: ExoPlayer) {
-    if (exoPlayer.isPlaying) exoPlayer.pause() else exoPlayer.play()
+    when {
+        exoPlayer.isPlaying -> exoPlayer.pause()
+        exoPlayer.playbackState == Player.STATE_BUFFERING && exoPlayer.playWhenReady -> {
+            exoPlayer.pause()
+            isBuffering = false
+        }
+        exoPlayer.playbackState == Player.STATE_IDLE -> {
+            isBuffering = true
+            exoPlayer.prepare()
+            exoPlayer.play()
+        }
+        exoPlayer.playbackState == Player.STATE_ENDED -> {
+            exoPlayer.seekTo(0L)
+            currentTime = 0L
+            exoPlayer.play()
+        }
+        else -> exoPlayer.play()
+    }
     playPauseFeedback++
     areControlsVisible = true
 }

@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import `in`.iambhvsh.haze.data.remote.model.SubtitleDto
 import `in`.iambhvsh.haze.data.settings.VideoGestureCustomization
@@ -190,7 +191,9 @@ internal fun PlayerEffects(
                 latestProgressChanged(state.currentTime, state.totalTime)
                 lastReportedPosition = state.currentTime
             }
-            if (exoPlayer.isPlaying && state.isBuffering) state.isBuffering = false
+            if (exoPlayer.isPlaying || !exoPlayer.playWhenReady || exoPlayer.playbackState == Player.STATE_IDLE || exoPlayer.playbackState == Player.STATE_ENDED) {
+                if (state.isBuffering) state.isBuffering = false
+            }
             delay(200)
         }
     }
