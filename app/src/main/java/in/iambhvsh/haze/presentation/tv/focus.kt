@@ -45,7 +45,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -57,10 +56,7 @@ import androidx.compose.ui.zIndex
  * so the remote's position is unmistakable from the couch.
  */
 @Composable
-fun rememberTvAnimated(): Boolean {
-    val context = LocalContext.current
-    return remember { TvDetect.animationsEnabled(context) }
-}
+fun rememberTvAnimated(): Boolean = !LocalTvReducedMotion.current
 
 @Composable
 fun tvFocusScale(focused: Boolean, animated: Boolean): Float {

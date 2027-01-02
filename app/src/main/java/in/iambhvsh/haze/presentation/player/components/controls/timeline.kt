@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.ui.theme.onScrim
 import java.util.Date
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import `in`.iambhvsh.haze.presentation.player.components.snapSeekPosition
 import `in`.iambhvsh.haze.presentation.player.components.touch.ScrubBubble
@@ -153,7 +154,7 @@ internal fun EndsAtLabel(positionMs: Long, durationMs: Long, speed: Float) {
     val timeFormat = remember(context) { android.text.format.DateFormat.getTimeFormat(context) }
     val now by produceState(System.currentTimeMillis()) {
         while (true) {
-            delay(1_000)
+            delay(1.seconds)
             value = System.currentTimeMillis()
         }
     }

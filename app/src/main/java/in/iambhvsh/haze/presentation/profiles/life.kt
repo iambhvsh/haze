@@ -17,6 +17,7 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
@@ -60,7 +61,7 @@ class FaceLife internal constructor() {
             if (dizzy && !still) {
                 spell.snapTo(0f)
                 spell.animateTo(1f, tween(2_800, easing = LinearEasing))
-            } else delay(if (dizzy) 2_800 else 750)
+            } else delay((if (dizzy) 2_800 else 750).milliseconds)
             mood = FaceMood.Own
         }
     }
@@ -68,7 +69,7 @@ class FaceLife internal constructor() {
     internal suspend fun live() {
         while (true) {
             // Random, so a row of faces never blinks in step.
-            delay(Random.nextLong(1_800, 5_200))
+            delay(Random.nextLong(1_800, 5_200).milliseconds)
             if (Random.nextInt(3) == 0) glance() else blink()
             if (Random.nextInt(5) == 0) blink()
         }
@@ -86,7 +87,7 @@ class FaceLife internal constructor() {
             launch { gazeY.animateTo(y, look) }
         }
         towards(if (Random.nextBoolean()) 1f else -1f, Random.nextInt(-1, 2) * 0.6f)
-        delay(Random.nextLong(500, 1_300))
+        delay(Random.nextLong(500, 1_300).milliseconds)
         towards(0f, 0f)
     }
 }

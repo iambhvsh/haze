@@ -20,6 +20,7 @@ import `in`.iambhvsh.haze.domain.model.DownloadStatus
 import `in`.iambhvsh.haze.domain.repository.DownloadRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -191,6 +192,8 @@ class DownloadViewModel @Inject constructor(
             try {
                 val imported = localMediaRepository.importUris(uris)
                 _events.tryEmit(context.resources.getQuantityString(R.plurals.local_import_success, imported.size, imported.size))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (e: Exception) {
                 _events.tryEmit(e.message ?: context.getString(R.string.dl_could_not_read_file))
             } finally {

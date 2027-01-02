@@ -41,7 +41,7 @@ sealed interface ExportState {
 class ExportException(message: String) : IOException(message)
 
 /**
- * Exports completed downloads from the cache to public `Downloads/Openstream`.
+ * Exports completed downloads from the cache to public `Downloads/Haze`.
  * Encrypted HLS and split-audio master playlists are refused instead of producing broken files.
  */
 @OptIn(UnstableApi::class)
@@ -83,7 +83,7 @@ class DownloadStorageExporter @Inject constructor(
             val dataSource = exportDataSourceFor(download)
             val plan = planExport(download, dataSource)
 
-            val folder = sanitizeFileName(download.displayTitle.ifBlank { "Openstream" })
+            val folder = sanitizeFileName(download.displayTitle.ifBlank { "Haze" })
             val baseName = baseFileName(download, folder)
             target = createExportTargetFile(folder, "$baseName.${plan.extension}", plan.mimeType)
             target.outputStream.use { output ->
@@ -159,7 +159,7 @@ class DownloadStorageExporter @Inject constructor(
                 )
                 putStringArray(
                     android.content.ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS,
-                    arrayOf("${Environment.DIRECTORY_DOWNLOADS}/Openstream/%")
+                    arrayOf("${Environment.DIRECTORY_DOWNLOADS}/Haze/%")
                 )
             }
             resolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns._ID), args, null)

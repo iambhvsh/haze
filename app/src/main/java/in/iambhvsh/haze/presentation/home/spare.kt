@@ -47,6 +47,7 @@ import `in`.iambhvsh.haze.presentation.components.ShareTint
 import `in`.iambhvsh.haze.presentation.components.byWidth
 import `in`.iambhvsh.haze.presentation.components.rememberBackPeek
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val LENGTHS_WAIT_MS = 1_200L
 
@@ -81,7 +82,7 @@ internal fun TimeToSpare(
     val complete = answered && answer.settled && (!anime || startedKnown)
     LaunchedEffect(anime, answered, complete) {
         if (showing == anime || !answered) return@LaunchedEffect
-        if (!complete) delay(LENGTHS_WAIT_MS)
+        if (!complete) delay(LENGTHS_WAIT_MS.milliseconds)
         showing = anime
     }
     val held = remember { arrayOfNulls<TimeShelves>(1) }

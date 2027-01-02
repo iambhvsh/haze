@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.domain.model.DownloadTarget
 import `in`.iambhvsh.haze.domain.model.VideoServer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 internal fun PlayerViewModel.startVideoDownload(server: VideoServer) {
@@ -19,7 +20,7 @@ internal fun PlayerViewModel.startVideoDownload(server: VideoServer) {
         }
         val episode = _currentEpisode.value
         val isMovie = _mediaType.value == "movie"
-        runCatching {
+        try {
             downloadRepository.download(
                 server = currentServer,
                 target = DownloadTarget(
@@ -34,10 +35,11 @@ internal fun PlayerViewModel.startVideoDownload(server: VideoServer) {
                     year = details.date.take(4).toIntOrNull()
                 )
             )
-        }.onSuccess {
             _playerEvents.tryEmit(context.getString(R.string.er_download_started))
-        }.onFailure {
-            _playerEvents.tryEmit(it.message ?: context.getString(R.string.dl_could_not_start))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            _playerEvents.tryEmit(error.message ?: context.getString(R.string.dl_could_not_start))
         }
     }
 }

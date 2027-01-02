@@ -39,6 +39,7 @@ import `in`.iambhvsh.haze.data.settings.ProfilePin
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Asks for a PIN with big round keys, beside each other on a wide, short window. A wrong one shakes
@@ -73,7 +74,7 @@ internal fun PinPad(
 
     LaunchedEffect(lockedFor) {
         if (lockedFor > 0) {
-            delay(1_000)
+            delay(1.seconds)
             lockedFor -= 1
         }
     }

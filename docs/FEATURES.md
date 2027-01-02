@@ -392,7 +392,7 @@ Moved from GEMINI.md. One heading per feature.
   `SmartDownloads` (off by default) keeps the next 1 to 3 unwatched episodes of up to 5 shows watched
   in the last three weeks, on unmetered networks only and with 500 MB left free. It deletes its own
   downloads half an hour or more after they are watched and never touches ones the user started.
-  `DownloadStorageExporter` copies a finished download to the public Downloads/Openstream folder as
+  `DownloadStorageExporter` copies a finished download to the public Downloads/Haze folder as
   one file, with its saved subtitles. HLS segments are joined; encrypted segments and playlists with
   separate audio are refused with a reason, because the joined file would not play.
 - **How Downloads looks.** `DownloadsScreen` holds the page, the dialogs and which sheet is open;

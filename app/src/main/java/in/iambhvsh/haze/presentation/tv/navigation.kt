@@ -1,5 +1,7 @@
 package `in`.iambhvsh.haze.presentation.tv
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -9,6 +11,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -19,9 +22,11 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -36,6 +41,7 @@ import androidx.tv.material3.NavigationDrawerItem
 import androidx.tv.material3.Text
 import androidx.tv.material3.rememberDrawerState
 import `in`.iambhvsh.haze.presentation.player.PlayerScreen
+import `in`.iambhvsh.haze.presentation.settings.SettingsViewModel
 
 private object TvRoutes {
     const val DETAILS = "tv_details/{mediaType}/{animeId}"
@@ -51,24 +57,34 @@ private fun parentDestination(route: String?): TvDestination =
     TvDestination.topLevel.firstOrNull { it.route == route } ?: TvDestination.HOME
 
 @Composable
-fun TvNavigation() {
+fun TvNavigation(settingsViewModel: SettingsViewModel = hiltViewModel()) {
     TvTheme {
         val navController = rememberNavController()
         val configuration = LocalConfiguration.current
+        val context = LocalContext.current
+        val settings by settingsViewModel.appSettings.collectAsState()
+        val systemAnimations = remember { TvDetect.animationsEnabled(context) }
+        val isLowRam = remember { TvDetect.isLowRam(context) }
+        val reducedMotion = settings.tvReduceAnimations || !systemAnimations
+        val lowPerf = reducedMotion || isLowRam
         // Screens still sized by TvDimens get the width right of the collapsed drawer.
         val contentWidth = configuration.screenWidthDp - TvLayout.ContentStart.value.toInt()
         val metrics = remember(contentWidth, configuration.screenHeightDp) {
             TvDimens.of(contentWidth, configuration.screenHeightDp)
         }
-        CompositionLocalProvider(LocalTvDimens provides metrics) {
-            TvAppScaffold(navController)
+        CompositionLocalProvider(
+            LocalTvDimens provides metrics,
+            LocalTvReducedMotion provides reducedMotion,
+            LocalTvLowPerf provides lowPerf
+        ) {
+            TvAppScaffold(navController, reducedMotion = reducedMotion)
         }
     }
 }
 
 /** Collapsing icon rail that expands on Left focus; screens manage their own initial focus. */
 @Composable
-private fun TvAppScaffold(navController: NavHostController) {
+private fun TvAppScaffold(navController: NavHostController, reducedMotion: Boolean) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
     val selected = parentDestination(route)
@@ -121,6 +137,8 @@ private fun TvAppScaffold(navController: NavHostController) {
         NavHost(
             navController = navController,
             startDestination = TvDestination.HOME.route,
+            enterTransition = { if (reducedMotion) EnterTransition.None else androidx.compose.animation.fadeIn() },
+            exitTransition = { if (reducedMotion) ExitTransition.None else androidx.compose.animation.fadeOut() },
             modifier = Modifier.fillMaxSize()
         ) {
             composable(TvDestination.HOME.route) {

@@ -233,12 +233,12 @@ fun SettingsScreen(
         libraryCategory(
             appSettings, hasKidsLock, hiddenTitleCount, isWorking, entry, viewModel, onOpenProfiles,
             onEditKidsLock = { editingKidsLock = true },
-            onExportBackup = { exportBackup.launch("openstream-backup-${fileDate()}.json") },
+            onExportBackup = { exportBackup.launch("haze-backup-${fileDate()}.json") },
             onRestoreBackup = { restoreBackup.launch(arrayOf(LibraryBackup.MIME_TYPE, "text/plain", "application/octet-stream")) },
             onConfirmClearHistory = { confirmClearHistory = true }
         ),
         storageCategory(appSettings, cacheBytes, entry, viewModel),
-        aboutCategory(crashCount, isWorking, entry, viewModel, onOpenUpdates, { showingLicenses = true }, { exportDiagnostics.launch("openstream-diagnostics-${fileDate(withTime = true)}.txt") })
+        aboutCategory(crashCount, isWorking, entry, viewModel, onOpenUpdates, { showingLicenses = true }, { exportDiagnostics.launch("haze-diagnostics-${fileDate(withTime = true)}.txt") })
     )
 
     SettingsLayout(

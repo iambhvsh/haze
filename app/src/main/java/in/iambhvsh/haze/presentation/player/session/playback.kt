@@ -28,6 +28,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Tracks a background source search after the player screen closes before playback starts. */
 data class PendingPlayback(
@@ -173,7 +174,7 @@ class PlaybackHandoff @Inject constructor(
     }
 
     private suspend fun awaitOutcome(key: String): Outcome =
-        withTimeoutOrNull(START_TIMEOUT_MS) {
+        withTimeoutOrNull(START_TIMEOUT_MS.milliseconds) {
             race(
                 { session.isPlaying.first { it }; Outcome.PLAYING },
                 { session.playbackFailures.first { it == key }; Outcome.FAILED },

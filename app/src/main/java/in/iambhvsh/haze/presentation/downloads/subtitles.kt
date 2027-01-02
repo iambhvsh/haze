@@ -74,7 +74,7 @@ internal fun Filters(state: DownloadSubtitlesUiState, onLanguage: (String?) -> U
     val chosen = state.languageFilter
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 4.dp)) {
         item(key = "all") { Pill(stringResource(R.string.dl_all_languages), chosen == null) { onLanguage(null) } }
-        items(if (chosen != null && chosen !in state.languages) listOf(chosen) + state.languages else state.languages, key = { it }) { language ->
+        items(if (chosen != null && chosen !in state.languages) buildList { add(chosen); addAll(state.languages) } else state.languages, key = { it }) { language ->
             Pill(SavedSubtitleRepository.languageName(language), chosen == language) { onLanguage(if (chosen == language) null else language) }
         }
         item(key = "other") {

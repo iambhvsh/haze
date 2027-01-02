@@ -1,6 +1,7 @@
 package `in`.iambhvsh.haze.presentation.settings
 
 import android.content.Context
+import android.util.Log
 import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.lifecycle.ViewModel
@@ -26,6 +27,7 @@ import `in`.iambhvsh.haze.domain.repository.ExtensionRepository
 import `in`.iambhvsh.haze.domain.repository.WatchProgressRepository
 import `in`.iambhvsh.haze.presentation.player.session.PlaybackSession
 import io.github.ivorisnoob.smoothmotion.media3.SmoothMotion
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -119,10 +121,15 @@ class SettingsViewModel @Inject constructor(
         _storageMove.value = 0f
         viewModelScope.launch {
             downloadManager.pauseDownloads()
-            val moved = runCatching {
+            val succeeded = try {
                 downloadStorage.moveTo(volume) { copied, total -> _storageMove.value = if (total > 0) copied.toFloat() / total else 1f }
+                true
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                false
             }
-            if (moved.isSuccess) AppRestart.restart(context)
+            if (succeeded) AppRestart.restart(context)
             else {
                 downloadManager.resumeDownloads()
                 _storageMove.value = null
@@ -157,14 +164,29 @@ class SettingsViewModel @Inject constructor(
         if (_isWorking.value) return
         viewModelScope.launch {
             _isWorking.value = true
-            val message = runCatching { withContext(Dispatchers.IO) { block() } }
-                .getOrElse { fileJobErrorMessage(context, it, failure) }
+            val message = try {
+                withContext(Dispatchers.IO) { block() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                fileJobErrorMessage(context, error, failure)
+            }
             _isWorking.value = false
             _messages.tryEmit(message)
         }
     }
 
-    fun refresh() { viewModelScope.launch { runCatching { extensionRepository.refresh(force = true) } } }
+    fun refresh() {
+        viewModelScope.launch {
+            try {
+                extensionRepository.refresh(force = true)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w("SettingsViewModel", "Failed to refresh extensions: ${error.message}")
+            }
+        }
+    }
     fun setStartScreen(screen: StartScreen) = appSettingsStore.update { it.copy(startScreen = screen) }
     fun setHomeRowShown(key: String, shown: Boolean) = appSettingsStore.update {
         it.copy(hiddenHomeRows = if (shown) it.hiddenHomeRows - key else it.hiddenHomeRows + key)
@@ -215,6 +237,7 @@ class SettingsViewModel @Inject constructor(
     fun setKeepPlayingInBackground(enabled: Boolean) = appSettingsStore.setKeepPlayingInBackground(enabled)
     fun setSmoothMotionEnabled(enabled: Boolean) = appSettingsStore.setSmoothMotionEnabled(enabled)
     fun setSmoothMotionMaxFps(fps: Int) = appSettingsStore.setSmoothMotionMaxFps(fps)
+    fun setTvReduceAnimations(enabled: Boolean) = appSettingsStore.setTvReduceAnimations(enabled)
     suspend fun pictureForLooks(): String? =
         watchProgressRepository.allProgress().first().sortedByDescending { it.updatedAt }.firstNotNullOfOrNull { it.stillPath ?: it.backdropPath }
     fun setVideoGestures(gestures: VideoGestureCustomization) = appSettingsStore.setVideoGestures(gestures)

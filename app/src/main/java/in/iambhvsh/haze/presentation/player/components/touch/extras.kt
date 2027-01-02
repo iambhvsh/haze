@@ -50,6 +50,7 @@ import `in`.iambhvsh.haze.data.remote.model.EpisodeDto
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.player.session.SleepTimer
 import java.util.Date
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import `in`.iambhvsh.haze.presentation.player.components.PagePadding
 import `in`.iambhvsh.haze.presentation.player.components.ScrollingPage
@@ -73,7 +74,7 @@ internal fun SleepPage(model: PlayerSettingsModel, actions: PlayerSettingsAction
     // Keeps "12 minutes left" true while the page is open.
     val tick by produceState(0) {
         while (true) {
-            delay(10_000)
+            delay(10.seconds)
             value++
         }
     }

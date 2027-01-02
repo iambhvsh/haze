@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.carousel.CarouselItemScope
@@ -49,7 +48,6 @@ import `in`.iambhvsh.haze.presentation.components.rememberSharedArtwork
 import `in`.iambhvsh.haze.ui.theme.ExpressiveShapes
 import `in`.iambhvsh.haze.ui.theme.onScrim
 
-@OptIn(ExperimentalMaterial3Api::class)
 private val CarouselItemScope.focus: Float
     get() {
         val info = carouselItemDrawInfo
@@ -103,7 +101,6 @@ internal fun RankedRail(row: String, items: List<AnimeDto>, onOpen: (AnimeDto) -
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LandscapeRail(items: List<AnimeDto>, onOpen: (AnimeDto) -> Unit, onHide: (AnimeDto) -> Unit) {
     val card: @Composable CarouselItemScope.(Int) -> Unit = { index -> LandscapeCard(items[index], onOpen, onHide) }
@@ -128,7 +125,6 @@ internal fun LandscapeRail(items: List<AnimeDto>, onOpen: (AnimeDto) -> Unit, on
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CarouselItemScope.LandscapeCard(anime: AnimeDto, onOpen: (AnimeDto) -> Unit, onHide: (AnimeDto) -> Unit) {
     var menuOpen by remember { mutableStateOf(false) }

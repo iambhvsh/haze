@@ -72,7 +72,6 @@ import `in`.iambhvsh.haze.presentation.components.squish
 
 internal data class TimeShelves(val anime: Boolean, val time: Int, val fitting: List<WatchProgress>, val found: TimedPicks)
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun AnimeChoice(anime: Boolean, onSelect: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {

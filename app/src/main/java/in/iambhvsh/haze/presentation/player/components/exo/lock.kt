@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.ui.theme.ExpressiveShapes
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Hold-to-unlock badge to prevent accidental pocket taps; exposes a TalkBack custom action. */
 @Composable
@@ -73,11 +74,11 @@ internal fun ScreenUnlockBadge(
     // Hold owns the timer so the badge never expires mid-unlock; release restarts the idle timer.
     LaunchedEffect(holding) {
         if (holding) {
-            delay(SCREEN_LOCK_HOLD_MS)
+            delay(SCREEN_LOCK_HOLD_MS.milliseconds)
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             onUnlock()
         } else {
-            delay(UNLOCK_BUTTON_VISIBLE_MS)
+            delay(UNLOCK_BUTTON_VISIBLE_MS.milliseconds)
             onExpire()
         }
     }

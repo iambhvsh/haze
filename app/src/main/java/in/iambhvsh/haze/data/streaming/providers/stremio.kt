@@ -17,7 +17,7 @@ import java.util.Locale
 
 /** Stremio add-on HTTP client. Blocking; call on an I/O dispatcher. */
 internal class StremioAddonClient(
-    private val baseUrl: String,
+    baseUrl: String,
     private val displayName: String,
     private val client: OkHttpClient,
     private val json: Json

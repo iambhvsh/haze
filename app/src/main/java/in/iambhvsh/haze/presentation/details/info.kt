@@ -9,7 +9,6 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +26,6 @@ import `in`.iambhvsh.haze.data.remote.model.AnimeDetailsDto
 import `in`.iambhvsh.haze.presentation.components.LibraryEmptyState
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun InfoList(details: AnimeDetailsDto, isMovie: Boolean) {
     val uriHandler = LocalUriHandler.current
@@ -79,7 +77,6 @@ internal fun InfoList(details: AnimeDetailsDto, isMovie: Boolean) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DetailsError(onRetry: () -> Unit, modifier: Modifier = Modifier) {
     LibraryEmptyState(

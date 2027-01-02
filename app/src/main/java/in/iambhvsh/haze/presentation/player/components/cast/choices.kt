@@ -63,6 +63,7 @@ import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 internal class CastChoice(val label: String, val selected: Boolean, val onPick: () -> Unit)
 
@@ -149,7 +150,7 @@ internal fun SheetTitle(text: String) {
 internal fun LookingForTvs() {
     var takingLong by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        delay(8_000)
+        delay(8.seconds)
         takingLong = true
     }
     val still = ExpressiveMotion.reducedMotion()

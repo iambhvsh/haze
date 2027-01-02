@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import `in`.iambhvsh.haze.ui.theme.ExpressiveShapes
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Renders player sheets as a bottom sheet inline, or an in-window side panel in fullscreen/TV
@@ -72,7 +73,7 @@ fun PlayerPanelHost(
         LaunchedEffect(visible, panelHasFocus, tvControls) {
             if (!tvControls || !visible || panelHasFocus) return@LaunchedEffect
             repeat(20) {
-                delay(50)
+                delay(50.milliseconds)
                 runCatching { panelFocus.requestFocus() }
                 if (panelHasFocus) return@LaunchedEffect
             }

@@ -15,6 +15,7 @@ import `in`.iambhvsh.haze.data.playback.selectedVideoRanges
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 private fun PlaybackException.isIoError(): Boolean =
     errorCode in PlaybackException.ERROR_CODE_IO_UNSPECIFIED until PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED
@@ -94,14 +95,14 @@ internal fun PlaybackSession.attachPlayerListeners(basePlayer: ExoPlayer) {
                 if (!offline) {
                     reconnectAttempts++
                     _connection.value = StreamConnection.RECONNECTING
-                    delay((SessionConstants.RECONNECT_STEP_MS * reconnectAttempts).coerceAtMost(SessionConstants.MAX_RECONNECT_WAIT_MS))
+                    delay((SessionConstants.RECONNECT_STEP_MS * reconnectAttempts).coerceAtMost(SessionConstants.MAX_RECONNECT_WAIT_MS).milliseconds)
                 }
                 if (!streamDataGuard.online.value) {
                     _connection.value = StreamConnection.OFFLINE
                     streamDataGuard.online.first { it }
                     reconnectAttempts = 0
                     _connection.value = StreamConnection.RECONNECTING
-                    delay(SessionConstants.NETWORK_SETTLE_MS)
+                    delay(SessionConstants.NETWORK_SETTLE_MS.milliseconds)
                 }
                 if (basePlayer.playerError != null) basePlayer.prepare()
             }

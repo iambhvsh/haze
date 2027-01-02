@@ -4,6 +4,7 @@ import `in`.iambhvsh.haze.data.streaming.BROWSER_USER_AGENT
 import `in`.iambhvsh.haze.data.streaming.hosters.HosterExtractors
 import `in`.iambhvsh.haze.domain.model.HLS_MIME_TYPE
 import `in`.iambhvsh.haze.domain.model.VideoServer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -48,6 +49,8 @@ internal suspend fun resolveNativeEmbedStreams(
                 }
             } catch (_: UnknownHostException) {
                 NativeLookupResult(isDeadHost = true) to null
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Throwable) {
                 null to null
             }

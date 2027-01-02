@@ -42,7 +42,7 @@ data class DownloadSubtitlesUiState(
     val groupedOnline: List<Pair<String?, List<SubtitleDto>>>
         get() {
             val byLanguage = visibleOnline.groupBy { it.language }
-            return (languages + listOf<String?>(null)).mapNotNull { language ->
+            return buildList<String?> { addAll(languages); add(null) }.mapNotNull { language ->
                 byLanguage[language]?.let { language to it }
             }
         }

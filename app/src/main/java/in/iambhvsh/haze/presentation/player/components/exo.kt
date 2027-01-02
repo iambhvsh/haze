@@ -38,6 +38,7 @@ import `in`.iambhvsh.haze.presentation.player.session.StreamConnection
 import `in`.iambhvsh.haze.presentation.player.session.leftBehind
 import io.github.ivorisnoob.smoothmotion.media3.SmoothMotion
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import `in`.iambhvsh.haze.presentation.player.components.exo.MANUAL_SKIP_MS
 import `in`.iambhvsh.haze.presentation.player.components.exo.MANUAL_SKIP_WINDOW_MS
 import `in`.iambhvsh.haze.presentation.player.components.exo.PlayerEffects
@@ -138,7 +139,7 @@ fun ExoPlayerView(
     val state = rememberPlayerState(exoPlayer, videoUrl, initialPlaybackSpeed, resumedFromMs)
     val loadingForAWhile by produceState(false, state.isBuffering) {
         value = false
-        if (state.isBuffering) { delay(300); value = true }
+        if (state.isBuffering) { delay(300.milliseconds); value = true }
     }
     val showLoading = loadingForAWhile || connection == StreamConnection.RECONNECTING
 
@@ -184,7 +185,7 @@ fun ExoPlayerView(
     )
 
     val fittingSegments = remember(skipSegments, state.totalTime / 10_000) { skipSegments.forDuration(state.totalTime) }
-    val activeSegment = fittingSegments.firstOrNull { state.currentTime >= it.startMs && state.currentTime < it.endMs - 1_000 }
+    val activeSegment = fittingSegments.firstOrNull { state.currentTime in it.startMs until (it.endMs - 1_000) }
     val offerManualSkip = skipSegments.isEmpty() && !state.manualSkipUsed && state.areControlsVisible &&
         state.totalTime > MANUAL_SKIP_MS * 4 && state.currentTime in 5_000L..MANUAL_SKIP_WINDOW_MS
     val skipVisible = showSkipButton && (activeSegment != null || offerManualSkip) && !state.isLocked &&

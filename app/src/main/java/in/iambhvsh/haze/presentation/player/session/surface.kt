@@ -79,7 +79,7 @@ internal fun MiniVideoPreview(
             AndroidView(
                 factory = { context ->
                     // Inflated for its texture_view surface (only settable from XML).
-                    (LayoutInflater.from(context).inflate(R.layout.mini_player_view, null) as PlayerView).apply {
+                    (LayoutInflater.from(context).inflate(R.layout.mini_player_view, null) as? PlayerView ?: error("Expected PlayerView")).apply {
                         layoutParams = FrameLayout.LayoutParams(
                             FrameLayout.LayoutParams.MATCH_PARENT,
                             FrameLayout.LayoutParams.MATCH_PARENT

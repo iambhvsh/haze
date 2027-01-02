@@ -4,7 +4,6 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -78,7 +76,6 @@ internal fun Overview(text: String, modifier: Modifier = Modifier, collapsedLine
 }
 
 /** Genres and the people behind it, each leading somewhere. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TitleLinks(
     details: AnimeDetailsDto,
@@ -106,7 +103,6 @@ internal fun TitleLinks(
 }
 
 /** Back and share, floating over the artwork; a solid bar with the name once it has scrolled away. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DetailsTopBar(title: String, shown: () -> Float, onBack: () -> Unit, onShare: (() -> Unit)?, modifier: Modifier = Modifier) {
     val bar = MaterialTheme.colorScheme.surfaceContainer
@@ -137,7 +133,6 @@ internal fun DetailsTopBar(title: String, shown: () -> Float, onBack: () -> Unit
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun BarButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     FilledTonalIconButton(

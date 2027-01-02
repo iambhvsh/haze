@@ -1,7 +1,6 @@
 package `in`.iambhvsh.haze.di
 
 import android.content.Context
-import `in`.iambhvsh.haze.BuildConfig
 import `in`.iambhvsh.haze.data.cache.CacheBudget
 import `in`.iambhvsh.haze.data.cache.ForceRefreshInterceptor
 import `in`.iambhvsh.haze.data.cache.MetadataCacheHeadersInterceptor
@@ -42,7 +41,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthInterceptor(): Interceptor = Interceptor { chain ->
+    fun provideAuthInterceptor(): Interceptor = { chain ->
         val original = chain.request()
         // haze-cloud injects TMDB_API_KEY and enforces include_adult=false server-side.
         chain.proceed(original)

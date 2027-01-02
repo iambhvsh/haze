@@ -72,6 +72,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun TopRow(at: Int, count: Int, short: Boolean, onSkip: () -> Unit) {
@@ -187,7 +188,7 @@ private fun CastMember(face: StreamFace, index: Int, room: Dp, turn: () -> Float
     val pop = remember { Animatable(if (still) 1f else 0f) }
     LaunchedEffect(Unit) {
         if (still) return@LaunchedEffect
-        delay(200L + index * 90L)
+        delay((200L + index * 90L).milliseconds)
         pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 260f))
     }
     val radius = room * 0.375f

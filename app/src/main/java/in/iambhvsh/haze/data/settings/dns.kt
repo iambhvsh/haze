@@ -47,7 +47,7 @@ class AppDns @Inject constructor(
                 }
                 cache[key] = CachedAnswer(it, now + CACHE_TTL_MS)
             }
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             Dns.SYSTEM.lookup(hostname)
         }
     }

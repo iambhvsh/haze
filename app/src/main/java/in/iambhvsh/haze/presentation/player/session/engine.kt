@@ -25,6 +25,7 @@ import io.github.ivorisnoob.smoothmotion.media3.SmoothMotionConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(UnstableApi::class)
 internal fun PlaybackSession.replacePlayer() {
@@ -64,7 +65,7 @@ internal fun PlaybackSession.replacePlayer() {
     _playerGeneration.value++
 
     scope.launch {
-        delay(SessionConstants.OLD_PLAYER_RELEASE_DELAY_MS)
+        delay(SessionConstants.OLD_PLAYER_RELEASE_DELAY_MS.milliseconds)
         // One SmoothMotion per player, released before its player.
         oldSmoothMotion?.release()
         old.release()

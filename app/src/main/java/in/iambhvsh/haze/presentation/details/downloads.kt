@@ -9,6 +9,7 @@ import `in`.iambhvsh.haze.domain.model.DownloadTarget
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
 import `in`.iambhvsh.haze.domain.model.VideoServer
 import `in`.iambhvsh.haze.domain.repository.SourcePreference
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 internal fun DetailsViewModel.targetFor(details: AnimeDetailsDto, episode: EpisodeDto) = DownloadTarget(
@@ -93,21 +94,22 @@ internal fun DetailsViewModel.startDownloadFromServer(server: VideoServer) {
         )
     }
     viewModelScope.launch {
-        runCatching { downloadRepository.download(server, targetFor(details, first)) }
-            .onSuccess {
-                mutableMessages.tryEmit(
-                    if (rest.isEmpty()) context.getString(R.string.er_download_started)
-                    else context.getString(R.string.dl_batch_queued, episodes.size)
-                )
+        try {
+            downloadRepository.download(server, targetFor(details, first))
+            mutableMessages.tryEmit(
+                if (rest.isEmpty()) context.getString(R.string.er_download_started)
+                else context.getString(R.string.dl_batch_queued, episodes.size)
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            // That link was refused: let the queue find this one a source too.
+            if (rest.isNotEmpty()) {
+                downloadRepository.enqueue(listOf(targetFor(details, first)))
+                mutableMessages.tryEmit(context.getString(R.string.dl_batch_queued, episodes.size))
+            } else {
+                mutableMessages.tryEmit(error.message ?: context.getString(R.string.dl_could_not_start))
             }
-            .onFailure { error ->
-                // That link was refused: let the queue find this one a source too.
-                if (rest.isNotEmpty()) {
-                    downloadRepository.enqueue(listOf(targetFor(details, first)))
-                    mutableMessages.tryEmit(context.getString(R.string.dl_batch_queued, episodes.size))
-                } else {
-                    mutableMessages.tryEmit(error.message ?: context.getString(R.string.dl_could_not_start))
-                }
-            }
+        }
     }
 }

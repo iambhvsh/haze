@@ -168,7 +168,7 @@ class ExtensionIndexParserTest {
             """{"id":"org.subs","name":"Subs","version":"1.0.0","resources":["subtitles"],"types":["movie","series"]}""",
             sourceUrl = "https://subs.example/manifest.json?token=x"
         )
-        val manifest = parser.toManifest(repo.extensions.single(), repoId = "r")!!
+        val manifest = checkNotNull(parser.toManifest(repo.extensions.single(), repoId = "r"))
 
         assertTrue(manifest.isSupported && manifest.installedByDefault)
         assertTrue(manifest.engine.servesSubtitles)
@@ -184,6 +184,6 @@ class ExtensionIndexParserTest {
             sourceUrl = "https://lists.example/manifest.json"
         )
 
-        assertFalse(parser.toManifest(repo.extensions.single(), repoId = "r")!!.isSupported)
+        assertFalse(checkNotNull(parser.toManifest(repo.extensions.single(), repoId = "r")).isSupported)
     }
 }

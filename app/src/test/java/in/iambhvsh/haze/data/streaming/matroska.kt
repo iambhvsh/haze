@@ -25,7 +25,7 @@ class MatroskaCuesTest {
         val data = cue(0, 1, 100) + cue(500, 4, 100) + cue(9_000, 4, 700) +
             cue(10_000, 1, 900) + cue(10_400, 1, 900) + cue(20_000, 1, 1_500)
 
-        val cues = MatroskaEbml.parseCues(data, scale, videoTrack = 1)!!
+        val cues = checkNotNull(MatroskaEbml.parseCues(data, scale, videoTrack = 1))
 
         assertArrayEquals(longArrayOf(0, 10_000_000, 20_000_000), cues.timesUs)
         assertArrayEquals(longArrayOf(100, 900, 1_500), cues.clusterPositions)
@@ -35,8 +35,8 @@ class MatroskaCuesTest {
     fun `every entry is used when the video has none`() {
         val data = cue(0, 2, 100) + cue(5_000, 2, 400)
 
-        assertEquals(2, MatroskaEbml.parseCues(data, scale, videoTrack = 1)!!.timesUs.size)
-        assertEquals(2, MatroskaEbml.parseCues(data, scale, videoTrack = null)!!.timesUs.size)
+        assertEquals(2, checkNotNull(MatroskaEbml.parseCues(data, scale, videoTrack = 1)).timesUs.size)
+        assertEquals(2, checkNotNull(MatroskaEbml.parseCues(data, scale, videoTrack = null)).timesUs.size)
         assertNull(MatroskaEbml.parseCues(ByteArray(0), scale, videoTrack = 1))
     }
 }

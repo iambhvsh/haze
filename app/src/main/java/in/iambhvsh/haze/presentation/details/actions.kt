@@ -58,7 +58,6 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.squish
 
 /** The one thing most people came for, sized to match: it says what will play and how much is left. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun BigPlayButton(isMovie: Boolean, resume: WatchProgress?, onPlay: () -> Unit, modifier: Modifier = Modifier) {
     val haptics = LocalHapticFeedback.current

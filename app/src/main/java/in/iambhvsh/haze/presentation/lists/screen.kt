@@ -1,6 +1,5 @@
 package `in`.iambhvsh.haze.presentation.lists
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -173,7 +172,6 @@ fun CustomListScreen(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ListTitleCard(
     item: CustomListItemEntity,

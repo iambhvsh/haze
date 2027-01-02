@@ -149,9 +149,9 @@ class CastMediaItemConverter(private val context: Context) : MediaItemConverter 
 
     companion object {
         /** Extras key: true for a TV episode (the receiver shows the series title). */
-        const val EXTRA_IS_EPISODE = "openstream.is_episode"
+        const val EXTRA_IS_EPISODE = "haze.is_episode"
         /** Extras key: `fmp4` or `mpeg2_ts` for HLS streams, when known. */
-        const val EXTRA_HLS_VIDEO_FORMAT = "openstream.hls_video_format"
+        const val EXTRA_HLS_VIDEO_FORMAT = "haze.hls_video_format"
 
         private const val KEY_MEDIA_ID = "mediaId"
         private const val KEY_URI = "uri"

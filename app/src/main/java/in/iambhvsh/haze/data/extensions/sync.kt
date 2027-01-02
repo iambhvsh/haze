@@ -36,26 +36,24 @@ internal suspend fun fetchRepoTargets(
     bundled: BundledExtensionCatalog,
     context: Context
 ): List<RepoFetchResult> = targets.map { (repoId, url) ->
-    runCatching { client.fetch(url) }
-        .fold(
-            onSuccess = { fetched ->
-                cache.write(repoId, fetched)
-                val snapshot = if (repoId == BundledExtensionCatalog.OFFICIAL_REPO_ID) {
-                    bundled.reconcile(fetched)
-                } else {
-                    fetched
-                }
-                RepoFetchResult(repoId = repoId, snapshot = snapshot, error = null)
-            },
-            onFailure = { error ->
-                if (error is CancellationException) throw error
-                RepoFetchResult(
-                    repoId = repoId,
-                    snapshot = null,
-                    error = describeRepoFailure(context, error, R.string.st_could_not_reach_repo)
-                )
-            }
+    try {
+        val fetched = client.fetch(url)
+        cache.write(repoId, fetched)
+        val snapshot = if (repoId == BundledExtensionCatalog.OFFICIAL_REPO_ID) {
+            bundled.reconcile(fetched)
+        } else {
+            fetched
+        }
+        RepoFetchResult(repoId = repoId, snapshot = snapshot, error = null)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        RepoFetchResult(
+            repoId = repoId,
+            snapshot = null,
+            error = describeRepoFailure(context, error, R.string.st_could_not_reach_repo)
         )
+    }
 }
 
 internal suspend fun fetchAndStoreCustomRepo(

@@ -10,6 +10,7 @@ import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import `in`.iambhvsh.haze.data.local.entity.DownloadEntity
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import java.io.File
 import java.io.FileOutputStream
@@ -37,7 +38,7 @@ internal suspend fun DownloadStorageExporter.exportSubtitles(
     folder: String,
     baseName: String
 ) {
-    runCatching {
+    try {
         val saved = savedSubtitles.observe(download.mediaType, download.tmdbId, download.season, download.episode).first()
         saved.forEachIndexed { index, subtitle ->
             val source = savedSubtitles.fileFor(download.mediaType, download.tmdbId, download.season, download.episode, subtitle)
@@ -59,7 +60,11 @@ internal suspend fun DownloadStorageExporter.exportSubtitles(
                 throw error
             }
         }
-    }.onFailure { Log.w(DownloadStorageExporter.TAG, "Could not save subtitles for ${download.downloadId}", it) }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Log.w(DownloadStorageExporter.TAG, "Could not save subtitles for ${download.downloadId}", error)
+    }
 }
 
 @OptIn(UnstableApi::class)
@@ -73,7 +78,7 @@ internal fun DownloadStorageExporter.createExportTargetFile(
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
             put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/Openstream/$folder")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/Haze/$folder")
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
@@ -97,7 +102,7 @@ internal fun DownloadStorageExporter.createExportTargetFile(
         )
     }
     @Suppress("DEPRECATION")
-    val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Openstream/$folder")
+    val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Haze/$folder")
     if (!directory.exists() && !directory.mkdirs()) throw IOException("Could not create $directory")
     val file = File(directory, fileName)
     val output = FileOutputStream(file)

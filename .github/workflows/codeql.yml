@@ -99,7 +99,7 @@ jobs:
             schedule)
               # Only ever fires on the default branch of this repo, and the
               # actor on a scheduled run is not a reliable signal anyway.
-              if [ "${REPO}" = "${REPO_OWNER}/OpenStream" ]; then
+              if [ "${REPO}" = "${REPO_OWNER}/haze" ]; then
                 allowed=true
                 reason="scheduled scan"
               else
@@ -182,7 +182,7 @@ jobs:
     # This includes steps like installing compilers or runtimes (`actions/setup-node`
     # or others). This is typically only required for manual builds.
 
-    # OpenStream targets JDK 17 (see build.yml). Without this, the runner's default
+    # Haze targets JDK 17 (see build.yml). Without this, the runner's default
     # JDK is whatever the image ships, and the Gradle build fails on a toolchain
     # mismatch rather than on anything CodeQL found.
     - name: Set up JDK 17

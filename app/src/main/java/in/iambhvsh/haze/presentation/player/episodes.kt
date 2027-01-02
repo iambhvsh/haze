@@ -7,9 +7,11 @@ import `in`.iambhvsh.haze.data.remote.model.AnimeDetailsDto
 import `in`.iambhvsh.haze.data.remote.model.EpisodeDto
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
 import `in`.iambhvsh.haze.domain.model.VideoServer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import java.time.LocalDate
+import kotlin.time.Duration.Companion.seconds
 
 internal suspend fun PlayerViewModel.loadSeasonEpisodes(
     mediaType: String,
@@ -24,19 +26,23 @@ internal suspend fun PlayerViewModel.loadSeasonEpisodes(
     }
     _isLoadingEpisodes.value = true
     var nextTarget: NextEpisodeTarget? = null
-    runCatching { tmdbApi.getSeasonDetails(tmdbId, seasonNumber) }
-        .onSuccess { seasonDetails ->
-            _seasonEpisodes.value = seasonDetails.episodes
-            _currentEpisode.value = seasonDetails.episodes
-                .find { it.episodeNumber == currentEpisodeNumber }
-            _nextEpisodes.value = seasonDetails.episodes
-                .filter { it.episodeNumber > currentEpisodeNumber }
-            nextTarget = findNextEpisode(
-                tmdbId = tmdbId,
-                seasonNumber = seasonNumber,
-                remaining = _nextEpisodes.value
-            )
-        }
+    try {
+        val seasonDetails = tmdbApi.getSeasonDetails(tmdbId, seasonNumber)
+        _seasonEpisodes.value = seasonDetails.episodes
+        _currentEpisode.value = seasonDetails.episodes
+            .find { it.episodeNumber == currentEpisodeNumber }
+        _nextEpisodes.value = seasonDetails.episodes
+            .filter { it.episodeNumber > currentEpisodeNumber }
+        nextTarget = findNextEpisode(
+            tmdbId = tmdbId,
+            seasonNumber = seasonNumber,
+            remaining = _nextEpisodes.value
+        )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Log.w("PlayerViewModel", "Could not load season $seasonNumber episodes for $tmdbId", error)
+    }
     _isLoadingEpisodes.value = false
     val target = nextTarget
     if (target != null) {
@@ -131,7 +137,7 @@ internal suspend fun PlayerViewModel.warmNextEpisodeImpl(
                 return
             }
         }
-        delay(2_000)
+        delay(2.seconds)
     }
 }
 
@@ -144,8 +150,13 @@ internal suspend fun PlayerViewModel.warmUpNext(
         _nextEpisodes.value.take(UP_NEXT_PRELOAD_EPISODES).map { TmdbImages.url("w300", it.stillPath) }
     )
     if (target.season == seasonNumber) return
-    val first = runCatching { tmdbApi.getSeasonDetails(tmdbId, target.season) }
-        .getOrNull()?.episodes?.firstOrNull { it.episodeNumber == target.episode } ?: return
+    val first = try {
+        tmdbApi.getSeasonDetails(tmdbId, target.season)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }?.episodes?.firstOrNull { it.episodeNumber == target.episode } ?: return
     // Guard against a newer episode load replacing _nextEpisode mid-request.
     if (_nextEpisode.value !== target) return
     _nextEpisode.value = target.copy(title = first.name, stillPath = first.stillPath)

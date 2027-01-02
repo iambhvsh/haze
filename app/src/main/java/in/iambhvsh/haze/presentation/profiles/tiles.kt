@@ -45,6 +45,7 @@ import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.domain.model.Profile
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 internal val FaceGap = 16.dp
 
@@ -77,7 +78,7 @@ internal fun FaceTile(
     val still = ExpressiveMotion.reducedMotion()
     val arrive = remember { Animatable(if (still) 1f else 0f) }
     LaunchedEffect(Unit) {
-        delay(order * 70L)
+        delay((order * 70L).milliseconds)
         arrive.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 260f))
     }
     val interaction = remember { MutableInteractionSource() }

@@ -65,7 +65,7 @@ internal fun leftToWatch(item: WatchProgress, others: List<WatchProgress>, facts
 
 /** Null for specials, and for shows whose seasons are numbered in a way that does not add up. */
 private fun ShowFacts.episodesFrom(season: Int, episode: Int): Int? {
-    if (season <= 0 || season > lastSeason) return null
+    if (season !in 1..lastSeason) return null
     if (season == lastSeason) return (lastEpisode - episode + 1).takeIf { it > 0 }
     val here = seasons[season]?.let { it - episode + 1 }?.takeIf { it > 0 } ?: return null
     val between = (season + 1 until lastSeason).sumOf { seasons[it] ?: return null }

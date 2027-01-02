@@ -50,6 +50,7 @@ import `in`.iambhvsh.haze.domain.model.ProfilePicture
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.hypot
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
 /** What the shape that has grown over the picker is for. It always grows out of [from]. */
@@ -102,7 +103,7 @@ internal fun GrowingShape(picture: ProfilePicture, page: Color, from: Rect?, pro
 internal fun Welcome(profile: Profile, from: Rect?, progress: () -> Float, color: Color) {
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        delay(140)
+        delay(140.milliseconds)
         shown = true
     }
     val fade = ExpressiveMotion.finiteEffectsSpec()

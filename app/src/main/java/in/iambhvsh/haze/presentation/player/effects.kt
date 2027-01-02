@@ -53,7 +53,7 @@ internal fun PlayerPipEffect(
                 PipAction.SKIP_INTRO -> {
                     val segments = activeServer?.skipSegments?.takeIf { it.isNotEmpty() } ?: skipSegments
                     val segment = segments.forDuration(player.duration.coerceAtLeast(0L))
-                        .firstOrNull { position >= it.startMs && position < it.endMs - 1_000 }
+                        .firstOrNull { position in it.startMs until (it.endMs - 1_000) }
                     player.seekTo(segment?.endMs ?: (position + MANUAL_SKIP_MS))
                 }
             }

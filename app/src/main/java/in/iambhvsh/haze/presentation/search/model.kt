@@ -38,6 +38,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -126,7 +127,7 @@ class SearchViewModel @Inject constructor(
             return
         }
         searchJob = viewModelScope.launch {
-            delay(TYPING_DEBOUNCE_MS)
+            delay(TYPING_DEBOUNCE_MS.milliseconds)
             loadPage(1)
         }
     }

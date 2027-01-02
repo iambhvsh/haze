@@ -38,6 +38,7 @@ import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.remote.model.VideoDto
 import `in`.iambhvsh.haze.ui.theme.onScrim
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 private enum class TrailerState { LOADING, READY, FAILED }
 
@@ -53,7 +54,7 @@ fun TrailerPlayerDialog(video: VideoDto, onDismiss: () -> Unit) {
         mutableStateOf(if (YOUTUBE_KEY.matches(video.key)) TrailerState.LOADING else TrailerState.FAILED)
     }
     LaunchedEffect(video.key) {
-        delay(LOAD_TIMEOUT_MS)
+        delay(LOAD_TIMEOUT_MS.milliseconds)
         if (state == TrailerState.LOADING) state = TrailerState.FAILED
     }
     val openOnYouTube = {

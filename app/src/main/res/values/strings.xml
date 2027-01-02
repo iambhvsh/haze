@@ -1054,7 +1054,9 @@
     <string name="st_smooth_motion_status">Status: %1$s</string>
     <string name="st_smooth_motion_max_fps">How smooth</string>
     <string name="st_smooth_motion_max_fps_hint">Higher looks smoother and uses more battery.</string>
-    <string name="st_smooth_motion_fps_val">Up to %1$d frames a second</string>
+    <string name="st_smooth_motion_fps_val">%1$d FPS</string>
+    <string name="tv_st_reduce_animations">Reduce animations</string>
+    <string name="tv_st_reduce_animations_hint">Use simpler transitions and lighter images for smoother navigation on older TVs</string>
     <string name="st_smooth_motion_unsupported">Not supported on this device\'s GPU (requires OpenGL ES 3.2).</string>
     <!-- Local media and Storage export -->
     <string name="dl_tab_downloads">Downloads</string>
@@ -1308,7 +1310,7 @@
     <string name="st_auto_delete_week">After a week</string>
     <string name="st_check_updates_hint">You have version %1$s</string>
     <string name="st_report_problem">Tell us about a problem</string>
-    <string name="st_report_problem_hint">Ask in the Haze Telegram chat</string>
+    <string name="st_report_problem_hint">Report an issue on GitHub</string>
     <string name="st_licenses">Open-source licences</string>
     <string name="st_licenses_hint">The projects Haze is built with</string>
     <string name="st_license_app">Haze is open source under the MIT License. Tap a project to read about it and its licence.</string>

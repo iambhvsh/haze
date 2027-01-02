@@ -35,27 +35,40 @@ import `in`.iambhvsh.haze.data.remote.model.listKey
 import `in`.iambhvsh.haze.domain.model.WatchProgress
 import `in`.iambhvsh.haze.presentation.home.HomeRail
 
-internal fun HomeFocus?.backdropUrl(): String? = when (this) {
-    is HomeFocus.Title -> (item.backdropPath ?: item.posterPath)?.let { "$TV_BACKDROP_BASE$it" }
-    is HomeFocus.Resume -> (progress.backdropPath ?: progress.stillPath)?.let { "$TV_BACKDROP_BASE$it" }
-    null -> null
+internal fun HomeFocus?.backdropUrl(lowPerf: Boolean = false): String? {
+    val base = if (lowPerf) TV_BACKDROP_LOW_BASE else TV_BACKDROP_BASE
+    return when (this) {
+        is HomeFocus.Title -> (item.backdropPath ?: item.posterPath)?.let { "$base$it" }
+        is HomeFocus.Resume -> (progress.backdropPath ?: progress.stillPath)?.let { "$base$it" }
+        null -> null
+    }
 }
 
 @Composable
 internal fun InfoPanel(shown: HomeFocus?) {
-    AnimatedContent(
-        targetState = shown,
-        transitionSpec = { fadeIn() togetherWith fadeOut() },
-        contentKey = {
-            when (it) {
-                is HomeFocus.Title -> "t${it.item.id}"
-                is HomeFocus.Resume -> "r${it.progress.tmdbId}"
-                null -> "none"
-            }
-        },
-        label = "info"
-    ) { target ->
-        Column(Modifier.width(460.dp)) {
+    if (LocalTvReducedMotion.current) {
+        InfoPanelContent(shown)
+    } else {
+        AnimatedContent(
+            targetState = shown,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            contentKey = {
+                when (it) {
+                    is HomeFocus.Title -> "t${it.item.id}"
+                    is HomeFocus.Resume -> "r${it.progress.tmdbId}"
+                    null -> "none"
+                }
+            },
+            label = "info"
+        ) { target ->
+            InfoPanelContent(target)
+        }
+    }
+}
+
+@Composable
+private fun InfoPanelContent(target: HomeFocus?) {
+    Column(Modifier.width(460.dp)) {
             when (target) {
                 is HomeFocus.Title -> {
                     val item = target.item
@@ -101,8 +114,7 @@ internal fun InfoPanel(shown: HomeFocus?) {
                         )
                     )
                 }
-                null -> Unit
-            }
+            null -> Unit
         }
     }
 }

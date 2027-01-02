@@ -77,7 +77,7 @@ internal fun PlayerViewModel.buildMemberOf(): StateFlow<Set<Long>> = _title
 
 internal fun PlayerViewModel.buildRemoteSubtitles(): StateFlow<List<SubtitleDto>> =
     combine(_savedSubtitles, _onlineSubtitles) { (saved, savedFrom), online ->
-        saved + online.filterNot { it.id in savedFrom }
+        buildList { addAll(saved); addAll(online.filterNot { it.id in savedFrom }) }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
 @OptIn(ExperimentalCoroutinesApi::class)

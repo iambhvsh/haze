@@ -41,6 +41,7 @@ import `in`.iambhvsh.haze.domain.model.WatchProgress
 import `in`.iambhvsh.haze.presentation.home.HomeUiState
 import `in`.iambhvsh.haze.presentation.home.HomeViewModel
 import kotlinx.coroutines.flow.debounce
+import kotlin.time.Duration.Companion.milliseconds
 
 internal sealed interface HomeFocus {
     data class Title(val item: AnimeDto) : HomeFocus
@@ -65,11 +66,14 @@ fun TvHomeScreen(
         is HomeUiState.Error -> TvErrorState(onRetry = viewModel::refresh)
         is HomeUiState.Success -> {
             val featured = remember(state.hero) { state.hero.firstOrNull { it.backdropPath != null } }
+            val reducedMotion = LocalTvReducedMotion.current
+            val lowPerf = LocalTvLowPerf.current
             var focus by remember { mutableStateOf<HomeFocus?>(null) }
             // Moving quickly along a row should not flash every backdrop on the way.
-            val shown by produceState<HomeFocus?>(featured?.let { HomeFocus.Title(it) }, featured) {
+            val debounceMs = if (lowPerf) 280L else 180L
+            val shown by produceState<HomeFocus?>(featured?.let { HomeFocus.Title(it) }, featured, debounceMs) {
                 snapshotFlow { focus ?: featured?.let { HomeFocus.Title(it) } }
-                    .debounce(180)
+                    .debounce(debounceMs.milliseconds)
                     .collect { value = it }
             }
             val featuredProgress = featured?.let { hero -> continueWatching.firstOrNull { it.tmdbId == hero.id } }
@@ -80,7 +84,7 @@ fun TvHomeScreen(
             BoxWithConstraints(modifier.fillMaxSize()) {
                 val panelHeight = maxHeight * 0.5f
                 TvBackdrop(
-                    url = shown.backdropUrl(),
+                    url = shown.backdropUrl(lowPerf = lowPerf),
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight(0.78f)
@@ -100,7 +104,11 @@ fun TvHomeScreen(
                             InfoPanel(shown)
                             if (featured != null) {
                                 // Keep hidden buttons focusable so Up from the first row restores them.
-                                val buttonsAlpha by animateFloatAsState(if (focus == null) 1f else 0f, label = "buttons")
+                                val buttonsAlpha = if (reducedMotion) {
+                                    if (focus == null) 1f else 0f
+                                } else {
+                                    animateFloatAsState(if (focus == null) 1f else 0f, label = "buttons").value
+                                }
                                 Spacer(Modifier.height(16.dp))
                                 FeaturedButtons(
                                     progress = featuredProgress,

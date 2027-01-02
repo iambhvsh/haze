@@ -125,7 +125,6 @@ internal fun ComingUpCard(title: String, detail: String, showBell: Boolean, bell
 }
 
 /** Thumbs up or down. Likes are what "You might love these" on Home is made from, so it says so. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun RatingCard(rating: Int?, onRate: (Int) -> Unit, modifier: Modifier = Modifier) {
     val liked = rating == TitleRatingEntity.LIKE

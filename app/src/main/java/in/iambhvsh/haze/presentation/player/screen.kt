@@ -113,11 +113,17 @@ fun PlayerScreen(
         }
     }
 
-    var isFullscreen by rememberSaveable { mutableStateOf(false) }
-    var isRotationLocked by rememberSaveable { mutableStateOf(false) }
+    val carried = remember { PlayerFullscreenMemory.consume() }
+    var isFullscreen by rememberSaveable { mutableStateOf(carried.first) }
+    var isRotationLocked by rememberSaveable { mutableStateOf(carried.second) }
     val isInPictureInPicture = rememberIsInPictureInPicture()
     val isImmersive = isFullscreen || isInPictureInPicture || tvControls
     var isVideoPlaying by remember { mutableStateOf(false) }
+
+    val navigateToEpisode: (Int, Int) -> Unit = { newSeason, newEpisode ->
+        PlayerFullscreenMemory.saveForNextEpisode(isFullscreen, isRotationLocked)
+        onEpisodeClick(newSeason, newEpisode)
+    }
 
     PlayerPipEffect(
         enabled = videoUrl != null && !isCasting,
@@ -129,7 +135,7 @@ fun PlayerScreen(
         activeServer = activeServer,
         skipSegments = skipSegments,
         viewModel = viewModel,
-        onEpisodeClick = onEpisodeClick
+        onEpisodeClick = navigateToEpisode
     )
 
     PlayerLoadEffect(
@@ -203,7 +209,7 @@ fun PlayerScreen(
             episodeProgress = episodeProgress, nextEpisode = nextEpisode, currentDownload = currentDownload,
             activeServer = activeServer, serversState = serversState, isSaved = isSaved, saveLists = saveLists,
             memberOf = memberOf, castStatus = castStatus, snackbarHostState = snackbarHostState,
-            sourceActions = sourceActions, viewModel = viewModel, onEpisodeClick = onEpisodeClick,
+            sourceActions = sourceActions, viewModel = viewModel, onEpisodeClick = navigateToEpisode,
             onOpenDetails = onOpenDetails, onOpenTitle = onOpenTitle,
             onShowListSheet = { showListSheet = it }, onShowCastSheet = { showCastSheet = it },
             onShowServerPicker = { showServerPicker = it }, onShowUpNext = { showUpNext = it }
@@ -226,8 +232,8 @@ fun PlayerScreen(
                 castError = castError, castLoading = castLoading, castSubtitles = castSubtitles,
                 castStreamOptions = castStreamOptions, sourceActions = sourceActions, viewModel = viewModel,
                 enterFullscreen = enterFullscreen, exitFullscreen = exitFullscreen, toggleRotationLock = toggleRotationLock,
-                onBackClick = onBackClick, onEpisodeClick = onEpisodeClick,
-                onNextClick = nextEpisode?.let { target -> { onEpisodeClick(target.season, target.episode) } },
+                onBackClick = onBackClick, onEpisodeClick = navigateToEpisode,
+                onNextClick = nextEpisode?.let { target -> { navigateToEpisode(target.season, target.episode) } },
                 onShowServerPicker = { showServerPicker = true }, onShowCastSheet = { showCastSheet = true },
                 onShowUpNext = { showUpNext = it }, onPositionChanged = { resumePositionMs = it },
                 onPlaybackSpeedChanged = { sessionPlaybackSpeed = it }, onIsPlayingChanged = { isVideoPlaying = it },

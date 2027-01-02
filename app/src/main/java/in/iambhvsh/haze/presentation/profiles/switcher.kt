@@ -43,6 +43,7 @@ import `in`.iambhvsh.haze.ui.theme.ExpressiveShapes
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun KidsLabel() {
@@ -100,7 +101,7 @@ fun ProfileSwitchButton(
                             holding = true
                             var job: Job? = null
                             job = scope.launch {
-                                delay(KIDS_HOLD_MS)
+                                delay(KIDS_HOLD_MS.milliseconds)
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                 holding = false
                                 onSwitch()

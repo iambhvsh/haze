@@ -10,6 +10,7 @@ import `in`.iambhvsh.haze.data.remote.model.AnimeDto
 import `in`.iambhvsh.haze.data.remote.model.PersonDto
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -41,11 +42,14 @@ class PersonViewModel @Inject constructor(
     fun load() {
         viewModelScope.launch {
             _uiState.value = PersonUiState.Loading
-            _uiState.value = runCatching { tmdbApi.getPerson(personId) }
-                .fold(
-                    onSuccess = { person -> PersonUiState.Success(person, person.filmography()) },
-                    onFailure = { PersonUiState.Error(it.message ?: context.getString(R.string.details_could_not_load_person)) }
-                )
+            _uiState.value = try {
+                val person = tmdbApi.getPerson(personId)
+                PersonUiState.Success(person, person.filmography())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                PersonUiState.Error(error.message ?: context.getString(R.string.details_could_not_load_person))
+            }
         }
     }
 }

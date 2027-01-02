@@ -1,6 +1,5 @@
 package `in`.iambhvsh.haze.presentation.details
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -134,7 +133,7 @@ internal fun EpisodeWords(episode: EpisodeDto, progress: WatchProgress?, release
 }
 
 /** Download state for one episode: start, progress, or done. Failed downloads can be retried here. */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun EpisodeDownloadAction(download: DownloadEntity?, onDownload: () -> Unit, onDownloadLongPress: () -> Unit) {
     val downloadingDescription = stringResource(R.string.cd_downloading_percent, download?.progress ?: 0)

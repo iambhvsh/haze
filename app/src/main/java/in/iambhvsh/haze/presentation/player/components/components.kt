@@ -46,6 +46,7 @@ import `in`.iambhvsh.haze.presentation.player.session.CastStreamOptions
 import `in`.iambhvsh.haze.presentation.player.session.CastSubtitleOption
 import `in`.iambhvsh.haze.presentation.player.session.CastSubtitles
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import `in`.iambhvsh.haze.presentation.player.components.cast.CastProblem
 import `in`.iambhvsh.haze.presentation.player.components.cast.CastRemoteSheets
 import `in`.iambhvsh.haze.presentation.player.components.cast.LittleTv
@@ -120,7 +121,7 @@ fun CastPlaybackView(
         while (true) {
             if (!scrubbing) position = castPlayer.currentPosition.coerceAtLeast(0L)
             duration = castPlayer.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: 0L
-            delay(500)
+            delay(500.milliseconds)
         }
     }
 

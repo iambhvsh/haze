@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 /** A title and its length: the film's, or one episode's. Null until that has been looked up. */
 data class TimedPick(val item: AnimeDto, val minutes: Int?) {
@@ -120,7 +121,7 @@ class TimeToSpareViewModel @Inject constructor(
 
         show()
         // The dial passes many values on its way to the one meant.
-        if (sameKind) delay(SETTLE_MS)
+        if (sameKind) delay(SETTLE_MS.milliseconds)
         // Seen films, and shows already begun, which have their own place on the screen.
         val known = progress.allProgress().first().mapTo(HashSet()) { "${it.mediaType}:${it.tmdbId}" }
         val skipped = hidden.hiddenKeys.first()

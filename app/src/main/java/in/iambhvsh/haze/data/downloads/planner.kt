@@ -3,7 +3,6 @@
 package `in`.iambhvsh.haze.data.downloads
 
 import android.net.Uri
-import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
@@ -47,7 +46,6 @@ internal sealed interface ExportPlan {
 }
 
 /** The download cache first; anything missing is fetched with the download's own headers. */
-@OptIn(UnstableApi::class)
 internal fun DownloadStorageExporter.exportDataSourceFor(download: DownloadEntity): DataSource {
     val headers = download.requestHeadersJson
         ?.let { runCatching { json.decodeFromString<Map<String, String>>(it) }.getOrNull() }
@@ -68,7 +66,6 @@ internal fun DownloadStorageExporter.exportDataSourceFor(download: DownloadEntit
     return ImagePrefixStrippingDataSource(cached)
 }
 
-@OptIn(UnstableApi::class)
 internal fun DownloadStorageExporter.planExport(download: DownloadEntity, dataSource: DataSource): ExportPlan {
     val playlist = readPlaylistOrNull(dataSource, download.uri)
         ?: return progressivePlan(download.uri)
@@ -76,7 +73,6 @@ internal fun DownloadStorageExporter.planExport(download: DownloadEntity, dataSo
 }
 
 /** The playlist text when [url] is an HLS playlist, or null for a plain video file. */
-@OptIn(UnstableApi::class)
 private fun DownloadStorageExporter.readPlaylistOrNull(dataSource: DataSource, url: String): String? {
     val output = ByteArrayOutputStream()
     try {
@@ -104,7 +100,6 @@ private fun DownloadStorageExporter.readPlaylistOrNull(dataSource: DataSource, u
     return output.toString(Charsets.UTF_8.name()).takeIf { it.startsWith("#EXTM3U") }
 }
 
-@OptIn(UnstableApi::class)
 private fun DownloadStorageExporter.segmentsPlan(
     dataSource: DataSource,
     playlistUrl: String,
@@ -194,7 +189,6 @@ private fun progressivePlan(url: String): ExportPlan.Progressive {
     return ExportPlan.Progressive(extension, VIDEO_MIME_TYPES.getValue(extension))
 }
 
-@OptIn(UnstableApi::class)
 internal suspend fun copyProgressive(
     download: DownloadEntity,
     dataSource: DataSource,
@@ -210,7 +204,6 @@ internal suspend fun copyProgressive(
     onProgress(100)
 }
 
-@OptIn(UnstableApi::class)
 internal suspend fun copySegments(
     plan: ExportPlan.Segments,
     dataSource: DataSource,
@@ -224,7 +217,6 @@ internal suspend fun copySegments(
     }
 }
 
-@OptIn(UnstableApi::class)
 private suspend fun copyData(dataSource: DataSource, spec: DataSpec, output: OutputStream, onRead: (Int) -> Unit) {
     val buffer = ByteArray(EXPORT_BUFFER_SIZE)
     try {

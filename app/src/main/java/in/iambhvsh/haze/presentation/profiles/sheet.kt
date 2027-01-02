@@ -132,7 +132,7 @@ internal fun PinSheet(
 @Composable
 private fun ForgotPin(profile: Profile, onVerified: () -> Unit, onNewProfile: (() -> Unit)?) {
     val context = LocalContext.current
-    val keyguard = remember { context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager }
+    val keyguard = remember { context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager ?: error("KeyguardManager unavailable") }
     var hasScreenLock by remember { mutableStateOf(keyguard.isDeviceSecure) }
     // They may be coming back from setting one up.
     LifecycleResumeEffect(keyguard) {

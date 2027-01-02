@@ -29,8 +29,8 @@ import `in`.iambhvsh.haze.presentation.settings.components.AppRow
 import `in`.iambhvsh.haze.presentation.settings.components.SpacePart
 import `in`.iambhvsh.haze.presentation.settings.components.SpaceRow
 
-/** The Haze community, where problems are reported and answered. */
-private const val COMMUNITY_URL = "https://t.me/ivorisnoob_chat"
+/** GitHub issues page, where problems are reported and tracked. */
+private const val COMMUNITY_URL = "https://github.com/iambhvsh/haze/issues"
 
 @Composable
 internal fun storageCategory(
@@ -127,7 +127,7 @@ internal fun aboutCategory(
                         icon = Icons.Default.Forum,
                         title = stringResource(R.string.st_report_problem),
                         summary = stringResource(R.string.st_report_problem_hint),
-                        terms = listOf("Telegram", "bug", "help"),
+                        terms = listOf("GitHub", "issue", "bug", "help"),
                         onClick = { runCatching { uriHandler.openUri(COMMUNITY_URL) } }
                     ),
                     entry.navigation(

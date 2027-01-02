@@ -57,7 +57,7 @@ class DetailsViewModel @Inject constructor(
     internal val settings: AppSettingsStore,
     internal val artworkPrefetcher: ArtworkPrefetcher,
     private val playbackSession: PlaybackSession,
-    private val titleArtRepository: TitleArtRepository,
+    titleArtRepository: TitleArtRepository,
     @ApplicationContext internal val context: Context,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {

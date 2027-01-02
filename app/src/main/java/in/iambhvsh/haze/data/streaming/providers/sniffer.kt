@@ -46,8 +46,8 @@ private val EMPTY_BLOCKED_RESPONSE =
 private val INJECTION_SCRIPT =
     """
     (function() {
-        if (window.__openStreamSnifferInstalled) return;
-        window.__openStreamSnifferInstalled = true;
+        if (window.__hazeSnifferInstalled) return;
+        window.__hazeSnifferInstalled = true;
         const report = function(text) {
             try { window.$SNIFFER_BRIDGE_NAME.onMetadataFound(text); } catch (_) {}
         };
@@ -109,6 +109,9 @@ internal fun buildSnifferWebView(
     settings.allowContentAccess = false
     settings.setGeolocationEnabled(false)
     settings.cacheMode = WebSettings.LOAD_NO_CACHE
+    // Off-screen sniffer never displays images; skipping them cuts RAM and load time on TVs.
+    settings.loadsImagesAutomatically = false
+    settings.blockNetworkImage = true
     settings.userAgentString = BROWSER_USER_AGENT
     // Popup ads call window.open; without multi-window support those calls go nowhere.
     settings.setSupportMultipleWindows(false)

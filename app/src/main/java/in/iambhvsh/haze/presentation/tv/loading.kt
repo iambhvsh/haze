@@ -56,7 +56,6 @@ sealed interface TvPlayerLoadingStatus {
  * in the lower left like Details, and the search progress under it. When the search needs the
  * viewer (nothing found, or a source to pick) the one button that helps takes focus.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TvPlayerLoading(
     showName: String?,

@@ -107,7 +107,7 @@ class ExtensionIndexParser @Inject constructor() {
         value.toLongOrNull()?.let { return if (it > 0) it else 0L }
         return try {
             LocalDate.parse(value.take(10)).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-        } catch (error: DateTimeParseException) {
+        } catch (_: DateTimeParseException) {
             0L
         }
     }

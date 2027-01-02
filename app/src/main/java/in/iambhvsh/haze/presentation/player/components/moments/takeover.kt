@@ -54,6 +54,7 @@ import `in`.iambhvsh.haze.data.images.TmdbImages
 import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.player.NextEpisodeTarget
 import kotlin.math.ceil
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 
 private const val COUNTDOWN_MS = 8_000
@@ -72,7 +73,7 @@ internal fun UpNextTakeover(target: NextEpisodeTarget, sameSeason: Boolean, fall
         if (still) {
             // Same eight seconds, one step a second instead of a sweep.
             repeat(COUNTDOWN_MS / 1_000) {
-                delay(1_000)
+                delay(1.seconds)
                 elapsed.snapTo((it + 1) * 1_000f / COUNTDOWN_MS)
             }
         } else {

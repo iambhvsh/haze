@@ -21,6 +21,8 @@ import io.github.ivorisnoob.smoothmotion.media3.SmoothMotion
 import kotlinx.coroutines.delay
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 internal fun PlayerEffects(
@@ -71,10 +73,10 @@ internal fun PlayerEffects(
     val stalled = state.isBuffering && connection == StreamConnection.FINE
     LaunchedEffect(videoUrl, stalled, state.selectedQuality) {
         if (stalled) {
-            delay(SLOW_CONNECTION_MS)
+            delay(SLOW_CONNECTION_MS.milliseconds)
             if (exoPlayer.playWhenReady) state.offerLighter = true
         } else if (state.offerLighter) {
-            delay(LIGHTER_OFFER_LINGER_MS)
+            delay(LIGHTER_OFFER_LINGER_MS.milliseconds)
             state.offerLighter = false
         }
     }
@@ -82,7 +84,7 @@ internal fun PlayerEffects(
     LaunchedEffect(state.playPauseFeedback) {
         if (state.playPauseFeedback > 0) {
             state.showPlayPauseFeedback = true
-            delay(600)
+            delay(600.milliseconds)
             state.showPlayPauseFeedback = false
         }
     }
@@ -104,7 +106,7 @@ internal fun PlayerEffects(
 
     LaunchedEffect(state.lockedPillSequence) {
         if (state.lockedPillSequence > 0) {
-            delay(SCREEN_LOCK_PILL_MS)
+            delay(SCREEN_LOCK_PILL_MS.milliseconds)
             state.showLockedPill = false
         }
     }
@@ -114,14 +116,14 @@ internal fun PlayerEffects(
     }
     LaunchedEffect(state.showResumeChip, state.isPlaying, state.isBuffering) {
         if (state.showResumeChip && state.isPlaying && !state.isBuffering) {
-            delay(RESUME_CHIP_VISIBLE_MS)
+            delay(RESUME_CHIP_VISIBLE_MS.milliseconds)
             state.showResumeChip = false
         }
     }
 
     LaunchedEffect(state.scaleFeedbackSequence) {
         if (state.scaleFeedbackSequence > 0) {
-            delay(900)
+            delay(900.milliseconds)
             state.showScaleFeedback = false
         }
     }
@@ -129,14 +131,14 @@ internal fun PlayerEffects(
     val currentGestures by rememberUpdatedState(videoGestures)
     LaunchedEffect(state.boostPending, longPressTimeoutMs) {
         if (state.boostPending) {
-            delay((SPEED_BOOST_HOLD_MS - longPressTimeoutMs).coerceAtLeast(0L))
+            delay((SPEED_BOOST_HOLD_MS - longPressTimeoutMs).coerceAtLeast(0L).milliseconds)
             if (state.boostPending) state.startSpeedBoost(exoPlayer, currentGestures, haptics)
         }
     }
 
     LaunchedEffect(state.seekFeedbackSequence) {
         if (state.seekFeedbackSequence > 0) {
-            delay(1_000)
+            delay(1.seconds)
             state.seekFeedbackDirection = 0
         }
     }
@@ -194,20 +196,20 @@ internal fun PlayerEffects(
             if (exoPlayer.isPlaying || !exoPlayer.playWhenReady || exoPlayer.playbackState == Player.STATE_IDLE || exoPlayer.playbackState == Player.STATE_ENDED) {
                 if (state.isBuffering) state.isBuffering = false
             }
-            delay(200)
+            delay(200.milliseconds)
         }
     }
 
     LaunchedEffect(state.areControlsVisible, state.isPlaying, videoGestures.controlsHideSeconds, state.controlsInteraction, state.chromeInteraction) {
         if (state.areControlsVisible && state.isPlaying && !state.chromeInteraction) {
-            delay(if (dpadControls) 6000 else videoGestures.controlsHideSeconds * 1_000L)
+            delay(if (dpadControls) 6.seconds else videoGestures.controlsHideSeconds.seconds)
             state.areControlsVisible = false
         }
     }
 
     LaunchedEffect(state.gestureOverlayTimeout) {
         if (state.gestureOverlayTimeout > 0) {
-            delay(2000)
+            delay(2.seconds)
             state.showBrightnessOverlay = false
             state.showVolumeOverlay = false
             state.gestureOverlayTimeout = 0

@@ -110,9 +110,13 @@ internal suspend fun DownloadRepositoryImpl.startDownload(server: VideoServer, t
     // The stream's own subtitles, so Downloads can offer them for saving later, and the ones in
     // the languages chosen in Settings saved right away.
     val streamSubtitles = SavedSubtitleRepository.streamCandidates(server.providerName, server.subtitles, server.headers)
-    runCatching {
+    try {
         savedSubtitles.rememberStreamSubtitles(target.mediaType, target.tmdbId, target.season, target.episode, streamSubtitles)
-    }.onFailure { Log.w(DownloadRepositoryImpl.TAG, "Could not record stream subtitles for ${target.id}", it) }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Log.w(DownloadRepositoryImpl.TAG, "Could not record stream subtitles for ${target.id}", error)
+    }
     subtitleSaver.saveFor(target, streamSubtitles)
     withContext(Dispatchers.Main) {
         // Replace any older copy so segments from two different links never mix.

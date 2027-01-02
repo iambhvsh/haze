@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -31,7 +30,6 @@ import `in`.iambhvsh.haze.presentation.components.LibraryHeader
 import `in`.iambhvsh.haze.presentation.components.ListSkeleton
 import `in`.iambhvsh.haze.presentation.components.bottomContentPadding
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalendarScreen(
     onBackClick: () -> Unit,
@@ -49,12 +47,12 @@ fun CalendarScreen(
     LaunchedEffect(state.selectedDay) {
         val day = state.selectedDay ?: return@LaunchedEffect
         var index = leadingItems
-        for (section in sections) {
-            if (section.day == day) {
+        for ((sectionDay, sectionItems) in sections) {
+            if (sectionDay == day) {
                 listState.animateScrollToItem(index)
                 break
             }
-            index += section.items.size + 1
+            index += sectionItems.size + 1
         }
     }
 

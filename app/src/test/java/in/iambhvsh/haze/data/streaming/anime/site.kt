@@ -98,7 +98,7 @@ class AnimeSiteParsingTest {
 
     @Test
     fun `extractSettlarToken and parseSettlarEmbedSession handle extensionless media urls`() {
-        val (origin, token) = extractSettlarToken("https://embed.settlar.io/embed/v1?t=2.abcDEF_123")!!
+        val (origin, token) = checkNotNull(extractSettlarToken("https://embed.settlar.io/embed/v1?t=2.abcDEF_123"))
         assertEquals("https://embed.settlar.io", origin)
         assertEquals("2.abcDEF_123", token)
         assertEquals(null, extractSettlarToken("http://embed.settlar.io/embed/v1?t=2.abc"))
@@ -114,7 +114,7 @@ class AnimeSiteParsingTest {
               ]
             }
         """.trimIndent()
-        val parsed = parseSettlarEmbedSession(payloadJson)!!
+        val parsed = checkNotNull(parseSettlarEmbedSession(payloadJson))
         assertEquals("https://media.settlar.io/v1/object/v2.token.sig", parsed.source)
         assertEquals("hls", parsed.kind)
         assertEquals(2, parsed.subtitles.size)

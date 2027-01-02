@@ -23,6 +23,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -32,6 +33,8 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 
 @Composable
 private fun tvCardBorder() = CardDefaults.border(
@@ -52,6 +55,9 @@ fun TvPosterCard(
     /** Holding OK: the card's secondary action, such as delete. */
     onLongClick: (() -> Unit)? = null
 ) {
+    val reducedMotion = LocalTvReducedMotion.current
+    val lowPerf = LocalTvLowPerf.current
+    val context = LocalContext.current
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -60,14 +66,17 @@ fun TvPosterCard(
             .onFocusChanged { if (it.isFocused) onFocused() }
             .semantics { contentDescription = title },
         shape = CardDefaults.shape(TvLayout.CardShape),
-        scale = CardDefaults.scale(focusedScale = 1.1f),
+        scale = CardDefaults.scale(focusedScale = if (reducedMotion) 1f else 1.1f),
         border = tvCardBorder(),
         colors = CardDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
         Box(Modifier.fillMaxSize()) {
             if (posterPath != null) {
                 AsyncImage(
-                    model = "$TV_POSTER_BASE$posterPath",
+                    model = ImageRequest.Builder(context)
+                        .data("$TV_POSTER_BASE$posterPath")
+                        .crossfade(!lowPerf)
+                        .build(),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
@@ -102,6 +111,9 @@ fun TvLandscapeCard(
     onLongClick: (() -> Unit)? = null
 ) {
     val label = listOfNotNull(title, subtitle).joinToString(", ")
+    val reducedMotion = LocalTvReducedMotion.current
+    val lowPerf = LocalTvLowPerf.current
+    val context = LocalContext.current
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -110,14 +122,17 @@ fun TvLandscapeCard(
             .onFocusChanged { if (it.isFocused) onFocused() }
             .semantics { contentDescription = label },
         shape = CardDefaults.shape(TvLayout.CardShape),
-        scale = CardDefaults.scale(focusedScale = 1.08f),
+        scale = CardDefaults.scale(focusedScale = if (reducedMotion) 1f else 1.08f),
         border = tvCardBorder(),
         colors = CardDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
         Box(Modifier.fillMaxSize()) {
             if (imageUrl != null) {
                 AsyncImage(
-                    model = imageUrl,
+                    model = ImageRequest.Builder(context)
+                        .data(imageUrl)
+                        .crossfade(!lowPerf)
+                        .build(),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()

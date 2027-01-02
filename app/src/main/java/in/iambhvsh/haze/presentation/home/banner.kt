@@ -38,7 +38,11 @@ internal fun HeroFacts(item: AnimeDto, modifier: Modifier = Modifier) {
     val genres = item.genreIds.orEmpty().filter { it != 16 }.take(2).mapNotNull { genreName(it) }
     val year = item.date.take(4).takeIf { it.length == 4 }
     Text(
-        text = (listOf(kind) + genres + listOfNotNull(year)).joinToString("  ·  "),
+        text = buildList {
+            add(kind)
+            addAll(genres)
+            year?.let(::add)
+        }.joinToString("  ·  "),
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.SemiBold,
         color = onArtwork.copy(alpha = 0.88f),

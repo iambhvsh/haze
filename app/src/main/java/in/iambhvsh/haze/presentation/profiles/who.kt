@@ -54,6 +54,7 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.rememberBackPeek
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Profile picker grid; [onBack] is null when a selection is required before proceeding. */
 @Composable
@@ -91,7 +92,7 @@ fun WhoIsWatchingScreen(
             grow.animateTo(1f, growSpec)
             if (next is Gate.Open) {
                 // Long enough to read a name, short enough not to be waited for.
-                if (!still) delay(160)
+                if (!still) delay(160.milliseconds)
                 latestSelect(next.from)
             }
         }

@@ -40,7 +40,7 @@ import `in`.iambhvsh.haze.R
 import `in`.iambhvsh.haze.data.remote.GithubReleaseDto
 import `in`.iambhvsh.haze.presentation.components.ExpressiveBackButton
 
-internal const val REPO_URL = "https://github.com/Ivorisnoob/Haze"
+internal const val REPO_URL = "https://github.com/iambhvsh/haze"
 private val PAGE_MAX_WIDTH = 640.dp
 private val TWO_PANE_WIDTH = 840.dp
 

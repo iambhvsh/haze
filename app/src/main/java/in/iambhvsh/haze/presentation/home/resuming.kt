@@ -1,6 +1,5 @@
 package `in`.iambhvsh.haze.presentation.home
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -54,7 +53,7 @@ import `in`.iambhvsh.haze.presentation.components.ArtworkTheme
 import `in`.iambhvsh.haze.presentation.components.squish
 import java.time.LocalTime
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ContinueCard(
     item: WatchProgress,
@@ -167,7 +166,7 @@ internal fun ContinueCard(
 /** The end of a show is in sight, and how near it is. */
 @Composable
 private fun FinishBadge(finish: FinishLine, episodes: Int, modifier: Modifier) {
-    val tonight = remember { LocalTime.now().hour.let { it >= 17 || it < 4 } }
+    val tonight = remember { LocalTime.now().hour !in 4..16 }
     Surface(shape = CircleShape, color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer, modifier = modifier) {
         Row(Modifier.padding(start = 10.dp, end = 14.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.SportsScore, contentDescription = null, modifier = Modifier.size(20.dp))

@@ -42,8 +42,9 @@ import `in`.iambhvsh.haze.presentation.details.DetailsUiState
 import `in`.iambhvsh.haze.presentation.details.DetailsViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalComposeUiApi::class, ExperimentalFoundationApi::class, androidx.tv.material3.ExperimentalTvMaterial3Api::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun TvDetailsScreen(
     mediaType: String,
@@ -126,7 +127,7 @@ fun TvDetailsScreen(
                                 LaunchedEffect(pendingSeason) {
                                     val target = pendingSeason ?: return@LaunchedEffect
                                     if (target == selectedSeason) return@LaunchedEffect
-                                    delay(450)
+                                    delay(450.milliseconds)
                                     viewModel.loadSeason(target)
                                 }
                                 LazyRow(

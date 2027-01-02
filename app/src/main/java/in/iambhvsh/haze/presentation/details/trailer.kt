@@ -130,6 +130,6 @@ internal fun watchUrl(key: String) = "https://www.youtube.com/watch?v=$key"
 
 /** The key goes into the page's script, so anything that isn't a plain video id is refused. */
 internal val YOUTUBE_KEY = Regex("[A-Za-z0-9_-]{6,20}")
-private const val SIGNAL_READY = "openstream-trailer-ready"
-private const val SIGNAL_FAILED = "openstream-trailer-failed"
+private const val SIGNAL_READY = "haze-trailer-ready"
+private const val SIGNAL_FAILED = "haze-trailer-failed"
 internal const val LOAD_TIMEOUT_MS = 20_000L

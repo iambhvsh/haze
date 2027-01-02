@@ -131,7 +131,7 @@ class LibraryBackup @Inject constructor(
     }
 
     companion object {
-        const val APP_ID = "openstream"
+        const val APP_ID = "haze"
         const val VERSION = 2
         const val MIME_TYPE = "application/json"
     }

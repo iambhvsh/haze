@@ -1,7 +1,6 @@
 package `in`.iambhvsh.haze.presentation.details
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -52,7 +51,6 @@ import `in`.iambhvsh.haze.presentation.components.squish
  * One episode. The card itself fills with colour as the episode is watched. The one to watch next is
  * [featured]: a big still with a play button, so it is found without reading.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun EpisodeCard(
     episode: EpisodeDto,

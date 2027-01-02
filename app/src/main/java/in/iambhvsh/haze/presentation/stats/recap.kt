@@ -2,6 +2,7 @@ package `in`.iambhvsh.haze.presentation.stats
 
 import android.content.ClipData
 import android.content.Context
+import android.util.Log
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
+import kotlinx.coroutines.CancellationException
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -101,11 +103,16 @@ internal fun RecapCards(state: StatsUiState, modifier: Modifier = Modifier) {
                 val page = pages.getOrNull(pager.currentPage) ?: return@FilledTonalButton
                 sharing = true
                 scope.launch {
-                    runCatching {
+                    try {
                         val picture = layers.getValue(page).toImageBitmap().asAndroidBitmap()
                         sharePicture(context, picture, chooser)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        Log.w("StatsRecap", "Failed to share recap image: ${error.message}")
+                    } finally {
+                        sharing = false
                     }
-                    sharing = false
                 }
             },
             enabled = !sharing,
@@ -120,7 +127,7 @@ internal fun RecapCards(state: StatsUiState, modifier: Modifier = Modifier) {
 
 private suspend fun sharePicture(context: Context, picture: Bitmap, chooser: String) {
     val uri = withContext(Dispatchers.IO) {
-        val file = File(File(context.cacheDir, "shared").apply { mkdirs() }, "openstream-stats.png")
+        val file = File(File(context.cacheDir, "shared").apply { mkdirs() }, "haze-stats.png")
         file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
         FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
     }

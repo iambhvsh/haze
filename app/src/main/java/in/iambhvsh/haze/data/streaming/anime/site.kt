@@ -38,9 +38,17 @@ abstract class AnimeSiteProvider(
 
     protected val base: String = spec.baseUrl.trimEnd('/')
 
-    override suspend fun resolve(identity: MediaIdentity): Result<List<VideoServer>> = runCatching {
-        val ref = mapper.map(identity) ?: return@runCatching emptyList()
-        withContext(Dispatchers.IO) { streams(ref) }
+    override suspend fun resolve(identity: MediaIdentity): Result<List<VideoServer>> = try {
+        val ref = mapper.map(identity)
+        if (ref == null) {
+            Result.success(emptyList())
+        } else {
+            Result.success(withContext(Dispatchers.IO) { streams(ref) })
+        }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
     protected abstract suspend fun streams(ref: AnimeEpisodeRef): List<VideoServer>

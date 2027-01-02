@@ -5,16 +5,14 @@ package `in`.iambhvsh.haze.presentation.player.session
 import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
-import androidx.annotation.OptIn
 import androidx.media3.common.C
-import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSession
 import `in`.iambhvsh.haze.MainActivity
 import `in`.iambhvsh.haze.presentation.player.PlaybackService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.startObservers() {
     // Follow the network so a cap set for mobile data applies as soon as one is joined.
     scope.launch {
@@ -31,7 +29,7 @@ internal fun PlaybackSession.startObservers() {
     // the session ends).
     scope.launch {
         while (true) {
-            delay(SessionConstants.PROGRESS_TICK_MS)
+            delay(SessionConstants.PROGRESS_TICK_MS.milliseconds)
             val remote = castPlayer?.takeIf { castConnected }
             if (remote != null) {
                 if (remote.currentMediaItem?.mediaId == castRequestedKey) {
@@ -46,7 +44,6 @@ internal fun PlaybackSession.startObservers() {
     }
 }
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.startPlaybackServiceImpl() {
     if (notificationServiceStarted) return
     notificationServiceStarted = true
@@ -101,14 +98,13 @@ internal fun PlaybackSession.setSleepTimerImpl(timer: SleepTimer?) {
     _sleepTimer.value = timer
     if (timer is SleepTimer.After) {
         sleepJob = scope.launch {
-            delay((timer.endsAtMs - System.currentTimeMillis()).coerceAtLeast(0L))
+            delay((timer.endsAtMs - System.currentTimeMillis()).coerceAtLeast(0L).milliseconds)
             activePlayer.pause()
             _sleepTimer.value = null
         }
     }
 }
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.getOrCreateMediaSession(): MediaSession =
     mediaSessionInstance ?: synchronized(SessionConstants.sessionLock) {
         mediaSessionInstance ?: MediaSession.Builder(context, player)

@@ -66,6 +66,7 @@ import `in`.iambhvsh.haze.presentation.profiles.PhotoButtons
 import `in`.iambhvsh.haze.presentation.profiles.ProfileAvatarBadge
 import `in`.iambhvsh.haze.presentation.profiles.colors
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 private enum class Step { HELLO, YOU, LOOK, HEY }
 
@@ -109,7 +110,7 @@ private fun WelcomePages(start: Profile, viewModel: WelcomeViewModel) {
     LaunchedEffect(step) {
         if (step != Step.HEY) return@LaunchedEffect
         viewModel.save(name, avatar)
-        if (!still) delay(1_100)
+        if (!still) delay(1_100.milliseconds)
         viewModel.dismiss()
     }
 

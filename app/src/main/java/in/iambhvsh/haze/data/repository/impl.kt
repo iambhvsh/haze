@@ -12,6 +12,7 @@ import `in`.iambhvsh.haze.domain.model.BrowseGenre
 import `in`.iambhvsh.haze.domain.model.GenreShelf
 import `in`.iambhvsh.haze.domain.model.StreamingService
 import `in`.iambhvsh.haze.domain.repository.AnimeRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.encodeToString
@@ -33,20 +34,36 @@ class AnimeRepositoryImpl @Inject constructor(
     /** In-memory filtered catalog cache; raw responses live in the HTTP cache. */
     private val catalogCache = ConcurrentHashMap<String, CachedCatalog>()
 
-    override suspend fun getPopularAnime(page: Int): Result<List<AnimeDto>> = runCatching {
-        api.getPopularAnime(page = page).results
+    override suspend fun getPopularAnime(page: Int): Result<List<AnimeDto>> = try {
+        Result.success(api.getPopularAnime(page = page).results)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getTrendingAnime(timeWindow: String, page: Int): Result<List<AnimeDto>> = runCatching {
-        api.getTrendingAnime(timeWindow, page).results
+    override suspend fun getTrendingAnime(timeWindow: String, page: Int): Result<List<AnimeDto>> = try {
+        Result.success(api.getTrendingAnime(timeWindow, page).results)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getTopRatedAnime(page: Int): Result<List<AnimeDto>> = runCatching {
-        api.getTopRatedAnime(page).results
+    override suspend fun getTopRatedAnime(page: Int): Result<List<AnimeDto>> = try {
+        Result.success(api.getTopRatedAnime(page).results)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getAiringTodayAnime(page: Int): Result<List<AnimeDto>> = runCatching {
-        api.getAiringTodayAnime(page).results
+    override suspend fun getAiringTodayAnime(page: Int): Result<List<AnimeDto>> = try {
+        Result.success(api.getAiringTodayAnime(page).results)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
     override suspend fun getCatalog(catalog: AnimeCatalog, forceRefresh: Boolean): Result<List<AnimeDto>> {
@@ -96,8 +113,14 @@ class AnimeRepositoryImpl @Inject constructor(
     override suspend fun discoverByLength(mediaType: String, minutes: IntRange, anime: Boolean): Result<List<AnimeDto>> =
         discoverAnimeByLength(mediaType, minutes, anime, api, kids)
 
-    override suspend fun getShortDetails(id: Int, mediaType: String): Result<AnimeDetailsDto> = runCatching {
-        if (mediaType == "movie") api.getMovieDetails(id, appendToResponse = null) else api.getAnimeDetails(id, appendToResponse = null)
+    override suspend fun getShortDetails(id: Int, mediaType: String): Result<AnimeDetailsDto> = try {
+        Result.success(
+            if (mediaType == "movie") api.getMovieDetails(id, appendToResponse = null) else api.getAnimeDetails(id, appendToResponse = null)
+        )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
     override suspend fun searchAnime(
@@ -105,7 +128,7 @@ class AnimeRepositoryImpl @Inject constructor(
         page: Int,
         mediaType: String,
         sortBy: String
-    ): Result<List<AnimeDto>> = runCatching {
+    ): Result<List<AnimeDto>> = try {
         require(query.isNotBlank()) { "Search query cannot be blank" }
 
         val (tvShows, movies) = coroutineScope {
@@ -120,36 +143,60 @@ class AnimeRepositoryImpl @Inject constructor(
             }
         }
 
-        kids.filter(
-            AnimeSearchResults.prepare(
-                tvShows = tvShows,
-                movies = movies,
-                sortBy = sortBy,
-                query = query
+        Result.success(
+            kids.filter(
+                AnimeSearchResults.prepare(
+                    tvShows = tvShows,
+                    movies = movies,
+                    sortBy = sortBy,
+                    query = query
+                )
             )
         )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getAnimeDetails(id: Int): Result<AnimeDetailsDto> = runCatching {
-        api.getAnimeDetails(id = id)
+    override suspend fun getAnimeDetails(id: Int): Result<AnimeDetailsDto> = try {
+        Result.success(api.getAnimeDetails(id = id))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getMovieDetails(id: Int): Result<AnimeDetailsDto> = runCatching {
-        api.getMovieDetails(id = id)
+    override suspend fun getMovieDetails(id: Int): Result<AnimeDetailsDto> = try {
+        Result.success(api.getMovieDetails(id = id))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getMediaDetails(id: Int, mediaType: String, fresh: Boolean): Result<AnimeDetailsDto> = runCatching {
+    override suspend fun getMediaDetails(id: Int, mediaType: String, fresh: Boolean): Result<AnimeDetailsDto> = try {
         val api = if (fresh) freshApi else api
         // Everything the title page shows, in one request (and one cache entry the screens share).
-        if (mediaType == "movie") {
-            api.getMovieDetails(id = id, appendToResponse = "videos,credits,recommendations")
-        } else {
-            api.getAnimeDetails(id = id, appendToResponse = "videos,aggregate_credits,recommendations")
-        }
+        Result.success(
+            if (mediaType == "movie") {
+                api.getMovieDetails(id = id, appendToResponse = "videos,credits,recommendations")
+            } else {
+                api.getAnimeDetails(id = id, appendToResponse = "videos,aggregate_credits,recommendations")
+            }
+        )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
-    override suspend fun getSeasonDetails(animeId: Int, seasonNumber: Int, fresh: Boolean): Result<SeasonDetailsDto> = runCatching {
-        (if (fresh) freshApi else api).getSeasonDetails(id = animeId, seasonNumber = seasonNumber)
+    override suspend fun getSeasonDetails(animeId: Int, seasonNumber: Int, fresh: Boolean): Result<SeasonDetailsDto> = try {
+        Result.success((if (fresh) freshApi else api).getSeasonDetails(id = animeId, seasonNumber = seasonNumber))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
     }
 
     override suspend fun addToWatchHistory(anime: AnimeDto) {
@@ -168,7 +215,7 @@ class AnimeRepositoryImpl @Inject constructor(
         val jsonString = sharedPreferences.getString(HISTORY_KEY, null) ?: return emptyList()
         return try {
             json.decodeFromString(jsonString)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             emptyList()
         }
     }

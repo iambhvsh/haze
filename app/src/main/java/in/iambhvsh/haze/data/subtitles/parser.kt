@@ -31,7 +31,7 @@ fun parseSubtitles(content: String): List<SubtitleCue> {
                             cues.add(SubtitleCue(start, end, text))
                         }
                     }
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     // Skip malformed lines
                 }
             }
@@ -87,7 +87,7 @@ private fun parseAssTimestamp(ts: String): Long {
             msStr.toLongOrNull() ?: 0L
         } else 0L
         return (h * 3600 + m * 60 + s) * 1000 + ms
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         return 0L
     }
 }

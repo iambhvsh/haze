@@ -58,6 +58,7 @@ class AppSettingsStore @Inject constructor(
             .putInt(SettingsKeys.METERED_HEIGHT, updated.meteredMaxHeight)
             .putBoolean(SettingsKeys.SMOOTH_MOTION_ENABLED, updated.smoothMotionEnabled)
             .putInt(SettingsKeys.SMOOTH_MOTION_MAX_FPS, updated.smoothMotionMaxFps)
+            .putBoolean(SettingsKeys.TV_REDUCE_ANIMATIONS, updated.tvReduceAnimations)
             .putInt(SettingsKeys.VOLUME_BOOST, updated.volumeBoostPercent)
             .putString(SettingsKeys.CACHE_SIZE, updated.cacheSize.name)
             .putBoolean(SettingsKeys.PRELOAD_ARTWORK, updated.preloadArtwork)
@@ -103,6 +104,7 @@ class AppSettingsStore @Inject constructor(
             meteredMaxHeight = prefs.getInt(SettingsKeys.METERED_HEIGHT, d.meteredMaxHeight).takeIf { it in AppSettings.METERED_CAPS } ?: d.meteredMaxHeight,
             smoothMotionEnabled = prefs.getBoolean(SettingsKeys.SMOOTH_MOTION_ENABLED, d.smoothMotionEnabled),
             smoothMotionMaxFps = prefs.getInt(SettingsKeys.SMOOTH_MOTION_MAX_FPS, d.smoothMotionMaxFps).takeIf { it in AppSettings.SMOOTH_MOTION_FPS_OPTIONS } ?: d.smoothMotionMaxFps,
+            tvReduceAnimations = prefs.getBoolean(SettingsKeys.TV_REDUCE_ANIMATIONS, d.tvReduceAnimations),
             volumeBoostPercent = prefs.getInt(SettingsKeys.VOLUME_BOOST, d.volumeBoostPercent).coerceIn(VolumeBooster.MIN_PERCENT, VolumeBooster.MAX_PERCENT),
             cacheSize = enumOrDefault(prefs.getString(SettingsKeys.CACHE_SIZE, null), d.cacheSize),
             preloadArtwork = prefs.getBoolean(SettingsKeys.PRELOAD_ARTWORK, d.preloadArtwork),
@@ -135,6 +137,7 @@ class AppSettingsStore @Inject constructor(
     fun setStreamMaxHeight(height: Int) = update { it.copy(streamMaxHeight = height.takeIf { value -> value in AppSettings.STREAM_CAPS } ?: 1080) }
     fun setSmoothMotionEnabled(enabled: Boolean) = update { it.copy(smoothMotionEnabled = enabled) }
     fun setSmoothMotionMaxFps(fps: Int) = update { it.copy(smoothMotionMaxFps = fps.takeIf { value -> value in AppSettings.SMOOTH_MOTION_FPS_OPTIONS } ?: 120) }
+    fun setTvReduceAnimations(enabled: Boolean) = update { it.copy(tvReduceAnimations = enabled) }
     fun setVolumeBoostPercent(percent: Int) = update { it.copy(volumeBoostPercent = percent.coerceIn(VolumeBooster.MIN_PERCENT, VolumeBooster.MAX_PERCENT)) }
     fun setVideoGestures(settings: VideoGestureCustomization) = update { it.copy(videoGestures = settings) }
 

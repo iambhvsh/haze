@@ -49,7 +49,6 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.squish
 
 /** The seasons as buttons that change shape when picked. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun SeasonPicker(
     details: AnimeDetailsDto,

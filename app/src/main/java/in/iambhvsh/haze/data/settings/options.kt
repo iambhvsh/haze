@@ -98,6 +98,7 @@ data class AppSettings(
     val meteredMaxHeight: Int = 720,
     val smoothMotionEnabled: Boolean = false,
     val smoothMotionMaxFps: Int = 120,
+    val tvReduceAnimations: Boolean = false,
     val volumeBoostPercent: Int = 100,
     val cacheSize: CacheSize = CacheSize.STANDARD,
     val preloadArtwork: Boolean = true,

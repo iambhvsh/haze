@@ -66,6 +66,7 @@ import `in`.iambhvsh.haze.presentation.components.ExpressiveMotion
 import `in`.iambhvsh.haze.presentation.components.squish
 import `in`.iambhvsh.haze.presentation.player.session.CastStatus
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.seconds
 import `in`.iambhvsh.haze.presentation.player.components.cast.LittleTv
 import `in`.iambhvsh.haze.presentation.player.components.cast.LookingForTvs
 import `in`.iambhvsh.haze.presentation.player.components.cast.SheetTitle
@@ -114,7 +115,7 @@ fun CastDeviceSheet(
             status.connecting -> wasConnecting = true
             else -> {
                 // Shorter grace period after connecting started; longer if it never started.
-                delay(if (wasConnecting) 2_000 else 15_000)
+                delay(if (wasConnecting) 2.seconds else 15.seconds)
                 haptics.performHapticFeedback(HapticFeedbackType.Reject)
                 unreachable = waiting.second
                 waitingFor = null

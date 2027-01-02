@@ -34,7 +34,7 @@ internal fun matchForState(state: HomeUiState, inputs: MatchInputs): List<MatchU
             voteAverage = item.voteAverage
         )
     }
-    val affinity = inputs.lists + listOf(savedKeys)
+    val affinity = buildList { addAll(inputs.lists); add(savedKeys) }
     return TitleMatcher.match(
         candidates = pool,
         ratings = rated,
@@ -42,8 +42,11 @@ internal fun matchForState(state: HomeUiState, inputs: MatchInputs): List<MatchU
         // Titles already saved, completed, hidden or disliked are never suggested again.
         // List membership stays out of this on purpose: sharing a list with a liked title is
         // what makes the affinity signal in TitleMatcher mean anything.
-        excluded = completedKeys + hiddenParsed +
-            rated.filter { it.rating < 0 }.map { it.key }.toSet(),
+        excluded = buildSet {
+            addAll(completedKeys)
+            addAll(hiddenParsed)
+            rated.forEach { if (it.rating < 0) add(it.key) }
+        },
         minScore = 0.40,
         limit = 20
     ).filter { it.key !in savedKeys }

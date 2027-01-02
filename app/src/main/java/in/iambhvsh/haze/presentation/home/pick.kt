@@ -59,6 +59,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 internal fun PickForMe(
@@ -78,7 +79,11 @@ internal fun PickForMe(
     var pickedKey by rememberSaveable { mutableStateOf<String?>(null) }
     val seen = remember { mutableSetOf<String>() }
     val deck = remember(pool, favourites, kind) {
-        (pool + favourites + favourites).filter {
+        buildList {
+            addAll(pool)
+            addAll(favourites)
+            addAll(favourites)
+        }.filter {
             it.posterPath != null && it.isOut() && when (kind) {
                 PickKind.ANYTHING -> true
                 PickKind.MOVIE -> it.isMovie
@@ -103,19 +108,23 @@ internal fun PickForMe(
         var id = pile.lastOrNull()?.id ?: 0
         fun under(count: Int) = List(count) { others.getOrNull(it) }.filterNotNull()
         if (still || before != null) {
-            pile = (listOf(choice) + under(2)).map { DeckCard(++id, it) }
+            pile = buildList { add(choice); addAll(under(2)) }.map { DeckCard(++id, it) }
         } else {
             val loader = SingletonImageLoader.get(context)
             val ready = coroutineScope {
                 (others + choice).map { item ->
                     async {
                         val request = ImageRequest.Builder(context).data(TmdbImages.url("w500", item.posterPath)).build()
-                        item.takeIf { withTimeoutOrNull(LOAD_LIMIT_MS) { loader.execute(request) } is SuccessResult }
+                        item.takeIf { withTimeoutOrNull(LOAD_LIMIT_MS.milliseconds) { loader.execute(request) } is SuccessResult }
                     }
                 }.awaitAll().filterNotNull().filter { it.titleKey != choice.titleKey }
             }
             val run = if (ready.size < 2) emptyList() else List(DEALS) { ready[it % ready.size] }
-            val order = run + choice + (if (ready.size < 2) under(2) else List(2) { ready[(DEALS + it) % ready.size] })
+            val order = buildList {
+                addAll(run)
+                add(choice)
+                addAll(if (ready.size < 2) under(2) else List(2) { ready[(DEALS + it) % ready.size] })
+            }
             val cards = order.map { DeckCard(++id, it) }
             pile = cards.take(PILE)
             repeat(run.size) { step ->

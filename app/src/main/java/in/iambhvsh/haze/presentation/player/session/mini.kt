@@ -15,7 +15,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -25,7 +24,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -44,6 +42,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class MiniPlayerViewModel @Inject constructor(
@@ -80,7 +79,7 @@ fun MiniPlayer(
             val active = session.activePlayer
             val duration = active.duration
             progress = if (duration > 0) (active.currentPosition.toFloat() / duration).coerceIn(0f, 1f) else 0f
-            delay(500)
+            delay(500.milliseconds)
         }
     }
 
@@ -110,7 +109,6 @@ fun MiniPlayer(
     var dragPosition by remember(item.key) { mutableStateOf<Offset?>(null) }
     var settleJob by remember(item.key) { mutableStateOf<Job?>(null) }
     var transitionStarted by remember(item.key) { mutableStateOf(false) }
-    var cardWidth by remember(item.key) { mutableIntStateOf(0) }
     val latestExpand by rememberUpdatedState(onExpand)
     val haptics = LocalHapticFeedback.current
     val returnSpring by rememberUpdatedState(ExpressiveMotion.spatialSpec<Offset>())
@@ -148,7 +146,6 @@ fun MiniPlayer(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .onSizeChanged { cardWidth = it.width }
             .miniPlayerDrag(
                 key = item.key,
                 expandDistance = expandDistance,
@@ -186,7 +183,13 @@ fun MiniPlayer(
                 flight = flight,
                 smoothedProgress = smoothedProgress,
                 onTogglePlayback = session::togglePlayback,
-                onDismiss = { if (!transitionStarted) settle(Offset(cardWidth.toFloat(), 0f), dismiss = true) }
+                onDismiss = {
+                    if (!transitionStarted) {
+                        transitionStarted = true
+                        settleJob?.cancel()
+                        session.stop()
+                    }
+                }
             )
         }
     }

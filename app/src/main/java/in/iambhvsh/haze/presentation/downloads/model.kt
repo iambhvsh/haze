@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class DownloadSubtitlesViewModel @Inject constructor(
@@ -68,7 +69,7 @@ class DownloadSubtitlesViewModel @Inject constructor(
         _uiState.update { if (it.download?.downloadId == download.downloadId) it.copy(isCheckingSource = true) else it }
         val found = mutableListOf<StreamSubtitleCandidate>()
         try {
-            withTimeoutOrNull(SOURCE_LOOKUP_TIMEOUT_MS) {
+            withTimeoutOrNull(SOURCE_LOOKUP_TIMEOUT_MS.milliseconds) {
                 streamingRepository.resolveServers(download.identity())
                     .onEach { resolution ->
                         val candidates = resolution.servers.flatMap { server ->
@@ -86,11 +87,15 @@ class DownloadSubtitlesViewModel @Inject constructor(
         } finally {
             _uiState.update { if (it.download?.downloadId == download.downloadId) it.copy(isCheckingSource = false) else it }
         }
-        runCatching {
+        try {
             savedSubtitles.rememberStreamSubtitles(
                 download.mediaType, download.tmdbId, download.season, download.episode,
                 found.distinctBy { it.subtitle.url }
             )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Remembering stream subtitles is best-effort.
         }
     }
 
@@ -148,8 +153,13 @@ class DownloadSubtitlesViewModel @Inject constructor(
         val download = _uiState.value.download ?: return
         _uiState.update { it.copy(languageFilter = language, searchingLanguages = it.searchingLanguages + language, message = null) }
         viewModelScope.launch {
-            val found = runCatching { subtitleRepository.searchLanguage(download.identity(), language) }
-                .getOrDefault(emptyList())
+            val found = try {
+                subtitleRepository.searchLanguage(download.identity(), language)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                emptyList()
+            }
             _uiState.update { state ->
                 if (state.download?.downloadId != download.downloadId) return@update state
                 state.copy(
@@ -169,18 +179,22 @@ class DownloadSubtitlesViewModel @Inject constructor(
     }
 
     private suspend fun saveNow(download: DownloadEntity, subtitle: SubtitleDto) {
-        val result = runCatching {
+        val failure = try {
             savedSubtitles.save(
                 download.mediaType, download.tmdbId, download.season, download.episode, subtitle,
                 headers = streamHeaders[subtitle.id].orEmpty()
             )
+            null
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            error
         }
-        if (result.exceptionOrNull() is CancellationException) return
         _uiState.update { state ->
             if (state.download?.downloadId != download.downloadId) return@update state
             state.copy(
                 saving = state.saving - subtitle.id,
-                message = result.exceptionOrNull()?.let { error ->
+                message = failure?.let { error ->
                     context.getString(
                         R.string.misc_could_not_save_detail,
                         subtitle.display ?: context.getString(R.string.misc_a_subtitle),
@@ -195,18 +209,15 @@ class DownloadSubtitlesViewModel @Inject constructor(
         val download = _uiState.value.download ?: return
         _uiState.update { it.copy(isImporting = true, message = null) }
         viewModelScope.launch {
-            val result = runCatching {
-                savedSubtitles.import(download.mediaType, download.tmdbId, download.season, download.episode, uri)
+            val message = try {
+                val saved = savedSubtitles.import(download.mediaType, download.tmdbId, download.season, download.episode, uri)
+                if (saved.language == null) context.getString(R.string.dl_saved_unknown_lang) else null
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                error.message ?: context.getString(R.string.dl_could_not_read_file)
             }
-            _uiState.update {
-                it.copy(
-                    isImporting = false,
-                    message = result.fold(
-                        onSuccess = { saved -> if (saved.language == null) context.getString(R.string.dl_saved_unknown_lang) else null },
-                        onFailure = { error -> error.message ?: context.getString(R.string.dl_could_not_read_file) }
-                    )
-                )
-            }
+            _uiState.update { it.copy(isImporting = false, message = message) }
         }
     }
 
@@ -218,7 +229,13 @@ class DownloadSubtitlesViewModel @Inject constructor(
     }
 
     private suspend fun search(download: DownloadEntity) {
-        val found = runCatching { subtitleRepository.search(download.identity()) }.getOrDefault(emptyList())
+        val found = try {
+            subtitleRepository.search(download.identity())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emptyList()
+        }
         _uiState.update { state ->
             if (state.download?.downloadId != download.downloadId) return@update state
             state.copy(online = (state.online + found).distinctBy { it.url }, isSearching = false)

@@ -22,6 +22,7 @@ import `in`.iambhvsh.haze.domain.repository.DownloadRepository
 import `in`.iambhvsh.haze.domain.repository.SourcePreference
 import `in`.iambhvsh.haze.domain.repository.StreamingRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -63,7 +64,8 @@ class DownloadRepositoryImpl @Inject constructor(
     internal val resolutionSlots = Semaphore(MAX_PARALLEL_RESOLUTIONS)
     private val saveSlot = Semaphore(1)
     internal val systemDownloads by lazy {
-        context.getSystemService(Context.DOWNLOAD_SERVICE) as SystemDownloadManager
+        context.getSystemService(Context.DOWNLOAD_SERVICE) as? SystemDownloadManager
+            ?: error("DownloadManager unavailable")
     }
 
     init {
@@ -75,7 +77,13 @@ class DownloadRepositoryImpl @Inject constructor(
         })
         scope.launch(Dispatchers.Main) { trackProgress() }
         scope.launch {
-            runCatching { reconcileWithMedia3() }.onFailure { Log.w(TAG, "Could not reconcile downloads", it) }
+            try {
+                reconcileWithMedia3()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Could not reconcile downloads", error)
+            }
             recoverInterruptedResolutions()
             storageExporter.deleteAbandonedSaves()
             saveFinishedToStorage()
@@ -144,8 +152,13 @@ class DownloadRepositoryImpl @Inject constructor(
         subtitleSaver.cancel(downloadId)
         removeEntry(downloadId)
         if (entity != null) {
-            runCatching { savedSubtitles.deleteAll(entity.mediaType, entity.tmdbId, entity.season, entity.episode) }
-                .onFailure { Log.w(TAG, "Could not delete saved subtitles for $downloadId", it) }
+            try {
+                savedSubtitles.deleteAll(entity.mediaType, entity.tmdbId, entity.season, entity.episode)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Could not delete saved subtitles for $downloadId", error)
+            }
         }
     }
 
@@ -182,7 +195,7 @@ class DownloadRepositoryImpl @Inject constructor(
         }
     }
 
-    /** Exports finished cache downloads to Downloads/Openstream, falling back to cache on failure. */
+    /** Exports finished cache downloads to Downloads/Haze, falling back to cache on failure. */
     internal suspend fun saveToStorage(downloadId: String) = saveSlot.withPermit {
         val entity = dao.getDownloadById(downloadId)
             ?.takeIf { it.status == DownloadStatus.COMPLETED && !it.isSavedFile } ?: return@withPermit

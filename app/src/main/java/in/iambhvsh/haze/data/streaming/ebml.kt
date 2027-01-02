@@ -74,7 +74,7 @@ internal object MatroskaEbml {
         if (segment.id != ID_SEGMENT) return null
         val segmentStart = segment.contentStart.toLong()
         val segmentSize = segment.contentSize
-        val declaredEnd = if (segmentSize >= 0L && segmentSize <= Long.MAX_VALUE - segmentStart) {
+        val declaredEnd = if (segmentSize in 0L..(Long.MAX_VALUE - segmentStart)) {
             segmentStart + segmentSize
         } else {
             Long.MAX_VALUE

@@ -42,7 +42,7 @@ internal fun PlayerSurface(
         AndroidView(
             factory = { ctx ->
                 val videoView = if (nativeHdr) PlayerView(ctx) else {
-                    LayoutInflater.from(ctx).inflate(R.layout.mini_player_view, null) as PlayerView
+                    LayoutInflater.from(ctx).inflate(R.layout.mini_player_view, null) as? PlayerView ?: error("Expected PlayerView")
                 }
                 videoView.apply {
                     player = exoPlayer

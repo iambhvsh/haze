@@ -64,7 +64,6 @@ internal const val LOAD_LIMIT_MS = 2_500L
 internal enum class PickKind { ANYTHING, MOVIE, SERIES }
 internal data class DeckCard(val id: Int, val item: AnimeDto)
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun CloseButton(onClose: () -> Unit) {
     FilledTonalIconButton(onClick = onClose, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
@@ -166,7 +165,6 @@ internal fun PickWords(picked: AnimeDto?, centered: Boolean, modifier: Modifier 
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun PickButtons(picked: AnimeDto?, onPlay: (AnimeDto) -> Unit, onOpen: (AnimeDto) -> Unit, onAgain: () -> Unit, modifier: Modifier) {
     val ready = picked != null

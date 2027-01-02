@@ -53,12 +53,12 @@ class HomeViewModel @Inject constructor(
     private val watchProgressRepository: WatchProgressRepository,
     private val hiddenTitlesRepository: HiddenTitlesRepository,
     profileRepository: ProfileRepository,
-    private val ratingRepository: TitleRatingRepository,
-    private val listRepository: CustomListRepository,
-    private val watchLaterRepository: WatchLaterRepository,
+    ratingRepository: TitleRatingRepository,
+    listRepository: CustomListRepository,
+    watchLaterRepository: WatchLaterRepository,
     private val artworkPrefetcher: ArtworkPrefetcher,
     private val appSettingsStore: AppSettingsStore,
-    private val titleArt: TitleArtRepository,
+    titleArt: TitleArtRepository,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 

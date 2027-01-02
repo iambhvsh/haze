@@ -7,6 +7,7 @@ import `in`.iambhvsh.haze.domain.model.AnimeCatalog
 import `in`.iambhvsh.haze.domain.model.BrowseGenre
 import `in`.iambhvsh.haze.domain.model.GenreShelf
 import `in`.iambhvsh.haze.domain.model.StreamingService
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -32,7 +33,7 @@ internal suspend fun fetchAnimeCatalog(
     catalog: AnimeCatalog,
     api: TmdbApi,
     kids: KidsContentFilter
-): Result<List<AnimeDto>> = runCatching {
+): Result<List<AnimeDto>> = try {
     val anime = mapOf(
         "with_genres" to "$ANIMATION_GENRE",
         "with_original_language" to "ja",
@@ -79,10 +80,16 @@ internal suspend fun fetchAnimeCatalog(
     }
     val moviesPreFiltered = catalog == AnimeCatalog.POPULAR_MOVIES || catalog == AnimeCatalog.TOP_RATED_MOVIES ||
         catalog == AnimeCatalog.ANIME_MOVIES
-    kids.filter(
-        results.filter { it.posterPath != null }.distinctBy { "${it.mediaType}:${it.id}" },
-        moviesPreFiltered = moviesPreFiltered
+    Result.success(
+        kids.filter(
+            results.filter { it.posterPath != null }.distinctBy { "${it.mediaType}:${it.id}" },
+            moviesPreFiltered = moviesPreFiltered
+        )
     )
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    Result.failure(error)
 }
 
 internal suspend fun fetchServiceAnimeCatalog(
@@ -90,8 +97,8 @@ internal suspend fun fetchServiceAnimeCatalog(
     region: String,
     api: TmdbApi,
     kids: KidsContentFilter
-): Result<List<AnimeDto>> = runCatching {
-    coroutineScope {
+): Result<List<AnimeDto>> = try {
+    val filtered = coroutineScope {
         val common = mapOf(
             "sort_by" to "popularity.desc",
             "include_adult" to "false",
@@ -117,6 +124,11 @@ internal suspend fun fetchServiceAnimeCatalog(
             .take(SERVICE_ROW_SIZE)
         kids.filter(combined, moviesPreFiltered = true)
     }
+    Result.success(filtered)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    Result.failure(error)
 }
 
 internal suspend fun discoverAnimeByGenre(
@@ -124,8 +136,8 @@ internal suspend fun discoverAnimeByGenre(
     page: Int,
     api: TmdbApi,
     kids: KidsContentFilter
-): Result<List<AnimeDto>> = runCatching {
-    coroutineScope {
+): Result<List<AnimeDto>> = try {
+    val filtered = coroutineScope {
         val common = mapOf("sort_by" to "popularity.desc", "include_adult" to "false", "page" to "$page") +
             if (genre.isAnime) mapOf("with_original_language" to "ja") else emptyMap()
         val movies = genre.movieGenreId?.let { id ->
@@ -145,13 +157,18 @@ internal suspend fun discoverAnimeByGenre(
             .sortedByDescending { it.popularity ?: 0.0 }
         kids.filter(combined, moviesPreFiltered = true)
     }
+    Result.success(filtered)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    Result.failure(error)
 }
 
 internal suspend fun discoverAnimeShelf(
     shelf: GenreShelf,
     api: TmdbApi,
     kids: KidsContentFilter
-): Result<List<AnimeDto>> = runCatching {
+): Result<List<AnimeDto>> = try {
     fun filters(genres: String, votes: Int) = buildMap {
         put("sort_by", "popularity.desc")
         put("include_adult", "false")
@@ -160,7 +177,7 @@ internal suspend fun discoverAnimeShelf(
         shelf.keywords?.let { put("with_keywords", it) }
         putAll(shelf.filters)
     }
-    coroutineScope {
+    val filtered = coroutineScope {
         // A kids profile's own limits come last, so they win over the shelf's.
         val films = shelf.movieGenres?.let { genres ->
             async { api.discoverMovieWith(filters(genres, shelf.votes) + kids.movieDiscoverParams()).results.map { it.copy(mediaType = "movie") } }
@@ -173,6 +190,11 @@ internal suspend fun discoverAnimeShelf(
             .sortedByDescending { it.popularity ?: 0.0 }
         kids.filter(combined, moviesPreFiltered = true)
     }
+    Result.success(filtered)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    Result.failure(error)
 }
 
 internal suspend fun discoverAnimeByLength(
@@ -181,7 +203,7 @@ internal suspend fun discoverAnimeByLength(
     anime: Boolean,
     api: TmdbApi,
     kids: KidsContentFilter
-): Result<List<AnimeDto>> = runCatching {
+): Result<List<AnimeDto>> = try {
     val isMovie = mediaType == "movie"
     val filters = mapOf(
         "sort_by" to "popularity.desc",
@@ -197,5 +219,9 @@ internal suspend fun discoverAnimeByLength(
         api.discoverTvWith(filters + kids.tvDiscoverParams()).results
             .filterNot { show -> show.genreIds.orEmpty().any { it in NOT_FOR_AN_EVENING } }
     }
-    kids.filter(found.filter { it.posterPath != null }.map { it.copy(mediaType = mediaType) }, moviesPreFiltered = true)
+    Result.success(kids.filter(found.filter { it.posterPath != null }.map { it.copy(mediaType = mediaType) }, moviesPreFiltered = true))
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (error: Exception) {
+    Result.failure(error)
 }

@@ -183,7 +183,7 @@ internal fun parseSettlarEmbedSession(raw: String, json: Json = Json): SettlarSe
 }.getOrNull()
 
 internal fun anipmCandidateBases(preferred: String, configured: String): List<String> =
-    (listOf(preferred, configured) + ANIPM_FALLBACK_BASES).map { it.trimEnd('/') }.filter { it.startsWith("https://") }.distinct()
+    buildList { add(preferred); add(configured); addAll(ANIPM_FALLBACK_BASES) }.map { it.trimEnd('/') }.filter { it.startsWith("https://") }.distinct()
 
 private suspend fun sniffAnipmEmbedServer(
     webEmbed: WebEmbedResolver,

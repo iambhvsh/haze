@@ -92,7 +92,7 @@ internal fun PlayerViewModel.startResolution(identity: MediaIdentity, includeFal
             val rememberedId = currentIdentity?.let { streamingRepository.getRememberedServerId(it) }
             val targetServerId = (userChosenServerId ?: rememberedId).takeUnless { playbackStarted }
             val candidates = adoptedServer?.let { adopted ->
-                listOf(adopted) + progress.servers.filterNot { it.id == adopted.id }
+                buildList { add(adopted); addAll(progress.servers.filterNot { it.id == adopted.id }) }
             } ?: progress.servers
             // Sort dead links last while keeping them as a fallback.
             val healthyServers = candidates.filterNot { it.id in failedServerIds }

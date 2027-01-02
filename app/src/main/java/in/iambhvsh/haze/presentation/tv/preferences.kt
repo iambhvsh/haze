@@ -68,6 +68,11 @@ internal fun settingRows(
                 "background-playback", stringResource(R.string.st_background_playback),
                 stringResource(R.string.st_background_playback_hint),
                 s.keepPlayingInBackground, viewModel::setKeepPlayingInBackground
+            ),
+            SettingRow.Toggle(
+                "reduce-animations", stringResource(R.string.tv_st_reduce_animations),
+                stringResource(R.string.tv_st_reduce_animations_hint),
+                s.tvReduceAnimations, viewModel::setTvReduceAnimations
             )
         )
 

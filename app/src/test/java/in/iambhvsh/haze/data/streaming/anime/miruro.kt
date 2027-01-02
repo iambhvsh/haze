@@ -74,7 +74,7 @@ class MiruroProviderTest {
 
         val payload = parseMiruroWatchPayload(raw, json)
         assertNotNull(payload)
-        payload!!
+        checkNotNull(payload)
 
         assertEquals(2, payload.streams.size)
         assertEquals("icarus-3-1", payload.streams[0].server)

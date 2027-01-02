@@ -4,6 +4,7 @@ import `in`.iambhvsh.haze.data.streaming.StreamProvider
 import `in`.iambhvsh.haze.data.streaming.VIDKING_ORIGIN
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
 import `in`.iambhvsh.haze.domain.model.VideoServer
+import kotlinx.coroutines.CancellationException
 
 /**
  * Describes one embeddable web player. URL templates accept `{tmdbId}`, `{imdbId}`, `{season}`
@@ -55,6 +56,11 @@ class WebEmbedProvider(
     override val isEnabled: Boolean = true
     override val isFallback: Boolean = spec.isFallback
 
-    override suspend fun resolve(identity: MediaIdentity): Result<List<VideoServer>> =
-        runCatching { resolver.resolve(spec, identity) }
+    override suspend fun resolve(identity: MediaIdentity): Result<List<VideoServer>> = try {
+        Result.success(resolver.resolve(spec, identity))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
 }

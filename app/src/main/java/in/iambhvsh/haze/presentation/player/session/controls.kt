@@ -3,14 +3,11 @@
 package `in`.iambhvsh.haze.presentation.player.session
 
 import android.net.Uri
-import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
-import androidx.media3.common.util.UnstableApi
 import `in`.iambhvsh.haze.data.streaming.isRemoteMediaUrl
 import `in`.iambhvsh.haze.domain.model.VideoServer
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.applyNetworkConstraintsImpl() {
     if (!localPlayerCreated) return
     val cap = heightCap()
@@ -26,7 +23,6 @@ internal fun PlaybackSession.heightCapImpl(): Int {
     return listOf(always, metered).filter { it > 0 }.minOrNull() ?: Int.MAX_VALUE
 }
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.playFromSearchImpl(item: NowPlaying, server: VideoServer): Boolean {
     if (!server.url.isRemoteMediaUrl()) return false
     val playing = item.copy(mediaUri = server.url, server = server)
@@ -59,7 +55,6 @@ internal fun PlaybackSession.playFromSearchImpl(item: NowPlaying, server: VideoS
     return true
 }
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.stopImpl(keepSleepTimer: Boolean) {
     cancelReconnect()
     if (!keepSleepTimer) setSleepTimer(null)
@@ -89,7 +84,6 @@ internal fun PlaybackSession.stopImpl(keepSleepTimer: Boolean) {
     }
 }
 
-@OptIn(UnstableApi::class)
 internal fun PlaybackSession.setSessionHeightCapImpl(height: Int) {
     if (!localPlayerCreated) return
     player.trackSelectionParameters = player.trackSelectionParameters

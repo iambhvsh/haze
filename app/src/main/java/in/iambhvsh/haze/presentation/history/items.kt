@@ -1,6 +1,5 @@
 package `in`.iambhvsh.haze.presentation.history
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -17,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -51,7 +49,6 @@ import `in`.iambhvsh.haze.ui.theme.onScrim
 import java.text.DateFormat
 import java.util.Date
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun HistoryRow(
     entry: WatchProgress,
@@ -105,7 +102,6 @@ internal fun HistoryRow(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun HistoryCard(
     entry: WatchProgress,
@@ -205,7 +201,6 @@ internal fun HistoryCard(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun Thumbnail(entry: WatchProgress) {
     Box(

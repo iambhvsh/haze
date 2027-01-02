@@ -26,11 +26,14 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 
 object TvLayout {
     val ContentStart: Dp = 96.dp
@@ -49,19 +52,35 @@ object TvLayout {
 const val TV_POSTER_BASE = "https://image.tmdb.org/t/p/w342"
 const val TV_STILL_BASE = "https://image.tmdb.org/t/p/w500"
 const val TV_BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280"
+const val TV_BACKDROP_LOW_BASE = "https://image.tmdb.org/t/p/w780"
 
 @Composable
 fun TvBackdrop(url: String?, modifier: Modifier = Modifier) {
-    Crossfade(targetState = url, animationSpec = tween(400), label = "backdrop", modifier = modifier) { shown ->
-        if (shown != null) {
+    val reducedMotion = LocalTvReducedMotion.current
+    val context = LocalContext.current
+    if (reducedMotion) {
+        if (url != null) {
             AsyncImage(
-                model = shown,
+                model = ImageRequest.Builder(context).data(url).crossfade(false).build(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = modifier
             )
         } else {
-            Box(Modifier.fillMaxSize())
+            Box(modifier)
+        }
+    } else {
+        Crossfade(targetState = url, animationSpec = tween(400), label = "backdrop", modifier = modifier) { shown ->
+            if (shown != null) {
+                AsyncImage(
+                    model = ImageRequest.Builder(context).data(shown).crossfade(false).build(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                Box(Modifier.fillMaxSize())
+            }
         }
     }
 }

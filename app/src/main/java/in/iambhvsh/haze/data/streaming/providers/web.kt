@@ -12,6 +12,7 @@ import `in`.iambhvsh.haze.data.subtitles.isStoryboardSubtitleTrack
 import `in`.iambhvsh.haze.domain.model.MediaIdentity
 import `in`.iambhvsh.haze.domain.model.StreamSubtitle
 import `in`.iambhvsh.haze.domain.model.VideoServer
+import `in`.iambhvsh.haze.presentation.tv.TvDetect
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +37,9 @@ class WebEmbedResolver @Inject constructor(
     private val hosters: HosterExtractors,
     @Named("StreamingClient") private val client: OkHttpClient
 ) {
-    private val webViewSemaphore = Semaphore(MAX_CONCURRENT_WEBVIEWS)
+    private val isConstrainedDevice = TvDetect.isTv(context) || TvDetect.isLowRam(context)
+    private val webViewSemaphore = Semaphore(if (isConstrainedDevice) 1 else MAX_CONCURRENT_WEBVIEWS)
+    private val defaultTimeoutMs = if (isConstrainedDevice) TV_TIMEOUT_MS else TIMEOUT_MS
 
     suspend fun resolve(spec: WebEmbedSpec, identity: MediaIdentity): List<VideoServer> {
         val embedUrl = spec.embedUrl(identity) ?: return emptyList()
@@ -62,7 +65,7 @@ class WebEmbedResolver @Inject constructor(
         providerName: String,
         embedUrl: String,
         referer: String? = null,
-        timeoutMs: Long = TIMEOUT_MS
+        timeoutMs: Long = defaultTimeoutMs
     ): List<VideoServer> {
         if (!embedUrl.startsWith("https://")) return emptyList()
         val spec = WebEmbedSpec(
@@ -81,7 +84,7 @@ class WebEmbedResolver @Inject constructor(
         spec: WebEmbedSpec,
         embedUrl: String,
         referer: String? = null,
-        timeoutMs: Long = TIMEOUT_MS
+        timeoutMs: Long = defaultTimeoutMs
     ): List<VideoServer> {
         val embedHost = Uri.parse(embedUrl).host.orEmpty()
         val defaultHeaders = originHeaders(embedUrl).let { headers ->
@@ -96,14 +99,18 @@ class WebEmbedResolver @Inject constructor(
                     val subtitles = linkedMapOf<String, StreamSubtitle>()
                     var finished = false
                     var settleRunnable: Runnable? = null
-                    lateinit var webView: WebView
+                    var webView: WebView? = null
 
                     fun cleanup() {
                         settleRunnable?.let(handler::removeCallbacks)
-                        webView.stopLoading()
-                        webView.loadUrl("about:blank")
-                        webView.removeJavascriptInterface(SNIFFER_BRIDGE_NAME)
-                        webView.destroy()
+                        val active = webView ?: return
+                        webView = null
+                        runCatching {
+                            active.stopLoading()
+                            active.loadUrl("about:blank")
+                            active.removeJavascriptInterface(SNIFFER_BRIDGE_NAME)
+                            active.destroy()
+                        }
                     }
 
                     fun finish() {
@@ -161,16 +168,26 @@ class WebEmbedResolver @Inject constructor(
                         }
                     }
 
-                    webView = buildSnifferWebView(
-                        context = context,
-                        handler = handler,
-                        embedHost = embedHost,
-                        bridge = bridge,
-                        hasStreams = { streams.isNotEmpty() },
-                        onStream = ::addStream,
-                        onSubtitle = { addSubtitle(it) },
-                        onAbort = ::finishNow
-                    )
+                    val created = runCatching {
+                        buildSnifferWebView(
+                            context = context,
+                            handler = handler,
+                            embedHost = embedHost,
+                            bridge = bridge,
+                            hasStreams = { streams.isNotEmpty() },
+                            onStream = ::addStream,
+                            onSubtitle = { addSubtitle(it) },
+                            onAbort = ::finishNow
+                        )
+                    }.onFailure { error ->
+                        Log.w(TAG, "${spec.id}: WebView init failed on $embedHost: ${error.message}")
+                    }.getOrNull()
+                    if (created == null) {
+                        finished = true
+                        if (continuation.isActive) continuation.resume(emptyList())
+                        return@suspendCancellableCoroutine
+                    }
+                    webView = created
 
                     continuation.invokeOnCancellation {
                         handler.post {
@@ -183,7 +200,7 @@ class WebEmbedResolver @Inject constructor(
                     }
 
                     handler.postDelayed(timeoutRunnable, timeoutMs)
-                    webView.loadUrl(embedUrl, mapOf("Referer" to defaultHeaders.getValue("Referer")))
+                    created.loadUrl(embedUrl, mapOf("Referer" to defaultHeaders.getValue("Referer")))
                 }
             }
         }
@@ -193,6 +210,7 @@ class WebEmbedResolver @Inject constructor(
         const val TAG = "WebEmbedResolver"
         const val MAX_CONCURRENT_WEBVIEWS = 3
         const val TIMEOUT_MS = 12_000L
+        const val TV_TIMEOUT_MS = 20_000L
         const val SETTLE_DELAY_MS = 900L
         const val NATIVE_TIMEOUT_MS = 5_000L
     }

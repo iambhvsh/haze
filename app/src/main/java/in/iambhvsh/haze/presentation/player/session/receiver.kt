@@ -231,7 +231,6 @@ internal fun PlaybackSession.createCastListener(): Player.Listener = object : Pl
                     setSleepTimer(null)
                 }
             }
-            else -> Unit
         }
     }
 

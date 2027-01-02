@@ -4,7 +4,23 @@ All notable changes to Haze (Android) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.2] - 2027-01-02
+
+### Added
+- **Reduce animations** toggle in Android TV Settings (Playback), plus automatic low-RAM detection for simpler transitions, disabled focus zoom, `w780` backdrops, and lighter image loading on older TVs.
+
+### Changed
+- Shortened smooth motion FPS labels to `60 FPS` and `120 FPS` so they fit cleanly inside the segmented buttons.
+- Replaced remaining internal `OpenStream` references with `Haze` across code, tests, brand templates, and workflows (keeping the upstream credit in `README.md` and the `SmoothMotion` dependency).
+- Converted remaining `delay`, `withTimeoutOrNull`, and `debounce` calls to `Duration` overloads and replaced suspending `runCatching` blocks with cancellation-safe `try/catch`.
+- Cleaned up redundant `@OptIn` annotations, unchecked `as` casts, test `!!` assertions, `CanBeParameter` properties, range checks, collection builders, and unused imports/variables.
+
+### Fixed
+- In-app updater now checks `iambhvsh/haze` instead of `ivorisnoob/openstream`, and Help & about links to GitHub Issues instead of the old Telegram chat.
+- Exported downloads now save to `Downloads/Haze` instead of `Downloads/Openstream`, and exported backups/diagnostics/stats use `haze-*` filenames.
+- Android TV non-anime series playback now serializes off-screen WebView sniffs (`1` concurrent on TV/low-RAM), extends the embed timeout to `20s`, skips image loading in the sniffer WebView, and guards WebView creation/cleanup.
+- Player now stays in fullscreen and preserves rotation lock when advancing to the next episode (auto-play countdown, Play now, Next, or episode strip).
+- Tapping the miniplayer **X** button now stops playback immediately so the dock collapses back to its resting shape without delay.
 
 ## [1.0.1] - 2027-01-02
 
@@ -14,7 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Star History chart, contributors grid, and live status/download badges in `README.md`.
 
 ### Changed
-- Redesigned `README.md` with updated layout, collapsible build/stack sections, and OpenStream credit.
+- Redesigned `README.md` with updated layout, collapsible build/stack sections, and upstream credit.
 - Updated `docs/CI.md`, `docs/FEATURES.md`, `CONTRIBUTING.md`, and `GEMINI.md` to match the current codebase and workflows.
 - Added `paths-ignore` for `**.md` and `docs/**` in `codeql.yml` so documentation-only pushes skip builds and code scanning.
 

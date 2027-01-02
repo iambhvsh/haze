@@ -61,6 +61,30 @@ internal fun exitPlayerFullscreen(
     onFullscreenChange(false)
 }
 
+/** Keeps fullscreen and orientation intact when replacing the player route for another episode. */
+internal object PlayerFullscreenMemory {
+    private var pending: Boolean = false
+    private var fullscreen: Boolean = false
+    private var rotationLocked: Boolean = false
+
+    val isTransitioning: Boolean get() = pending
+
+    fun saveForNextEpisode(isFullscreen: Boolean, isRotationLocked: Boolean) {
+        if (!isFullscreen && !isRotationLocked) return
+        pending = true
+        fullscreen = isFullscreen
+        rotationLocked = isRotationLocked
+    }
+
+    fun consume(): Pair<Boolean, Boolean> {
+        val result = fullscreen to rotationLocked
+        pending = false
+        fullscreen = false
+        rotationLocked = false
+        return result
+    }
+}
+
 @Composable
 internal fun PlayerWindowEffects(
     activity: Activity?,
@@ -78,8 +102,8 @@ internal fun PlayerWindowEffects(
         if (isCasting && isFullscreen) onExitFullscreen()
     }
 
-    LaunchedEffect(tvControls) {
-        if (tvControls && !isFullscreen) onEnterFullscreen()
+    LaunchedEffect(tvControls, isFullscreen) {
+        if ((tvControls || isFullscreen) && !isCasting) onEnterFullscreen()
     }
 
     DisposableEffect(activity, nativeHdr, isCasting) {
@@ -100,6 +124,7 @@ internal fun PlayerWindowEffects(
 
     DisposableEffect(Unit) {
         onDispose {
+            if (PlayerFullscreenMemory.isTransitioning) return@onDispose
             activity?.let { act ->
                 act.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                 val window = act.window

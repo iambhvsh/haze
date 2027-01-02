@@ -5,6 +5,7 @@ import `in`.iambhvsh.haze.R
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
@@ -80,7 +81,7 @@ fun UpNextOverlay(
     if (autoAdvance) {
         LaunchedEffect(target) {
             if (reducedCountdown) {
-                delay(UP_NEXT_COUNTDOWN_MS.toLong())
+                delay(UP_NEXT_COUNTDOWN_MS.milliseconds)
                 countdown.snapTo(0f)
             } else {
                 countdown.animateTo(0f, tween(UP_NEXT_COUNTDOWN_MS, easing = LinearEasing))

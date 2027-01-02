@@ -22,6 +22,7 @@ internal object SettingsKeys {
     const val METERED_HEIGHT = "app_metered_max_height"
     const val SMOOTH_MOTION_ENABLED = "app_smooth_motion_enabled"
     const val SMOOTH_MOTION_MAX_FPS = "app_smooth_motion_max_fps"
+    const val TV_REDUCE_ANIMATIONS = "app_tv_reduce_animations"
     const val VOLUME_BOOST = "app_volume_boost_percent"
     const val CACHE_SIZE = "app_cache_size"
     const val PRELOAD_ARTWORK = "app_preload_artwork"

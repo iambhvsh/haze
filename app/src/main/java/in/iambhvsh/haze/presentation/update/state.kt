@@ -17,6 +17,7 @@ import `in`.iambhvsh.haze.data.remote.GithubAssetDto
 import `in`.iambhvsh.haze.data.remote.GithubReleaseDto
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -27,6 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 sealed interface UpdateUiState {
     data object Checking : UpdateUiState
@@ -50,7 +52,7 @@ class UpdateViewModel @Inject constructor(
 
     val currentVersion: String = BuildConfig.VERSION_NAME
 
-    private val downloads = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+    private val downloads = context.getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager ?: error("DownloadManager unavailable")
     private var downloadId = -1L
     private var downloadJob: Job? = null
 
@@ -61,16 +63,18 @@ class UpdateViewModel @Inject constructor(
     fun checkForUpdate() {
         viewModelScope.launch {
             _uiState.value = UpdateUiState.Checking
-            _uiState.value = runCatching { githubApi.getLatestRelease() }.fold(
-                onSuccess = { release ->
-                    if (isNewerVersion(release.tagName, currentVersion)) {
-                        UpdateUiState.Available(release, pickAsset(release))
-                    } else {
-                        UpdateUiState.UpToDate(release)
-                    }
-                },
-                onFailure = { UpdateUiState.Failed(context.getString(R.string.st_could_not_github)) }
-            )
+            _uiState.value = try {
+                val release = githubApi.getLatestRelease()
+                if (isNewerVersion(release.tagName, currentVersion)) {
+                    UpdateUiState.Available(release, pickAsset(release))
+                } else {
+                    UpdateUiState.UpToDate(release)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                UpdateUiState.Failed(context.getString(R.string.st_could_not_github))
+            }
         }
     }
 
@@ -150,7 +154,7 @@ class UpdateViewModel @Inject constructor(
                 }
                 else -> _uiState.value = UpdateUiState.Downloading(release, snapshot.second, snapshot.third)
             }
-            delay(PROGRESS_POLL_MS)
+            delay(PROGRESS_POLL_MS.milliseconds)
         }
     }
 
