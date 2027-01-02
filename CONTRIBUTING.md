@@ -28,9 +28,11 @@ Create a gitignored `local.properties` file in the repo root:
 
 ```properties
 sdk.dir=/path/to/android/sdk
-# Optional for live TMDB metadata
-TMDB_API_KEY=your_key_here
+# Optional override for the VidKing API base URL
+# VIDKING_API_BASE_URL=https://api.speedracelight.com
 ```
+
+TMDB metadata is served through `haze-cloud`, so no TMDB API key is needed for local builds.
 
 Never commit `local.properties`, keystores, signing passwords, or API keys.
 

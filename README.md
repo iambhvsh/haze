@@ -34,7 +34,8 @@ quality switching, subtitles, dubs, downloads and picture-in-picture.
 - Switch quality in the player (up to 4K where the source has it)
 - Subtitles in many languages, from the stream or from OpenSubtitles
 - Cast to a TV with Chromecast, or install the app on Android TV
-- Smooth motion, picture looks and volume boost when you want them
+- Smooth motion and volume boost when you want them
+- Skip intro, recap, and credits powered by AniSkip and TheIntroDB (via Haze Cloud)
 - Pick the audio: original, dub, or another language when a source carries it
 - A mini player keeps the video going while you browse, and picture-in-picture works outside the app
 
@@ -44,7 +45,6 @@ quality switching, subtitles, dubs, downloads and picture-in-picture.
 - Profiles with their own lists and history, including kids profiles and PINs
 - New episode notifications, reminders and a calendar of what's coming
 - Back up your library to a file and restore it
-- A Continue watching widget for your home screen
 - Your stats: time watched, top genres, finished shows and most watched titles
 - Saved and History, each with its own search, filters and sorting
 - In-app updates: check GitHub for a new release, then download and install it without leaving the app
@@ -68,17 +68,14 @@ the [extension contributor guide](extensions/README.md) and the
 
 ## Build from source
 
-You need Android Studio (or JDK 17 and the Android SDK) and a free
-[TMDB API key](https://www.themoviedb.org/settings/api).
+You need Android Studio (or JDK 17 and the Android SDK). Metadata is served through Haze Cloud, so
+no API key is required for local builds.
 
 ```bash
 git clone https://github.com/iambhvsh/haze.git
-cd Haze
-echo "TMDB_API_KEY=your_key_here" >> local.properties
+cd haze
 ./gradlew installDebug
 ```
-
-Without a key the app falls back to TMDB's `DEMO_KEY`, which is heavily rate-limited.
 
 ## Tech stack
 

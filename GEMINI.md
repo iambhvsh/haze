@@ -89,8 +89,8 @@ the code disagree, trust the code and update the doc.
 
 - Feature contracts, timeouts, fallbacks: `docs/FEATURES.md`
 - CI (runs on `android`): `docs/CI.md`, `.github/workflows/build.yml`, `codeql.yml`
-- Secrets: `local.properties` holds `TMDB_API_KEY` and optional `VIDKING_API_BASE_URL`. Release
-  signing reads `HAZE_KEYSTORE_PATH`, `HAZE_KEYSTORE_PASSWORD`,
+- Secrets: `local.properties` holds optional `VIDKING_API_BASE_URL` (TMDB is proxied through
+  `haze-cloud`). Release signing reads `HAZE_KEYSTORE_PATH`, `HAZE_KEYSTORE_PASSWORD`,
   `HAZE_KEY_ALIAS`, `HAZE_KEY_PASSWORD`.
 
 Load the matching skill from `.agents/skills/` before working in its area:

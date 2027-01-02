@@ -315,5 +315,33 @@ jobs:
             echo "Release ${TAG} already exists; skipping auto-publish."
           fi
         else
-          gh release create "$TAG" release-apks/*.apk --target "$TARGET_SHA" --title "$TAG" --generate-notes
+          VERSION="${TAG#v}"
+          NOTES_FILE="$RUNNER_TEMP/release-notes.md"
+          VERSION="$VERSION" NOTES_FILE="$NOTES_FILE" python3 - <<'PY'
+        import os
+        import pathlib
+        import re
+
+        version = os.environ["VERSION"]
+        out_path = pathlib.Path(os.environ["NOTES_FILE"])
+        changelog_path = pathlib.Path("CHANGELOG.md")
+        if not changelog_path.exists():
+            out_path.write_text("", encoding="utf-8")
+            raise SystemExit(0)
+
+        text = changelog_path.read_text(encoding="utf-8")
+        pattern = re.compile(
+            rf"^##\s+\[?{re.escape(version)}\]?[^\n]*\n(.*?)(?=^##\s+|\Z)",
+            re.MULTILINE | re.DOTALL,
+        )
+        match = pattern.search(text)
+        body = match.group(1).strip() if match else ""
+        out_path.write_text(body + ("\n" if body else ""), encoding="utf-8")
+        PY
+          if [[ -s "$NOTES_FILE" ]]; then
+            gh release create "$TAG" release-apks/*.apk --target "$TARGET_SHA" --title "$TAG" --notes-file "$NOTES_FILE"
+          else
+            echo "No CHANGELOG.md section found for ${VERSION}; falling back to generated notes."
+            gh release create "$TAG" release-apks/*.apk --target "$TARGET_SHA" --title "$TAG" --generate-notes
+          fi
         fi

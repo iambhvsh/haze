@@ -152,7 +152,7 @@ Moved from GEMINI.md. One heading per feature.
   key used in `presentation/tv` or a `Tv*` file is not reworded for the phone; the phone gets a new key.
 - **Welcome.** `WelcomeScreen` covers everything once for everyone, new or updated. Its "seen" mark has
   its own file (`welcome`), which backups leave out, so a reinstall shows it too. It waits for "Who's
-  watching?" and for a video that a link or the widget opened. First hello with the profile
+  watching?" and for a video that a link opened. First hello with the profile
   characters, then a name and picture for the active profile (left out for a kids profile under the
   parental PIN), then light or dark and what to expect of sources. It uses the profile editor's own
   `LivePicture`, `PhotoButtons` and `FaceMaker`. Skipping changes nothing. The TV never shows it.
@@ -274,10 +274,11 @@ Moved from GEMINI.md. One heading per feature.
 
 ## Skip intro
 
-- **Skip intro.** `SkipTimesRepository`: `AnimeEpisodeMapper` gives the MAL id and the episode within
-  that entry (AniList title search only as a fallback), AniSkip v2 gives the intro/recap/credits
-  times (anime only), and the player picks the submission timed on the closest file length. All
-  keyless public APIs with no stability promise.
+- **Skip intro.** `SkipTimesRepository` queries AniSkip v2 (anime, keyed by MAL id from
+  `AnimeEpisodeMapper`, with AniList title search as fallback) and TheIntroDB (TV and movies, keyed
+  by IMDb id via `haze-cloud` `/skip/introdb/segments`) concurrently, merging any missing skip
+  segment types. The player picks the submission timed on the closest file length. All keyless
+  public APIs with no stability promise.
 
 ## Profiles
 
@@ -404,11 +405,10 @@ Moved from GEMINI.md. One heading per feature.
 ## Picture and sound
 
 - **Picture and sound.** Smooth motion (frame interpolation up to 60 or 120 fps, the SmoothMotion
-  library) and the picture looks (`VideoShaderEffect`: presets, Anime4K Restore and Denoise, a custom
-  shader, sharpen and picture sliders) are stages in the player's effect graph, which is fixed when the
-  player is built. Turning a look on in a player built without the stage rebuilds the player
-  (`playerGeneration` tells the view to attach again), or waits until playback ends when the change
-  came from outside the player screen. A look that fails on a GPU is skipped and never stops playback.
+  library) is a stage in the player's effect graph, which is fixed when the player is built.
+  Turning it on in a player built without the stage rebuilds the player (`playerGeneration` tells
+  the view to attach again), or waits until playback ends when the change came from outside the
+  player screen.
   `VolumeBooster` raises volume to 300% through Android's `LoudnessEnhancer`. `DeviceDecoders` makes
   the player prefer H.264 on devices without an HEVC decoder.
   Two quality caps apply while streaming, and the stricter wins: `streamMaxHeight` everywhere and
@@ -418,12 +418,6 @@ Moved from GEMINI.md. One heading per feature.
   index, and to read the newer language tag; without it seeks in those files restart from zero.
   `ExternalPlayer` hands the stream, position, headers and plain web subtitles to another app using
   MX Player's extras, which is a convention and not a contract.
-
-- **How picture looks are shown.** `LookPainter` draws a still through `VideoShaderProgram`, the program
-  the player uses, so a preview is the real effect. The still is from what was watched or is playing, or
-  a drawn scene when there is none (`LookGallery.kt`). A look that moves (`moves`) moves in the big
-  preview, unless animations are off. Settings and the player's Looks page share the gallery; the TV
-  keeps its icon grid. A new preset needs a `LookGroup`, which the compiler asks for.
 - **App updates.** `UpdateScreen` shows one card that carries an update from found to installed.
   `parseReleaseNotes` splits the GitHub notes: the first picture is the cover, a list whose points all
   start in bold becomes cards, and other headings fold.
@@ -454,14 +448,6 @@ Moved from GEMINI.md. One heading per feature.
 - **Languages.** UI text is in `strings.xml`, translated into 13 locales; `AppLocale` offers the choice
   in Settings and restarts the task to apply it. Text missing from a translation shows in English. A new
   locale must also be added to `localeFilters` in `app/build.gradle.kts` or its text is stripped out.
-
-## Widget
-
-- **Widget.** `ContinueWatchingWidget` (plain `RemoteViews`, no Glance) shows up to 4 titles from the
-  active profile, as many as its height fits. `ContinueWatchingWidgetUpdater` redraws it while the app
-  runs, in 5% progress steps; there is no timer because progress only changes in the app. A profile
-  with a PIN shows no titles. A tapped row (`ResumeRequest`) carries its profile id and opens the player
-  only if that profile is still active and has no PIN; it also answers "Who's watching?".
 
 ## Trailers
 
