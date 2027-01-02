@@ -952,7 +952,7 @@
         <item quantity="other">%2$s के %1$d एपिसोड इस डिवाइस से हटाएँ? ऑफ़लाइन देखने के लिए इन्हें फिर से डाउनलोड करना होगा।</item>
     </plurals>
     <plurals name="dl_delete_episodes">
-        <item quantity="one">1 एपिसोड हटाएँ?</item>
+        <item quantity="one">%1$d एपिसोड हटाएँ?</item>
         <item quantity="other">%1$d एपिसोड हटाएँ?</item>
     </plurals>
     <plurals name="dl_batch_count">

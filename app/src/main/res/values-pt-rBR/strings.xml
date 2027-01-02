@@ -913,7 +913,7 @@
         <item quantity="other">Remover %1$d episódios de %2$s deste dispositivo? Você vai precisar baixá-los de novo para assistir offline.</item>
     </plurals>
     <plurals name="dl_delete_episodes">
-        <item quantity="one">Excluir 1 episódio?</item>
+        <item quantity="one">Excluir %1$d episódio?</item>
         <item quantity="many">Excluir %1$d episódios?</item>
         <item quantity="other">Excluir %1$d episódios?</item>
     </plurals>

@@ -1,0 +1,76 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package `in`.iambhvsh.haze.presentation.player.components.exo
+
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.media3.exoplayer.ExoPlayer
+import `in`.iambhvsh.haze.data.settings.VideoGestureCustomization
+
+internal fun PlayerState.buildGestureHandlers(
+    exoPlayer: ExoPlayer,
+    haptics: HapticFeedback,
+    reduceMotion: Boolean,
+    latestDpadControls: () -> Boolean,
+    latestIsFullscreen: () -> Boolean,
+    latestFullscreenToggle: () -> Unit,
+    latestMinimize: () -> Unit,
+    hasEpisodes: () -> Boolean,
+    currentSeekStep: () -> Int,
+    currentGestures: () -> VideoGestureCustomization
+): PlayerGestureHandlers = PlayerGestureHandlers(
+    isLocked = { isLocked },
+    dpadControls = latestDpadControls,
+    isFullscreen = latestIsFullscreen,
+    hasEpisodes = hasEpisodes,
+    areControlsVisible = { areControlsVisible },
+    setControlsVisible = { areControlsVisible = it },
+    seekFeedbackDirection = { seekFeedbackDirection },
+    setSeekTouch = { seekTouch = it },
+    onSeekStep = { seekStep(exoPlayer, it, currentSeekStep(), haptics) },
+    onPlayPauseFeedback = { playPauseFeedback++ },
+    gestures = currentGestures,
+    playbackSpeed = { playbackSpeed },
+    isSpeedBoosted = { isSpeedBoosted },
+    setSpeedBoosted = { isSpeedBoosted = it },
+    boostPending = { boostPending },
+    setBoostPending = { boostPending = it },
+    boostSpeed = { boostSpeed },
+    setBoostSpeed = { boostSpeed = it },
+    boostResidue = { boostResidue },
+    setBoostResidue = { boostResidue = it },
+    startSpeedBoost = { startSpeedBoost(exoPlayer, currentGestures(), haptics) },
+    revealUnlockButton = ::revealUnlockButton,
+    onCancelReturnJob = { returnJob?.cancel(); returningSwipe = false },
+    verticalMode = { verticalMode },
+    setVerticalMode = { verticalMode = it },
+    verticalTravel = { verticalTravel },
+    setVerticalTravel = { verticalTravel = it },
+    releaseVerticalSwipe = { releaseVerticalSwipe(reduceMotion) },
+    onFullscreenToggle = latestFullscreenToggle,
+    onMinimize = latestMinimize,
+    onOpenEpisodeStrip = { showEpisodeStrip = true },
+    brightness = { brightness },
+    setBrightness = { brightness = it },
+    volume = { volume },
+    setVolume = { volume = it },
+    setLevelAtEnd = { levelAtEnd = it },
+    levelSwipeHaptics = { before, after -> levelSwipeHaptics(before, after, latestDpadControls(), haptics) },
+    setShowBrightnessOverlay = { showBrightnessOverlay = it },
+    setShowVolumeOverlay = { showVolumeOverlay = it },
+    setGestureOverlayTimeout = { gestureOverlayTimeout = it },
+    isScrubbing = { isScrubbing },
+    setScrubbing = { isScrubbing = it },
+    scrubStartMs = { scrubStartMs },
+    setScrubStartMs = { scrubStartMs = it },
+    scrubTargetMs = { scrubTargetMs },
+    setScrubTargetMs = { scrubTargetMs = it },
+    rawScrubPosition = { rawScrubPosition },
+    setRawScrubPosition = { rawScrubPosition = it },
+    setCurrentTime = { currentTime = it },
+    hideResumeChip = { showResumeChip = false },
+    setPinchPreview = { pinchPreview = it },
+    videoScale = { videoScale },
+    videoAspect = { videoAspect },
+    changeVideoScale = { changeVideoScale(it) }
+)

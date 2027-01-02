@@ -1,0 +1,122 @@
+package `in`.iambhvsh.haze.data.repository
+
+import `in`.iambhvsh.haze.data.images.ProfilePhotos
+import `in`.iambhvsh.haze.data.local.dao.ProfileDao
+import `in`.iambhvsh.haze.data.local.entity.ProfileEntity
+import `in`.iambhvsh.haze.data.settings.AppSettingsStore
+import `in`.iambhvsh.haze.data.settings.ProfilePin
+import `in`.iambhvsh.haze.domain.model.Profile
+import `in`.iambhvsh.haze.domain.model.ProfilePicture
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+@Singleton
+class ProfileRepository @Inject constructor(
+    private val dao: ProfileDao,
+    private val settings: AppSettingsStore,
+    private val photos: ProfilePhotos
+) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val profiles: StateFlow<List<Profile>?> = dao.observeAll()
+        .map { rows -> rows.map { it.toDomain() } }
+        .stateIn(scope, SharingStarted.Eagerly, null)
+
+    val activeProfile: StateFlow<Profile?> = combine(profiles, settings.activeProfileId) { list, id ->
+        list?.let { all -> all.firstOrNull { it.id == id } ?: all.firstOrNull() }
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    val activeProfileId: StateFlow<Long> get() = settings.activeProfileId
+
+    val isKidsActive: Boolean get() = activeProfile.value?.isKids == true
+
+    init {
+        // A deleted or unknown active id falls back to the first profile; an empty table gets one.
+        scope.launch {
+            if (dao.all().isEmpty()) {
+                dao.insert(ProfileEntity(id = ProfileEntity.DEFAULT_ID, name = DEFAULT_NAME, avatar = DEFAULT_AVATAR, isKids = false))
+            }
+            val all = dao.all()
+            if (all.none { it.id == settings.activeProfileId.value }) all.firstOrNull()?.let { settings.setActiveProfile(it.id) }
+            tidyPhotos()
+        }
+    }
+
+    fun switchTo(id: Long) = settings.setActiveProfile(id)
+
+    suspend fun create(name: String, avatar: String, isKids: Boolean): Long =
+        dao.insert(ProfileEntity(name = name.trim(), avatar = avatar, isKids = isKids))
+
+    suspend fun update(id: Long, name: String, avatar: String, isKids: Boolean) {
+        dao.update(id, name.trim(), avatar, isKids)
+        tidyPhotos()
+    }
+
+    private suspend fun tidyPhotos() = photos.keepOnly(dao.all().mapNotNullTo(mutableSetOf()) { ProfilePicture.decode(it.avatar).photo })
+
+    suspend fun setPin(id: Long, pin: String): Boolean {
+        if (!ProfilePin.isValidPin(pin)) return false
+        val salt = ProfilePin.generateSalt()
+        dao.setPin(id, ProfilePin.hash(pin, salt), salt)
+        settings.clearPinLockout(id)
+        return true
+    }
+
+    suspend fun clearPin(id: Long) {
+        dao.clearPin(id)
+        settings.clearPinLockout(id)
+    }
+
+    /** Locks the profile for 60s after 5 failed attempts. */
+    suspend fun verifyPin(profile: Profile, pin: String): Boolean {
+        val now = System.currentTimeMillis()
+        if (settings.pinLockoutUntil(profile.id) > now) return false
+        val entity = dao.get(profile.id)
+        val ok = entity?.pinHash != null && entity.pinSalt != null &&
+            ProfilePin.verify(pin, entity.pinHash, entity.pinSalt)
+        if (ok) {
+            settings.clearPinLockout(profile.id)
+        } else {
+            val attempts = settings.pinAttempts(profile.id) + 1
+            settings.setPinAttempts(profile.id, attempts)
+            if (attempts >= MAX_PIN_ATTEMPTS) {
+                settings.setPinLockout(profile.id, now + PIN_LOCKOUT_MS)
+                settings.setPinAttempts(profile.id, 0)
+            }
+        }
+        return ok
+    }
+
+    /** Refuses to delete the last profile; switches active profile if deleted. */
+    suspend fun delete(id: Long): Boolean {
+        val all = dao.all()
+        if (all.size <= 1 || all.none { it.id == id }) return false
+        dao.deleteWithData(id)
+        tidyPhotos()
+        if (settings.activeProfileId.value == id) all.first { it.id != id }.let { settings.setActiveProfile(it.id) }
+        return true
+    }
+
+    suspend fun all(): List<Profile> = dao.all().map { it.toDomain() }
+
+    suspend fun findOrCreate(name: String, avatar: String, isKids: Boolean): Long =
+        dao.findByName(name.trim()) ?: create(name, avatar, isKids)
+
+    private fun ProfileEntity.toDomain() = Profile(id, name, avatar, isKids, hasPin = pinHash != null)
+
+    companion object {
+        const val DEFAULT_NAME = "Main"
+        const val DEFAULT_AVATAR = "fox"
+        const val MAX_PIN_ATTEMPTS = 5
+        const val PIN_LOCKOUT_MS = 60_000L
+    }
+}

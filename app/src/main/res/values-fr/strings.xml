@@ -913,7 +913,7 @@
         <item quantity="other">Retirer %1$d épisodes de %2$s de cet appareil ? Vous devrez les retélécharger pour les regarder hors ligne.</item>
     </plurals>
     <plurals name="dl_delete_episodes">
-        <item quantity="one">Supprimer 1 épisode ?</item>
+        <item quantity="one">Supprimer %1$d épisode ?</item>
         <item quantity="many">Supprimer %1$d épisodes ?</item>
         <item quantity="other">Supprimer %1$d épisodes ?</item>
     </plurals>

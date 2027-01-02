@@ -1,0 +1,221 @@
+package `in`.iambhvsh.haze.data.streaming.providers
+
+import android.util.Log
+import `in`.iambhvsh.haze.data.streaming.StreamProvider
+import `in`.iambhvsh.haze.data.subtitles.SavedSubtitleRepository
+import `in`.iambhvsh.haze.domain.model.MediaIdentity
+import `in`.iambhvsh.haze.domain.model.StreamQuality
+import `in`.iambhvsh.haze.domain.model.StreamSubtitle
+import `in`.iambhvsh.haze.domain.model.VideoServer
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReferenceArray
+import kotlin.time.Duration.Companion.milliseconds
+
+/** Resolves direct HTTP streams from a Stremio add-on. */
+class StremioAddonProvider(
+    override val id: String,
+    override val displayName: String,
+    override val priority: Int,
+    override val isFallback: Boolean,
+    baseUrl: String,
+    private val client: OkHttpClient,
+    json: Json,
+    /** Only enabled for catalog add-ons that do not bill or hit viewer-authenticated accounts. */
+    private val checksOwnLinks: Boolean,
+    private val episodeInOwnSeason: suspend (MediaIdentity) -> Int?
+) : StreamProvider {
+    override val isEnabled: Boolean = true
+
+    private val addon = StremioAddonClient(baseUrl, displayName, client, json)
+
+    override suspend fun resolve(identity: MediaIdentity): Result<List<VideoServer>> = withContext(Dispatchers.IO) {
+        try {
+            val manifest = addon.manifest()
+            if (!manifest.serves(RESOURCE, identity.stremioType)) return@withContext Result.success(emptyList())
+
+            // Preferred id scheme first; fall back only if empty.
+            for (videoId in manifest.videoIds(RESOURCE, identity)) {
+                val servers = fetchStreams(videoId, identity)
+                if (servers.isNotEmpty()) return@withContext Result.success(servers)
+            }
+            Result.success(emptyList())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Log.w(TAG, "$displayName: ${error.message}")
+            Result.failure(error)
+        }
+    }
+
+    private suspend fun fetchStreams(videoId: String, identity: MediaIdentity): List<VideoServer> {
+        val streams = addon.ask(RESOURCE, identity.stremioType, videoId)?.get("streams") as? JsonArray ?: return emptyList()
+
+        // Deduplicate mirrors of the same release across hosts.
+        val releases = LinkedHashMap<String, MutableList<Candidate>>()
+        streams.forEach { element ->
+            val candidate = (element as? JsonObject)?.let { toCandidate(it, identity.title) } ?: return@forEach
+            releases.getOrPut(candidate.releaseKey) { mutableListOf() } += candidate
+        }
+        val seenIds = HashSet<String>()
+        val labelCounts = HashMap<String, Int>()
+        return firstPlayableMirrors(releases.values.take(MAX_STREAMS), identity).map { server ->
+            // Disambiguate colliding ids and display labels.
+            var serverId = server.id
+            var suffix = 2
+            while (!seenIds.add(serverId)) serverId = "${server.id}-${suffix++}"
+            val repeat = labelCounts.merge(server.name, 1) { old, added -> old + added } ?: 1
+            server.copy(id = serverId, name = if (repeat > 1) "${server.name} ($repeat)" else server.name)
+        }
+    }
+
+    private suspend fun firstPlayableMirrors(
+        releases: List<List<Candidate>>,
+        identity: MediaIdentity
+    ): List<VideoServer> = coroutineScope {
+        val playable = AtomicReferenceArray<VideoServer?>(releases.size)
+        val gate = Semaphore(VERIFY_PARALLELISM)
+        withTimeoutOrNull(VERIFY_BUDGET_MS.milliseconds) {
+            releases.mapIndexed { index, mirrors ->
+                launch(Dispatchers.IO) {
+                    gate.withPermit {
+                        playable.set(index, mirrors.firstOrNull { isPlayableEpisode(it, identity) }?.server)
+                    }
+                }
+            }.joinAll()
+        }
+        List(releases.size) { playable.get(it) }.filterNotNull()
+    }
+
+    private suspend fun isPlayableEpisode(candidate: Candidate, identity: MediaIdentity): Boolean {
+        if (!fits(candidate.fileName, identity)) return false
+        if (!checksOwnLinks && addon.hosts(candidate.server.url)) return true
+        val answer = probe(candidate.server) ?: return false
+        return fits(answer.fileName, identity)
+    }
+
+    private suspend fun fits(fileName: String?, identity: MediaIdentity): Boolean =
+        fileName == null || identity.tmdbType == "movie" ||
+            fileNameFitsEpisode(fileName, identity.season, identity.episode) {
+                try {
+                    episodeInOwnSeason(identity)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    null
+                }
+            }
+
+    private class ProbeAnswer(val fileName: String?)
+
+    private fun probe(server: VideoServer): ProbeAnswer? = runCatching {
+        val request = Request.Builder()
+            .url(server.url)
+            .apply { server.headers.forEach { (name, value) -> header(name, value) } }
+            .header("Range", "bytes=0-15")
+            .build()
+        probeClient.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return@use null
+            val head = ByteArray(16)
+            val read = response.body.byteStream().read(head)
+            if (read <= 0) return@use null
+            val start = String(head, 0, read, Charsets.ISO_8859_1).trimStart()
+            val plays = when {
+                server.isHls -> start.startsWith("#EXTM3U")
+                // HTML/XML error pages and JSON error bodies.
+                start.startsWith("<") || start.startsWith("{") -> false
+                else -> true
+            }
+            if (plays) ProbeAnswer(dispositionFileName(response.header("Content-Disposition"))) else null
+        }
+    }.getOrNull()
+
+    private val probeClient: OkHttpClient by lazy {
+        client.newBuilder()
+            .callTimeout(PROBE_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+            .build()
+    }
+
+    private class Candidate(val server: VideoServer, val releaseKey: String, val fileName: String?)
+
+    private fun toCandidate(stream: JsonObject, title: String): Candidate? {
+        val url = stream.address("url")
+        if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) return null
+
+        val hints = stream["behaviorHints"] as? JsonObject
+        val filename = hints?.text("filename")
+        val parts = StremioStreamLabels.Parts(
+            nameLines = stream.text("name").nonBlankLines(),
+            detailLines = (stream.text("title") ?: stream.text("description")).nonBlankLines(),
+            filename = filename,
+            sizeBytes = (hints?.get("videoSize") as? JsonPrimitive)?.longOrNull
+        )
+        val label = StremioStreamLabels.label(parts, title, fallback = displayName).take(MAX_LABEL_LENGTH)
+        val releaseKey = parts.releaseKey.takeIf { it.length > 1 } ?: url
+        val requestHeaders = stremioRequestHeaders((hints?.get("proxyHeaders") as? JsonObject)?.get("request") as? JsonObject)
+
+        val subtitles = (stream["subtitles"] as? JsonArray).orEmpty().mapNotNull { element ->
+            val subtitle = element as? JsonObject ?: return@mapNotNull null
+            val subtitleUrl = subtitle.address("url")?.takeIf { it.startsWith("http") } ?: return@mapNotNull null
+            val rawLanguage = subtitle.text("lang")
+            val language = SavedSubtitleRepository.normalizeLanguage(rawLanguage)
+            StreamSubtitle(
+                url = subtitleUrl,
+                label = language?.let { SavedSubtitleRepository.languageName(it) } ?: rawLanguage ?: "Subtitles",
+                language = language
+            )
+        }
+
+        val searchable = listOfNotNull(stream.text("name"), stream.text("title"), stream.text("description"), filename)
+            .joinToString(" ")
+        val server = VideoServer(
+            id = "$id-" + Integer.toHexString(releaseKey.hashCode()),
+            providerId = id,
+            providerName = displayName,
+            name = label,
+            url = url,
+            quality = qualityOf(searchable),
+            headers = requestHeaders,
+            subtitles = subtitles
+        )
+        return Candidate(server, releaseKey, filename)
+    }
+
+    /** Explicit resolution (e.g. "1080p") takes precedence over "4K" in add-on names. */
+    private fun qualityOf(text: String): StreamQuality {
+        val height = Regex("(?i)(?:^|\\D)(2160|1440|1080|720|480|360)p").find(text)?.groupValues?.get(1)
+        return when {
+            height != null -> StreamQuality.parse("${height}p")
+            Regex("(?i)\\b(4k|uhd)\\b").containsMatchIn(text) -> StreamQuality.Q2160
+            else -> StreamQuality.UNKNOWN
+        }
+    }
+
+    private fun String?.nonBlankLines(): List<String> =
+        this?.split('\n')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+
+    private companion object {
+        const val TAG = "StremioAddon"
+        const val RESOURCE = "stream"
+        const val MAX_STREAMS = 30
+        const val MAX_LABEL_LENGTH = 110
+        const val VERIFY_PARALLELISM = 8
+        const val VERIFY_BUDGET_MS = 8_000L
+        const val PROBE_TIMEOUT_MS = 4_000L
+    }
+}

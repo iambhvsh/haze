@@ -1335,9 +1335,6 @@
     <string name="trailer_play">Play %1$s</string>
     <string name="trailer_open_youtube">Open on YouTube</string>
     <string name="trailer_failed">This trailer can\'t be played here.</string>
-    <string name="widget_description">Pick up where you left off</string>
-    <string name="widget_locked">Hidden because this profile has a PIN</string>
-    <string name="widget_empty">Nothing to continue yet</string>
 
     <!-- Your stuff, the dock and shared shelves -->
     <string name="nav_your_stuff">Your stuff</string>

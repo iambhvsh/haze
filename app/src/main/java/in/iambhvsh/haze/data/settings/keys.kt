@@ -1,0 +1,50 @@
+package `in`.iambhvsh.haze.data.settings
+
+internal object SettingsKeys {
+    const val HAPTICS = "app_haptics_enabled"
+    const val PAUSE_HISTORY = "app_pause_watch_history"
+    const val START_SCREEN = "app_start_screen"
+    const val HOME_ROW_ORDER = "app_home_row_order"
+    const val HIDDEN_HOME_ROWS = "app_hidden_home_rows"
+    const val CHARGING_ONLY = "app_charging_only_downloads"
+    const val AUTO_DELETE_WATCHED = "app_auto_delete_watched"
+    const val KIDS_LOCK_HASH = "app_kids_lock_hash"
+    const val KIDS_LOCK_SALT = "app_kids_lock_salt"
+    const val SUBTITLE_LANGUAGES = "app_subtitle_download_languages"
+    const val SUBTITLE_FROM_SITES = "app_subtitle_download_from_sites"
+    const val SOURCE_SEARCH_MODE = "app_source_search_mode"
+    const val APP_LANGUAGE = AppLocale.KEY_APP_LANGUAGE
+    const val EPISODE_NOTIFICATIONS = "app_episode_notifications"
+    const val SMART_DOWNLOADS = "app_smart_downloads"
+    const val SMART_AHEAD = "app_smart_keep_ahead"
+    const val BACKGROUND_PLAYBACK = "app_background_playback"
+    const val WARN_METERED = "app_warn_metered_stream"
+    const val METERED_HEIGHT = "app_metered_max_height"
+    const val SMOOTH_MOTION_ENABLED = "app_smooth_motion_enabled"
+    const val SMOOTH_MOTION_MAX_FPS = "app_smooth_motion_max_fps"
+    const val VOLUME_BOOST = "app_volume_boost_percent"
+    const val CACHE_SIZE = "app_cache_size"
+    const val PRELOAD_ARTWORK = "app_preload_artwork"
+    const val VIDEO_GESTURES = "app_video_gestures"
+    const val THEME = "app_theme_mode"
+    const val DYNAMIC_COLOR = "app_dynamic_color"
+    const val AMOLED_BLACK = "app_amoled_black"
+    const val ACCENT_COLOR = "app_accent_color"
+    const val IGNORE_SAFE_AREAS = "app_ignore_safe_areas"
+    const val NAV_BAR_STYLE = "app_nav_bar_style"
+    const val DNS = "app_dns_provider"
+    const val WIFI_ONLY = "app_wifi_only_downloads"
+    const val SEEK_STEP = "app_seek_step_seconds"
+    const val DEFAULT_SPEED = "app_default_speed"
+    const val AUTO_PLAY_NEXT = "app_auto_play_next"
+    const val SHOW_SKIP_BUTTON = "app_show_skip_button"
+    const val DOWNLOAD_HEIGHT = "app_download_max_height"
+    const val STREAM_HEIGHT = "app_stream_max_height"
+    const val ACTIVE_PROFILE = "app_active_profile_id"
+    const val PIP_LEFT = "app_pip_left_action"
+    const val PIP_RIGHT = "app_pip_right_action"
+    const val DEFAULT_PROFILE_ID = 1L
+
+    fun parseCsv(stored: String): List<String> =
+        stored.split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+}
