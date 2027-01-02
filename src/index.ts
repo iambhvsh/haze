@@ -22,6 +22,7 @@ import { createKeyRotator } from "./keys";
 import { createLimiter } from "./limit";
 import { CINEMETA_CACHE_TTL, buildCinemetaUrl } from "./meta";
 import { buildTmdbUrl, cacheTtlForPath } from "./proxy";
+import { INTRODB_CACHE_TTL, buildIntroDbUrl } from "./skip";
 import {
   DEFAULT_BROWSER_USER_AGENT,
   OPENSUBTITLES_CACHE_TTL,
@@ -138,6 +139,7 @@ export function createApp() {
   app.use("/subtitles/*", etag({ weak: true }));
   app.use("/anime/*", etag({ weak: true }));
   app.use("/meta/*", etag({ weak: true }));
+  app.use("/skip/*", etag({ weak: true }));
   app.use("/extensions", etag({ weak: true }));
   app.use("/updates/*", etag({ weak: true }));
 
@@ -149,6 +151,7 @@ export function createApp() {
   app.use("/subtitles/*", limiter.middleware);
   app.use("/anime/*", limiter.middleware);
   app.use("/meta/*", limiter.middleware);
+  app.use("/skip/*", limiter.middleware);
   app.use("/extensions", limiter.middleware);
   app.use("/updates/*", limiter.middleware);
 
@@ -271,6 +274,20 @@ export function createApp() {
 
     return proxyJson(c, upstreamUrl.toString(), {
       cacheTtl: CINEMETA_CACHE_TTL,
+    });
+  });
+
+  app.get("/skip/introdb/segments", async (c) => {
+    const incomingUrl = new URL(c.req.url);
+    const upstreamUrl = buildIntroDbUrl(incomingUrl.searchParams);
+
+    if (!upstreamUrl) {
+      return c.json({ ok: false, error: "Invalid IntroDB parameters" }, 400);
+    }
+
+    return proxyJson(c, upstreamUrl.toString(), {
+      cacheTtl: INTRODB_CACHE_TTL,
+      headers: { "User-Agent": DEFAULT_BROWSER_USER_AGENT },
     });
   });
 
