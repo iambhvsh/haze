@@ -14,8 +14,14 @@ name: "CodeQL Advanced"
 on:
   push:
     branches: [ "android" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
     branches: [ "android" ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   schedule:
     - cron: '20 21 * * 2'
   workflow_dispatch:

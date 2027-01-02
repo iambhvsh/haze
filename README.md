@@ -1,61 +1,60 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" width="112" alt="Haze app icon" />
+<img src="docs/assets/icon.png" width="108" alt="Haze app icon" />
 
 # Haze
 
-**Movies, series, and anime in one native Android app.**
+**Stream everything. Stress nothing.**
 
-[![Latest release](https://img.shields.io/github/v/release/iambhvsh/haze?color=8A94B8&label=release)](https://github.com/iambhvsh/haze/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-12131F)](LICENSE)
-![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin 2.4](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+A native Android and Android TV app for movies, series, and anime, built on top of [OpenStream](https://github.com/Ivorisnoob/OpenStream) by [Ivorisnoob](https://github.com/Ivorisnoob).
 
-[Download Latest APK](https://github.com/iambhvsh/haze/releases/latest) &middot; [Changelog](CHANGELOG.md) &middot; [Docs](docs/README.md) &middot; [Report Issue](https://github.com/iambhvsh/haze/issues)
+[![Release](https://img.shields.io/github/v/release/iambhvsh/haze?style=flat-square&color=8A94B8&label=release)](https://github.com/iambhvsh/haze/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-12131F?style=flat-square)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/iambhvsh/haze/releases/latest)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
+
+[**Download APK**](https://github.com/iambhvsh/haze/releases/latest) &nbsp;&bull;&nbsp; [Changelog](CHANGELOG.md) &nbsp;&bull;&nbsp; [Docs](docs/README.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/iambhvsh/haze/issues)
 
 </div>
 
 ---
 
-## Download
+## Install
 
-Get signed release APKs from [GitHub Releases](https://github.com/iambhvsh/haze/releases/latest):
+Download a signed APK from [GitHub Releases](https://github.com/iambhvsh/haze/releases/latest). Newer versions can also update in-app.
 
-| Build | When to use |
+| Variant | Best for |
 | --- | --- |
-| `app-arm64-v8a-release.apk` | Most modern Android phones, tablets, and TVs (recommended) |
+| `app-arm64-v8a-release.apk` | Most modern phones, tablets, and Android TVs (recommended) |
 | `app-armeabi-v7a-release.apk` | Older 32-bit ARM devices |
-| `app-universal-release.apk` | Works on all supported ARM devices |
+| `app-universal-release.apk` | Universal fallback for supported ARM devices |
 
-In-app updates check GitHub Releases and install newer versions directly inside the app.
+## ✨ What's Inside
 
-## Features
+- **Discover**: Trending carousel, top 10, weekly new episodes, personalized matches, live search with filters, "Can't decide?", and "Short on time?".
+- **Play**: Media3 ExoPlayer with quality switching, mini player, PiP, Chromecast, Android TV D-pad UI, SmoothMotion, and volume boost.
+- **Audio & Subtitles**: Original/dub/multi-language audio and stream or OpenSubtitles captions, auto-matched to your app language.
+- **Smart Skip**: Intro, recap, and credits skip buttons powered concurrently by AniSkip and TheIntroDB.
+- **Anime Accuracy**: Multi-cour episode resolution with air-date validation and same-day double-episode disambiguation.
+- **Offline**: Single-episode or full-season downloads with pause/resume/retry, smart downloads, export to device storage, and local video playback.
+- **Profiles & Library**: Multiple profiles, kids mode with PIN lock, Watch Later, history, stats, release calendar, reminders, and backup/restore.
+- **Craft**: Material 3 Expressive, dynamic color, themed icon, unified motion transitions, and 13 locales including RTL Arabic.
 
-| Area | Highlights |
-| --- | --- |
-| **Discover** | Trending carousel, top 10, new episodes this week, personalized matches, "Can't decide?", "Short on time?", live search with filters and genres |
-| **Title Pages** | Seasons and episodes, cast, in-app trailers, similar titles, release reminders, like/dislike ratings |
-| **Player** | Media3 ExoPlayer, quality switching (up to 4K where available), mini player, picture-in-picture, Chromecast, SmoothMotion, volume boost |
-| **Audio & Subtitles** | Original/dub/multi-language audio switching, stream and OpenSubtitles subtitles, auto-selection matching app language |
-| **Skip Segments** | Intro, recap, and credits skip buttons powered concurrently by AniSkip and TheIntroDB |
-| **Offline** | Episode and full-season downloads, pause/resume/retry, smart downloads, export to device storage, local video playback |
-| **Profiles & Library** | Multiple profiles, kids mode with PIN lock, Watch Later, history, stats, calendar, backup and restore |
-| **Design** | Material 3 Expressive, dynamic color, themed icon, phone/tablet/landscape/Android TV layouts, 13 locales including RTL Arabic |
+## How Haze Works
 
-## How It Works
+Haze does not host any media files.
 
-Haze does not host video content.
+```
+TMDB Metadata  ──▶  Haze Cloud (Worker proxy)  ──▶  Haze App
+Skip Timestamps ──▶  AniSkip + TheIntroDB      ──▶  Media3 Player
+Streams        ──▶  JSON Source Extensions     ──▶  Ranked Parallel Playback
+```
 
-- **Metadata and artwork** are proxied through [Haze Cloud](https://github.com/iambhvsh/haze/tree/cloud) using [TMDB](https://www.themoviedb.org/).
-- **Skip segments** are fetched concurrently from AniSkip (anime) and TheIntroDB (series and movies via Haze Cloud).
-- **Streams** come from JSON-catalog **source extensions** checked in parallel, ranked, and played with automatic fallback on failure.
+Want to add or update a source? Check the [extension guide](extensions/README.md) and [catalog format](docs/EXTENSIONS.md).
 
-See the [extension contributor guide](extensions/README.md) and [catalog format](docs/EXTENSIONS.md) to add or maintain sources.
+## 🛠️ Build From Source
 
-## Build From Source
-
-Requirements: Android Studio (or JDK 17 + Android SDK with platform `37.1`). No API key is needed
-for local builds because TMDB metadata is served through Haze Cloud.
+Requires Android Studio (or JDK 17 and Android SDK platform `37.1`). No API key is needed for local builds since TMDB metadata is served via Haze Cloud.
 
 ```bash
 git clone -b android https://github.com/iambhvsh/haze.git
@@ -63,54 +62,47 @@ cd haze
 ./gradlew installDebug
 ```
 
-Common verification commands:
+Quick checks:
 
 ```bash
-./gradlew :app:compileDebugKotlin   # Compile check
-./gradlew :app:testDebugUnitTest    # JVM unit tests
+./gradlew :app:compileDebugKotlin
+./gradlew :app:testDebugUnitTest
 ./gradlew :app:ktlintCheck :app:detekt
 ```
 
 ## Tech Stack
 
-| Layer | Technologies |
+| Area | Stack |
 | --- | --- |
-| UI | Jetpack Compose, Material 3 Expressive (`1.5.0`), Navigation Compose, Coil 3 |
-| Build & Language | Kotlin `2.4.21`, AGP `9.5.3` (built-in Kotlin), Gradle version catalog, Hilt |
-| Data | Retrofit, OkHttp, kotlinx-serialization, Room (`2.8.5`) |
-| Playback | Media3 ExoPlayer (`1.11.2`), Media3 Downloads, RemoteCastPlayer, SmoothMotion |
+| UI | Jetpack Compose, Material 3 Expressive `1.5.0`, Navigation Compose, Coil 3 |
+| Core | Kotlin `2.4.21`, AGP `9.5.3` (built-in Kotlin), Hilt, Room `2.8.5` |
+| Network | Retrofit, OkHttp `5.5.1`, kotlinx-serialization |
+| Playback | Media3 ExoPlayer `1.11.2`, Media3 Downloads, RemoteCastPlayer, SmoothMotion |
 
-## Repository Structure
+## Branches
 
-This repository hosts each platform on its own branch:
+Each part of Haze lives on its own branch:
 
-- `android` (default): native Android and Android TV app
+- `android`: Native Android and Android TV app (default)
 - `cloud`: Cloudflare Workers API proxy (`haze-cloud`)
 - `apple`: SwiftUI app for macOS and iOS
 - `windows`: .NET desktop app
 
-## Documentation
+## Docs & Contributing
 
-- [docs/FEATURES.md](docs/FEATURES.md): feature contracts, timeouts, and fallbacks
-- [docs/CI.md](docs/CI.md): GitHub Actions builds, signing, auto-tagging, and changelog release notes
-- [docs/EXTENSIONS.md](docs/EXTENSIONS.md): extension catalog format and provider rules
-- [CONTRIBUTING.md](CONTRIBUTING.md): setup, standards, and pull request workflow
-- [GEMINI.md](GEMINI.md): architecture rules and coding conventions
-- [SECURITY.md](SECURITY.md): vulnerability reporting policy
+- [Feature contracts](docs/FEATURES.md) &nbsp;&bull;&nbsp; [CI & releases](docs/CI.md) &nbsp;&bull;&nbsp; [Extensions](docs/EXTENSIONS.md)
+- [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Code of Conduct](CODE_OF_CONDUCT.md) &nbsp;&bull;&nbsp; [Security](SECURITY.md) &nbsp;&bull;&nbsp; [Rules](GEMINI.md)
 
-## Contributing
+## 🙌 Credits
 
-Bug reports, fixes, and source extensions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
-our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+Haze is built on top of [**OpenStream**](https://github.com/Ivorisnoob/OpenStream) by [**Ivorisnoob**](https://github.com/Ivorisnoob). Huge thanks for the original app, architecture, and extension system that made this project possible.
 
-## License
-
-[MIT](LICENSE)
-
-## Acknowledgments
-
-- [TMDB](https://www.themoviedb.org/) for metadata and artwork. This product uses the TMDB API but
-  is not endorsed or certified by TMDB.
+Additional thanks to:
+- [TMDB](https://www.themoviedb.org/) for metadata and artwork *(uses the TMDB API, not endorsed or certified by TMDB)*
 - [OpenSubtitles](https://www.opensubtitles.org/) for subtitles
 - [AniSkip](https://aniskip.com/) and [TheIntroDB](https://theintrodb.org/) for skip timestamps
 - [Material 3 Expressive](https://m3.material.io/) for the design system
+
+## License
+
+Licensed under the [MIT License](LICENSE).
